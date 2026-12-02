@@ -32,3 +32,10 @@
 - 원본 공통 목록 ID 및 URL 정규화 비교 일치. 21개 캐릭터 데이터 무손실 분리. Node 문법 검사, Chromium 분리 모듈 검사 11항목 통과(3D와 칠판 렌더링은 모의). 전체 브라우저 WebGL 제한으로 실제 3D, 외부 실험, 모바일 실기기 및 Pages 실행 미검증.
 - 산출물: science_lounge_v39_integrated.html, future_science_school_v39_classroom_deploy.zip, WORK_STATUS_v39_integrated.md (사용자에게 다운로드 제공). ZIP의 classroom/index.html 및 classroom/assets/characters-1.js, characters-2.js를 신규 저장소에 업로드해야 함. 현재 GitHub 연결로 컨테이너의 대용량 자산을 직접 전송하지 못하여 교실 파일 배포 미완료. 현재 저장소의 classroom/index.html은 이전 안내판으로 유지.
 - 다음: 위 3개 경로 업로드 후 루트 로비 교실 입장 문구 수정, Pages 실제 접속 및 실험 조작/복귀/확대 검사. 학생 /api 기능은 별도 서버 필요. 기존 온라인 실험 원본 저장소 변경 없음.
+
+## v0.40 실제 교실 자동 시연 통합 — 로컬 제작
+- v0.39 원본 부분 수정. 기존 109개 목록, 85개 칠판 자료, 3D 공간/캐릭터/수업 관리/판서/4단 확대/내장 자동 시연 코드 유지.
+- 실제 교실 전자칠판 content38/boardAutoFrame에 온라인 자동 시연 3종(회전 운동, 공기 저항, 상대 운동) 선택 및 15/20/30/60초 전환 간격, 다음 실험, 자동 전환 정지, 실패 시 중단 연결. 동일 출처 Pages에서만 자동 시작, 단일 HTML에서는 온라인 수동 실행 유지. 시작 버튼 상태 확인은 운동 실측이 아님.
+- 신규 모듈 Node 모의 DOM 및 타이머 12항목 통과, 단일판/분리판 JS 문법 및 이미지 데이터 동일성, ZIP 무결성 확인. 실제 3D/Pages/원본 iframe/모바일/독립 에이전트 미검증.
+- 산출물 science_lounge_v40_integrated.html, future_science_school_v40_classroom_deploy.zip, WORK_STATUS_v40_integrated.md. 저장소 classroom/index.html은 여전히 안내 화면임을 재조회 확인. 대용량 파일 업로드 및 실제 Pages 배포 미완료. 이전 v0.39 대신 v0.40 ZIP의 classroom 폴더 업로드 필요. 기존 실험 저장소 변경 없음.
+- 다음: Pages 배포 및 원본 자동 시연 실기 검증, 이후 교사용 수업 계획 다중 저장·시연 순서 구성.
