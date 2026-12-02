@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "enabled": false,
+  "version": "0.45",
+  "classroomVersion": "0.44",
+  "notes": "Windows launcher ready; release asset not yet uploaded. Keep disabled until the actual asset is published and verified."
+}
