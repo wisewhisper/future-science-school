@@ -45,3 +45,9 @@
 - 수업 진행 메뉴에서 저장 순서 수동 실행 및 지원 3종 동일 출처 자동 실행(개별 간격). 서버 동기화 없음. 실제 저장소/브라우저별 데이터 이전은 JSON 활용.
 - Node 모의 저장·실행 13항목 통과. Chromium 분리 UI의 추가/시간/순서/모의 저장/복제/390px 가로폭 검사 통과. 전체 문법, 21개 내장 데이터 동일성 및 자산, ZIP 검사 통과. 실제 페이지 접근 차단으로 실제 브라우저 저장 지속성/JSON 다운로드/3D/실험/Pages/독립 에이전트 검증 미실시.
 - 산출물 science_lounge_v41_integrated.html, future_science_school_v41_classroom_deploy.zip, WORK_STATUS_v41_integrated.md. 실제 교실 파일과 자산 업로드 미완료. 기존 온라인 실험 저장소 변경 없음. 다음: 실제 배포·저장 검증, 학생 QR 참여 및 수업 배정(별도 서버 필요).
+
+## v0.42 학생 QR 참여·개별 탐구 — 로컬 제작
+- v0.41 실제 교실에 학생 참여 메뉴 추가. 최대 20개 배정 실험, 수업 제목·목표만 포함한 공개 링크 및 로컬 QR 생성, 배정 JSON 저장. 참여 코드는 인증 수단 아님. 교사 메모·평가 제외.
+- 신규 student/index.html: QR 링크 또는 배정 JSON 해석, 지정 실험 원본 실행 및 복귀, 익명 번호, 예측·관찰·결론 로컬 기록, 보고서 JSON 다운로드. 자동 제출/실시간 참여 명단/교사 호출 미구현. 기존 /api/ 코드는 유지, 서버 원본 없음.
+- Chromium 분리 UI 및 QR 이미지 복호화 8항목 통과(원본 실험은 모의 응답). JS 문법, 이미지 21개 및 분리 자산 동일성, ZIP 무결성 통과. 전체 3D, 실제 Pages QR 접속/외부 원본 실행, 로컬 저장 지속성, 모바일 실기기 및 독립 검증 미실시.
+- 파일 science_lounge_v42_integrated.html, science_student_v42.html, future_science_school_v42_classroom_deploy.zip, WORK_STATUS_v42_integrated.md. 배포판 classroom/ 및 student/ 업로드 필요. 기존 실험 저장소 변경 없음. 다음: 실제 배포/QR 접속, 교사용 보고서 일괄 가져오기 및 집계, 인증 서버 연계.
