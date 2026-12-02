@@ -39,3 +39,9 @@
 - 신규 모듈 Node 모의 DOM 및 타이머 12항목 통과, 단일판/분리판 JS 문법 및 이미지 데이터 동일성, ZIP 무결성 확인. 실제 3D/Pages/원본 iframe/모바일/독립 에이전트 미검증.
 - 산출물 science_lounge_v40_integrated.html, future_science_school_v40_classroom_deploy.zip, WORK_STATUS_v40_integrated.md. 저장소 classroom/index.html은 여전히 안내 화면임을 재조회 확인. 대용량 파일 업로드 및 실제 Pages 배포 미완료. 이전 v0.39 대신 v0.40 ZIP의 classroom 폴더 업로드 필요. 기존 실험 저장소 변경 없음.
 - 다음: Pages 배포 및 원본 자동 시연 실기 검증, 이후 교사용 수업 계획 다중 저장·시연 순서 구성.
+
+## v0.41 교사용 수업 계획 보관함 — 로컬 제작
+- v0.40 단일판/분리판 부분 수정, 기존 교실·전자칠판·실험 기능 코드 및 캐릭터 자산 유지. 최대 30개 수업 로컬 관리, 새 수업/불러오기/복제/삭제, JSON 백업 및 추가 가져오기. 수업별 최대 20개 실험의 순서, 5~300초 개별 전환 시간 및 현재 선택 위치 저장. 기존 동일 출처 단일 계획 이관. 복제 시 관찰·평가 메모 제외.
+- 수업 진행 메뉴에서 저장 순서 수동 실행 및 지원 3종 동일 출처 자동 실행(개별 간격). 서버 동기화 없음. 실제 저장소/브라우저별 데이터 이전은 JSON 활용.
+- Node 모의 저장·실행 13항목 통과. Chromium 분리 UI의 추가/시간/순서/모의 저장/복제/390px 가로폭 검사 통과. 전체 문법, 21개 내장 데이터 동일성 및 자산, ZIP 검사 통과. 실제 페이지 접근 차단으로 실제 브라우저 저장 지속성/JSON 다운로드/3D/실험/Pages/독립 에이전트 검증 미실시.
+- 산출물 science_lounge_v41_integrated.html, future_science_school_v41_classroom_deploy.zip, WORK_STATUS_v41_integrated.md. 실제 교실 파일과 자산 업로드 미완료. 기존 온라인 실험 저장소 변경 없음. 다음: 실제 배포·저장 검증, 학생 QR 참여 및 수업 배정(별도 서버 필요).
