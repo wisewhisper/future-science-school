@@ -71,3 +71,9 @@
 - 공개 저장소 updates/latest.json 최초 생성 commit a36381d63e36bacaa7d3c26aed46c7b0af3718c6, enabled:false 유지. 현재 온라인 릴리스 자산 미등록. 릴리스 자산 업로드·검증 후에만 활성화. 기존 온라인 과학 실험실 저장소 변경 없음.
 - 산출물 WiseWhisper_Windows_AutoUpdate_v45.zip 및 WiseWhisper_v45_GitHub_release_kit.zip. 릴리스 asset science-school-v0.45.zip 크기 28146757, SHA-256 865cb3902af1f15e60f09ab8a2477628d7293ce5a6d6a6800e2eafcd9d54e28e.
 - 다음: Windows 실제 설치 및 1회 재실행 확인, GitHub Release 등록 및 목록 활성화, 실제 상위 버전 다운로드/오류/복구 검사. 이후 v0.46 교과서 목차·본문 검색. 기존 웹 교실 배포도 아직 미완료.
+
+## v0.46 교과서 목차·본문 검색 — 로컬 제작
+- v0.44 교실 콘텐츠와 v0.45 릴리스 실제 원본 부분 수정. PDF 내장 중첩 목차 및 내부 목적지 이동, 한국어 NFKC·공백 보정 검색, 문맥/페이지별 결과, 검색 취소, 빈 텍스트/오류 표시 추가. PDF 데이터와 검색 캐시는 브라우저 내부 처리, DB 구조 변경 없음. 내장 목차 없는 PDF는 본문·페이지 탐색, OCR 미지원. 검사 1000쪽/페이지 20만 문자, 결과 100쪽 표시, 목차 500항목/20단계 제한 표시.
+- Chromium 모의 PDF 엔진으로 중첩 목차, 이름 목적지, 외부 링크 차단, 검색/결과 이동/없음/취소, 텍스트 없는 페이지, 기존 판서 유지, 모바일 폭/닫기 검사 통과. 전체 JS 문법, 이전 원본 역패치 및 자산/학생 페이지 동일성, ZIP 해시 확인. 실제 PDF.js/교과서/전체 3D/Windows/저장 지속성/실기기/독립 검증 미실시.
+- science_lounge_v46_integrated.html, science_textbook_v46.html, science-school-v0.46.zip, WiseWhisper_v46_GitHub_release_kit.zip, WORK_STATUS_v46_integrated.md 제작. 릴리스 ZIP 28151245 bytes, SHA256 684fe885f94df2fbfea2c2bee692936862864493eec1757e7b42110d7e54045c. 릴리스 자산 업로드 수단 없음; 공개 검증 후에만 latest.json 활성화. 현재 목록 비활성 유지. 원본 과학 실험 저장소 변경 없음.
+- 다음: 실제 PDF 및 Windows 설치/업데이트 검증, v0.47 비주얼수업노트 등록·관리.
