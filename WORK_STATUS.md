@@ -63,3 +63,11 @@
 - PDF 보관함 전용 열람 창에 페이지 이동/확대·폭 맞춤/페이지별 판서(펜·형광펜·지우개·취소) 추가. 선택적 PDF.js 4.10.38 CDN 로딩, 실패 시 기본 PDF 열람·원본 저장. PDF 원본은 브라우저에서 처리하며 공개 저장소에 미업로드. 열람 세션 종료 시 판서 소멸.
 - 실제 카메라 함수 분리 검사 및 Chromium 칠판 canvas 색상·부분 지우기·취소·전체 지우기 복원 검사 통과. PDF.js 모의 엔진으로 페이지별 판서·페이지 전환·확대 복원·모바일 창 폭·종료 검사 통과. 전체 JS 문법, 21개 이미지 및 분리 자산/학생 페이지 동일성, ZIP 무결성 확인. 실제 3D, CDN 접근/PDF 렌더, IndexedDB 영구 저장, 실기기, 독립 검증 미완료.
 - 산출물 science_lounge_v44_integrated.html, science_textbook_v44.html, future_science_school_v44_classroom_deploy.zip, WORK_STATUS_v44_integrated.md. 신규 저장소 실제 교실 배포 미완료, 기존 실험 저장소 수정 없음. 다음: 실제 실행 검증, v0.45 목차/본문 검색, 비주얼수업노트 연결.
+
+## v0.45 Windows 실행기 및 업데이트 배포 체계 — 로컬 시험판 제작
+- Windows PowerShell 5.1 기반 설치/실행기와 루프백 TCP 정적 서버 코드 제작. 설치 시 사용자 LocalAppData 하위에 프로그램 설치 및 바탕화면 .lnk 생성, 고정 주소 http://127.0.0.1:17845/classroom/index.html 실행 설계. 관리자 권한 요청 없음. 교실 콘텐츠는 기존 v0.44 그대로 포함(별도 릴리스 버전 0.45).
+- 실행 시 updates/latest.json 조회, 활성화된 상위 버전의 지정 GitHub Release ZIP만 다운로드, 길이/SHA-256/허용 경로/필수 파일/버전 검사 후 임시 폴더 교체, 기존 버전 백업/복구, 오류 시 기존 설치 실행. 설치 패키지에는 초기 ZIP 포함. 교실 탭을 닫은 뒤 업데이트하도록 확인 처리. 실제 Windows 설치, PowerShell 및 C# 실행, 온라인 다운로드/복구 검증 미실시. ZIP 검사 및 v0.44 핵심 파일 5개 바이트 동일성 검사 통과. 독립 에이전트 검증 미실시.
+- 로컬 고정 origin에서 동일 브라우저 프로필의 IndexedDB/localStorage 유지 설계; 기존 file://와 Pages 자료 자동 이전 없음. 로컬 서버는 PC에만 바인딩, QR 학생 원격 접속 및 외부 실험 자동 시작은 Pages/별도 서버 필요. 판서 영구 저장은 기존 미구현 상태.
+- 공개 저장소 updates/latest.json 최초 생성 commit a36381d63e36bacaa7d3c26aed46c7b0af3718c6, enabled:false 유지. 현재 온라인 릴리스 자산 미등록. 릴리스 자산 업로드·검증 후에만 활성화. 기존 온라인 과학 실험실 저장소 변경 없음.
+- 산출물 WiseWhisper_Windows_AutoUpdate_v45.zip 및 WiseWhisper_v45_GitHub_release_kit.zip. 릴리스 asset science-school-v0.45.zip 크기 28146757, SHA-256 865cb3902af1f15e60f09ab8a2477628d7293ce5a6d6a6800e2eafcd9d54e28e.
+- 다음: Windows 실제 설치 및 1회 재실행 확인, GitHub Release 등록 및 목록 활성화, 실제 상위 버전 다운로드/오류/복구 검사. 이후 v0.46 교과서 목차·본문 검색. 기존 웹 교실 배포도 아직 미완료.
