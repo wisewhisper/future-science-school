@@ -51,3 +51,8 @@
 - 신규 student/index.html: QR 링크 또는 배정 JSON 해석, 지정 실험 원본 실행 및 복귀, 익명 번호, 예측·관찰·결론 로컬 기록, 보고서 JSON 다운로드. 자동 제출/실시간 참여 명단/교사 호출 미구현. 기존 /api/ 코드는 유지, 서버 원본 없음.
 - Chromium 분리 UI 및 QR 이미지 복호화 8항목 통과(원본 실험은 모의 응답). JS 문법, 이미지 21개 및 분리 자산 동일성, ZIP 무결성 통과. 전체 3D, 실제 Pages QR 접속/외부 원본 실행, 로컬 저장 지속성, 모바일 실기기 및 독립 검증 미실시.
 - 파일 science_lounge_v42_integrated.html, science_student_v42.html, future_science_school_v42_classroom_deploy.zip, WORK_STATUS_v42_integrated.md. 배포판 classroom/ 및 student/ 업로드 필요. 기존 실험 저장소 변경 없음. 다음: 실제 배포/QR 접속, 교사용 보고서 일괄 가져오기 및 집계, 인증 서버 연계.
+
+## v0.43 교과서 PDF 보관함 — 로컬 제작
+- v0.42 실제 교실 수업 관리 > 교과서 PDF 탭 추가. 과목 16개 및 기타, 제목·출판사·교육과정 등록·수정, 필터·메타데이터 검색, 원본 PDF Blob 및 메타데이터 IndexedDB 트랜잭션 저장/삭제, 기본 브라우저 PDF 열람 및 사본 저장. 앱 제한 50권·권당 100 MiB·총 500 MiB, 브라우저 한도 별도. 원본 PDF 외부 전송 없음. 실제 교과서 미제공.
+- Chromium 분리 UI 모의 IndexedDB 검사: 등록/재진입/필터·검색/수정/Blob 창 연결·닫기/원본 PDF 다운로드 바이트 일치/비PDF 거절/390px 가로폭/삭제 통과. 로컬 주소 접근 차단으로 실제 IndexedDB 영구 저장, 내장 PDF 화면 렌더링, 전체 3D/실기기/독립 검증 미실시. 전체 JS 문법, 이전 버전 역패치 정확 일치, 학생 페이지와 캐릭터 자산 동일, ZIP 무결성 확인.
+- 파일 science_lounge_v43_integrated.html, science_textbook_v43.html, future_science_school_v43_classroom_deploy.zip, WORK_STATUS_v43_integrated.md. 신규 저장소 실제 교실 및 학생/교과서 페이지 업로드 미완료. 기존 온라인 실험 저장소 수정 없음. 다음 v0.44 PDF.js 페이지별 뷰어·판서 및 확대 복원, 실제 저장과 열람 우선 확인. 목차/본문 검색·수업노트·실험 연결은 후속.
