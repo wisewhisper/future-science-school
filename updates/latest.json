@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
-  "enabled": false,
-  "version": "0.45",
-  "classroomVersion": "0.44",
-  "notes": "Windows launcher ready; release asset not yet uploaded. Keep disabled until the actual asset is published and verified."
+  "enabled": true,
+  "version": "0.46",
+  "classroomVersion": "0.46",
+  "url": "https://github.com/wisewhisper/future-science-school/releases/download/v0.46/science-school-v0.46.zip",
+  "sha256": "684fe885f94df2fbfea2c2bee692936862864493eec1757e7b42110d7e54045c",
+  "size": 28151245,
+  "notes": "PDF outline and local full-text search. GitHub release asset verified before enabling updates."
 }
