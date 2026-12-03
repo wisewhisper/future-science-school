@@ -1772,7 +1772,7 @@ function ww50Validate(a){if(!a||![1,2].includes(a.v))throw Error('지원하지 �
 function ww42Validate(a){return ww50Validate(a)}
 
 function ww42Encode(a){const bytes=new TextEncoder().encode(JSON.stringify(ww42Validate(a)));return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function ww42Decode(s){if(typeof s!=='string'||s.length>2500||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('잘못된 수업 링크');const bytes=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return ww42Validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))}
+function ww42Decode(s){if(typeof s!=='string'||s.length>4500||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('잘못된 수업 링크');const bytes=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return ww42Validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))}
 function ww42SafeURL(x){const u=new URL(x.url);if(u.origin!=='https://wisewhisper.github.io'||u.username||u.password||!WW42_KINDS.includes(x.kind))throw Error('원본 실험 주소 오류');return u.href}
 
 // v0.42 teacher: offline assignment generator, no fake live roster.
