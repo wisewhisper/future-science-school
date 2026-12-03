@@ -87,3 +87,11 @@
 - GitHub 교실 commit 671b1ee28657ab0a78c25912d9f39bb9e29c1493, version marker commit 98d97fdf0544655db6259694a4dda33da1d299d8. 모듈 원본과 원격 FNV 일치, 기존 원격 v0.48 소스에 부분 수정. 공개 Pages 주소 접근 불가로 배포 실행 미확인. Windows 업데이트 목록 변경하지 않음. 
 - 산출물 science_lounge_v49_integrated.html, future_science_school_v49_web_upload.zip, v49_lesson_test.png, WORK_STATUS_v49_integrated.md. 로컬 ZIP 28168963 bytes, SHA256 2864f46cbea95d6c1b33b9a4cdf4b5e1185f971279e8dc48b1551a1b22fb2ac9. 로컬 v0.48과 원격 v0.48 원본에 일부 차이가 있으므로 별도 ZIP 전체 일치 미주장.
 - 다음 v0.50: 학생별 학습 자료 배정. 로컬 PDF/노트 공유 시 저작권 및 개인정보 보호, 기존 공개 QR에 원본 파일·학생 개인정보 삽입 금지. 실제 Pages/Windows 릴리스 검증 우선 병행.
+
+## v0.50 학생별·모둠별 학습 자료 배정 — 2026-12-03
+- 기존 학생 참여 탭에 개별 배정 UI 추가. 현재 수업 큐에서 실험 선택, 공개 탐구 과제 160자·참고자료 안내 80자 지정, 교사용 구분 40자 및 배정 최대 100건 localStorage 보관. 별도 코드/QR/링크/JSON, 재열기 및 보관함 삭제. 교사 구분은 공개 payload 미포함. QR 용량 초과 시 링크/JSON 안내. 삭제해도 기존 링크 무효화되지 않음. 원본 PDF·노트 및 개인정보를 공개 링크에 넣지 않음.
+- 학생 페이지 v1 배정 호환, v2 과제·참고자료 표시, 예측/관찰/결론 작성 완료 개수 표시(내용 평가 아님), 기존 보고서 format/version 1 및 assignment.v=2. 개인 배정 링크·프로필 사용 필요. 인증, 자동 제출, 교사 실시간 완료 확인 미구현.
+- 검사: JS 문법, ZIP 무결성, 기존 자산/교과서/노트 페이지 바이트 동일. Chromium 분리 교사 UI 및 실제 학생 HTML에 모의 localStorage 연결하여 개별 선택·QR 표시·재열기·교사용 구분 미포함·과제/참고자료·기록 진행률·재진입·보고서 JSON·v1 호환·범위·390px 교사 폭 통과. 실제 웹 주소 접근 차단, 실험 렌더/3D/저장 지속성/실기기 QR 스캔/Windows/독립 에이전트 미검증.
+- GitHub 학생 commit e8840491042ea82efd833c1c3d85b7d8422d0d9a, 교실 commit a00a17518ae7fc41f42459e70bdbc99f0b8d654d, 버전 commit ebeb2bf4254838768b26d34338bc7a89b51ed04b. 재조회 v0.50 확인. 신규 모듈 로컬/원격 FNV 일치. 로컬과 원격의 이전 원본 차이 보존(전체 파일 동일성 미주장). Pages 실제 공개 실행 확인 불가. Windows manifest v0.46 유지, v0.50 Release 미등록.
+- 파일 science_lounge_v50_integrated.html, science_student_v50.html, future_science_school_v50_web_upload.zip (28171127 bytes, SHA256 795a33de3cbf067511af6713c780015c0bf0eddd485939c4b840bd0b729efc02), WORK_STATUS_v50_integrated.md, v50_teacher_test.png, v50_student_test.png.
+- 다음 v0.51 3D 과학 도서관: 등록된 교과서·수업노트·단원 연결 탐색. v0.52 학생 보고서 v1/v2 검증·수집·중복 처리. 공개 웹 및 Windows 배포 실제 검증 병행.
