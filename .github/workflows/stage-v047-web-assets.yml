@@ -1,0 +1,29 @@
+name: Stage verified classroom assets
+on:
+  push:
+    branches: [stage-v047-web-assets]
+    paths: [.github/workflows/stage-v047-web-assets.yml]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore the two verified published assets
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output /tmp/science-school-v0.46.zip https://github.com/wisewhisper/future-science-school/releases/download/v0.46/science-school-v0.46.zip
+          echo '684fe885f94df2fbfea2c2bee692936862864493eec1757e7b42110d7e54045c  /tmp/science-school-v0.46.zip' | sha256sum -c
+          mkdir -p classroom/assets
+          unzip -p /tmp/science-school-v0.46.zip classroom/assets/characters-1.js > classroom/assets/characters-1.js
+          unzip -p /tmp/science-school-v0.46.zip classroom/assets/characters-2.js > classroom/assets/characters-2.js
+          echo '3e5e2d67b243ef06f8bb6327e5ff91eb3f0f2b16cbce5bf58d140c40e6cc90d3  classroom/assets/characters-1.js' | sha256sum -c
+          echo '6e52d06a066d761acc5e2033aebbb2d729d940786175b0e5c45ac21580ef94ff  classroom/assets/characters-2.js' | sha256sum -c
+      - name: Commit the assets to the staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add classroom/assets/characters-1.js classroom/assets/characters-2.js
+          git commit -m 'Stage verified character assets for v0.47'
+          git push origin HEAD:refs/heads/stage-v047-web-assets
