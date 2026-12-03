@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정상파 예시 수업 · 미래형 과학학교</title>
+<link rel="stylesheet" href="standing-wave.css">
+<script src="standing-wave.js" defer></script>
+</head>
+<body>
+<header><a href="../index.html">← 3D 중앙 로비</a><span>미래형 과학학교</span></header>
+<main>
+  <div class="intro">
+    <p class="eyebrow">고등학교 물리 · 45분</p>
+    <h1>정상파에서 마디는 왜 움직이지 않을까?</h1>
+    <p>양끝을 고정한 줄에서 진동 모드를 바꾸고, 마디의 위치와 진동수·파장의 관계를 탐구합니다.</p>
+    <div class="actions">
+      <button id="copy-lesson" class="primary">내 수업으로 복제</button>
+      <a id="open-classroom" class="button" href="../index.html?example=standing-wave" hidden>복제본을 교실 수업 관리에서 열기</a>
+      <a href="#experiment">실험으로 이동 ↓</a>
+    </div>
+    <p id="status" role="status">복제하면 현재 브라우저의 수업 보관함에 예시가 추가됩니다.</p>
+  </div>
+  <nav class="sections" aria-label="수업 바로가기">
+    <a href="#plan">수업 설계·진행</a><a href="#materials">PDF·비주얼수업노트</a><a href="#experiment">실험·전자칠판</a><a href="#participate">학생 참여</a><a href="#review">기록·평가</a>
+  </nav>
+  <section id="plan">
+    <h2>수업 설계·진행</h2>
+    <h3>학습 목표</h3><p id="goal"></p>
+    <div id="steps"></div>
+    <details id="edit-details"><summary>복제본 편집</summary>
+      <form id="edit-plan">
+        <label>수업 제목<input id="edit-title" maxlength="80" required></label>
+        <label>학습 목표<textarea id="edit-goal" maxlength="120" required></textarea></label>
+        <div id="edit-stages"></div>
+        <label>마무리 질문<textarea id="edit-question" maxlength="160"></textarea></label>
+        <div class="actions"><button type="submit">복제본 변경 저장</button><button type="button" id="save-plan">수업 계획 JSON 내려받기</button></div>
+      </form>
+    </details>
+  </section>
+  <section id="materials">
+    <h2>단원 연결 · PDF와 수업노트</h2>
+    <p>물리학 · 파동의 중첩과 정상파</p>
+    <div class="actions">
+      <a class="button" href="standing-wave.pdf#page=1" target="_blank" rel="noopener">예시 해설 PDF 열기</a>
+      <a href="standing-wave.pdf#page=2" target="_blank" rel="noopener">활동·정리 2쪽</a>
+      <a href="standing-wave-note.png" target="_blank" rel="noopener">비주얼수업노트 열기</a>
+    </div>
+    <img class="note" src="standing-wave-note.png" width="1600" height="900" loading="lazy" alt="양끝 고정 줄의 기본 진동과 3차 모드, 마디와 배를 비교한 정상파 수업노트">
+  </section>
+  <section id="experiment">
+    <h2>실험 선택·전자칠판</h2>
+    <p>통합 실험실의 <strong>③ 마디·배·배음 비교</strong>에서 <strong>양끝 고정 줄</strong>을 찾아 모드를 1·2·3차로 바꾸고 내부 마디를 비교합니다. 아래 수치 자료는 길이 1.20 m, 파동 속력 48 m/s로 가정한 계산 예시입니다.</p>
+    <div class="actions"><button id="open-experiment" class="primary">정상파 실험 실행</button><a id="external-lab" target="_blank" rel="noopener">원본 실험 새 탭</a><a href="../../smartboard/">독립형 전자칠판</a></div>
+    <div id="experiment-frame" hidden>
+      <div class="actions"><button id="size-experiment">실험 화면 확대</button><button id="close-experiment">실험 닫기</button></div>
+      <iframe id="simulation" title="정상파와 공명 통합 실험실" allowfullscreen></iframe>
+    </div>
+    <table><caption>양끝 고정 줄의 모드별 계산값</caption>
+      <thead><tr><th>모드</th><th>파장</th><th>진동수</th><th>내부 마디</th></tr></thead>
+      <tbody><tr><td>1차</td><td>2.40 m</td><td>20 Hz</td><td>없음</td></tr><tr><td>2차</td><td>1.20 m</td><td>40 Hz</td><td>0.60 m</td></tr><tr><td>3차</td><td>0.80 m</td><td>60 Hz</td><td>0.40 m, 0.80 m</td></tr></tbody>
+    </table>
+  </section>
+  <section id="participate">
+    <h2>학생 참여 · 정상파 탐구 QR</h2>
+    <div class="qr-row">
+      <img src="standing-wave-qr.svg" width="220" height="220" alt="학생용 정상파 탐구 화면 QR">
+      <div><p id="task"></p><p>시험용 익명 번호는 <strong>연습-03</strong>으로 입력합니다. 예측·관찰·결론을 작성하고 교사 제출용 JSON을 내려받습니다.</p>
+        <div class="actions"><a id="student" class="button primary" target="_blank" rel="noopener">학생용 정상파 탐구 열기</a><button id="download-assignment">배정 JSON 내려받기</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="review">
+    <h2>기록·평가 · 가상 보고서</h2>
+    <p>두 예시를 비교하거나 학생 화면에서 내려받은 연습용 보고서를 열어 4개 기준으로 각 0~5점을 입력합니다.</p>
+    <div id="samples" class="actions"></div>
+    <label>연습용 학생 보고서 JSON<input id="report-file" type="file" accept=".json,application/json"></label>
+    <div id="report" aria-live="polite"></div>
+    <p id="review-status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>
