@@ -18,7 +18,7 @@ class LocalReferences(HTMLParser):
                     target = self.file.parent / url.path
                     assert target.is_file() or (target / 'index.html').is_file(), (self.file, value)
 
-for page in ['index.html', 'classroom/index.html', 'notes/index.html', 'student/index.html', 'textbooks/index.html']:
+for page in ['index.html', 'overview.html', 'classroom/index.html', 'notes/index.html', 'student/index.html', 'textbooks/index.html']:
     parser = LocalReferences()
     parser.file = root / page
     parser.feed(parser.file.read_text(encoding='utf-8'))

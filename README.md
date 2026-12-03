@@ -8,14 +8,15 @@
 
 ## GitHub Pages
 
-- 공개 로비 https://wisewhisper.github.io/future-science-school/
-- 3D 교실 https://wisewhisper.github.io/future-science-school/classroom/
+- 3D 중앙 로비 https://wisewhisper.github.io/future-science-school/ (접속 즉시 이동)
+- 학교 안내 및 실험 목록 https://wisewhisper.github.io/future-science-school/overview.html
 - Pages 배포 소스는 `main` 브랜치 루트이며 `.nojekyll`을 유지한다.
 
 ## 구성
 
-- `index.html` 로비와 온라인 실험 목록
-- `classroom/index.html` 3D 교실, 전자칠판, 교사용 수업 관리
+- `index.html` 3D 중앙 로비 진입점
+- `overview.html` 학교 안내와 온라인 실험 목록
+- `classroom/index.html` 3D 중앙 로비, 과학 교실, 전자칠판, 교사용 수업 관리
 - `classroom/assets/` 교실 캐릭터 데이터
 - `notes/`, `textbooks/`, `student/` 비주얼수업노트, 교과서, 학생 탐구 화면
 - `integration/lab-bridge.js` 기존 온라인 실험실 연결
