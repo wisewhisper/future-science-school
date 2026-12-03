@@ -103,3 +103,11 @@
 - 교실 commit 646e049c1a84a39063e7728f476822d41c6fb668, 원격 blob bfcf2eabea31d1214254802102f7ce36584e41d2, 신규 모듈 FNV 2887948596 로컬/원격 일치. app-version v0.51 commit 3ec1be0cfe89ab8d214bde297396058990e1eb4e. 전체 로컬/원격 동일성 미주장. Pages 실제 공개 실행 미확인; Windows 업데이트 v0.46 유지.
 - 파일 science_lounge_v51_integrated.html, future_science_school_v51_web_upload.zip (28173122 bytes, SHA256 c60a5e6a5d70f2485eca47fbc0f7f7795daa0ec47fe53de2cd218aab309a43e3), v51_library_test.png, WORK_STATUS_v51_integrated.md.
 - 다음 v0.52 탐구 보고서 수집·평가: v1/v2 JSON 검증 및 중복 처리, 배정 코드 매칭, 로컬 평가 및 내보내기. 실제 자동 제출 서버 별도.
+
+## v0.52 탐구 보고서 수집·교사 평가 — 2026-12-03
+- 기존 수업 관리의 평가 탭에 학생 보고서 JSON 일괄 가져오기(1~50개, 파일당 300KB), v1/v2 배정 검증·실험 식별자와 순서 비교, 배정 코드+학생 구분 중복 거절 및 평가 보존, 등록 배정 내용 비교, 검색/열람/삭제 추가. 최대 200건 또는 직렬화 2.5MB localStorage 보관. 4개 평가 항목 각 0~5점, 총 20점, 교사 피드백. CSV 수식 인젝션 완화 및 전체 JSON 내보내기. 백업 자동 복원, 서버 자동 제출, 신원 인증 미구현.
+- 활성 네트워크 비(非)교사 모드의 보고서 UI 진입 제한, 오프라인 로그인 보호 부재 및 브라우저 프로필 공유 주의 안내. 개인정보·실제 보고서·점수는 GitHub에 업로드하지 않음. 동일 origin 스크립트와 공유 프로필에 저장될 수 있으므로 실제 성적 사용 전 보안·백업 체계 별도 필요.
+- 실제 로컬 v0.51 원본에서 부분 수정. JS 문법, ZIP 무결성, 기타 ZIP 항목 바이트 동일. Chromium 분리 화면 모의 localStorage/다운로드: v1/v2, 잘못된 실험 키 거절, 중복 점수 보존, 배정 매칭, 점수 20/20, CSV 수식 방지, JSON 백업, 검색, 390px 폭, 학생 모드 UI 제한 통과. 실제 3D, PDF, 저장 지속성, 실기기, 독립 에이전트 미검증. Pages app-version.json 및 classroom 공개 주소 접근 실패(게시 중단 판정 아님).
+- GitHub 교실 commit 96bc8a9d8415c5b7453234481c10a3e717326f81, blob 097d6396b48fde7a120c41b896fed66a83337f08, 신규 모듈 FNV 3152329296 로컬/원격 일치. app-version v0.52 commit 5c72aeb56082362c4603c8264920ef88a82c157b. 기존 로컬/원격 원본 차이 보존. Windows 업데이트 목록 변경 없음(v0.46 기존 유지).
+- 산출물 science_lounge_v52_integrated.html, future_science_school_v52_web_upload.zip (28175523 bytes, SHA256 d207524b41d3b41dd04a825c082c0a75712621e03cecf1ef35394cf9a7c8482e), v52_report_test.png, WORK_STATUS_v52_integrated.md.
+- 공개 저장소 유지. 이후 v0.53 교과서 기반 AI 지원(로컬 검색과 실제 AI 구분, 키·교과서 외부 전송 금지 기본), v0.54 실시간 관리, v0.55 통합 검증, v0.56 비공개 개발/공개 배포 분리, v0.57 권한·보안 강화. 공개 설정 변경은 하지 않음.
