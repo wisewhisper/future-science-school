@@ -1,4 +1,4 @@
-# WiseWhisper 미래형 과학학교 — 독립 웹 배포판 v0.47
+# WiseWhisper 미래형 과학학교 — v0.59 안정화 시험판
 
 ## 목적
 기존 `wisewhisper/wisewhisper.github.io` 저장소와 기존 실험 사이트를 변경하지 않고, 신규 `wisewhisper/future-science-school`에서 수업·교실·탐구 관리 기능을 개발한다. 실험 콘텐츠는 원본 URL을 참조한다. 2026-12-02 기준 원본에 이미 등록된 `integration/lab-catalog.v1.json`을 읽기 전용으로 이용한다.
