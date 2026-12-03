@@ -95,3 +95,11 @@
 - GitHub 학생 commit e8840491042ea82efd833c1c3d85b7d8422d0d9a, 교실 commit a00a17518ae7fc41f42459e70bdbc99f0b8d654d, 버전 commit ebeb2bf4254838768b26d34338bc7a89b51ed04b. 재조회 v0.50 확인. 신규 모듈 로컬/원격 FNV 일치. 로컬과 원격의 이전 원본 차이 보존(전체 파일 동일성 미주장). Pages 실제 공개 실행 확인 불가. Windows manifest v0.46 유지, v0.50 Release 미등록.
 - 파일 science_lounge_v50_integrated.html, science_student_v50.html, future_science_school_v50_web_upload.zip (28171127 bytes, SHA256 795a33de3cbf067511af6713c780015c0bf0eddd485939c4b840bd0b729efc02), WORK_STATUS_v50_integrated.md, v50_teacher_test.png, v50_student_test.png.
 - 다음 v0.51 3D 과학 도서관: 등록된 교과서·수업노트·단원 연결 탐색. v0.52 학생 보고서 v1/v2 검증·수집·중복 처리. 공개 웹 및 Windows 배포 실제 검증 병행.
+
+## v0.51 3D 과학 도서관
+- 기존 v0.50 교실 원본 부분 수정. 중앙 로비 후면 포털 및 상단 과학 도서관 입장 버튼, 공간 이동·음성 안내 연결. 독립 3D 공간에 교과서/수업노트/단원별 탐구 서가, 검색대, 열람 테이블, 장애물 및 로비 복귀 지점 구성. 기존 캐릭터/공간 보존.
+- 기존 기기의 교과서·수업노트·단원 연결을 읽기 전용으로 탐색. 자료 종류·과목·제목·단원 검색, 연결 PDF 쪽/노트 페이지 열기, 실험 실행/이전 장소 복귀. 원본 공유·복제 없음. 안내 모드 학생 자유 탐구 제한 유지.
+- 검증: Node 문법, ZIP 무결성, 기존 자산/학생/교과서/노트 파일 동일. 분리 Chromium 모의 DB/뷰어 검사에서 3종 자료, 필터, 검색, 지정 페이지 요청, 누락 실험 비활성화, 실험 실행 요청, 390px 폭 통과. 전체 3D 브라우저 접속 ERR_BLOCKED_BY_ADMINISTRATOR. 실제 이동/충돌/화면 품질/저장 지속성/PDF 렌더/실기기/독립 에이전트 미검증.
+- 교실 commit 646e049c1a84a39063e7728f476822d41c6fb668, 원격 blob bfcf2eabea31d1214254802102f7ce36584e41d2, 신규 모듈 FNV 2887948596 로컬/원격 일치. app-version v0.51 commit 3ec1be0cfe89ab8d214bde297396058990e1eb4e. 전체 로컬/원격 동일성 미주장. Pages 실제 공개 실행 미확인; Windows 업데이트 v0.46 유지.
+- 파일 science_lounge_v51_integrated.html, future_science_school_v51_web_upload.zip (28173122 bytes, SHA256 c60a5e6a5d70f2485eca47fbc0f7f7795daa0ec47fe53de2cd218aab309a43e3), v51_library_test.png, WORK_STATUS_v51_integrated.md.
+- 다음 v0.52 탐구 보고서 수집·평가: v1/v2 JSON 검증 및 중복 처리, 배정 코드 매칭, 로컬 평가 및 내보내기. 실제 자동 제출 서버 별도.
