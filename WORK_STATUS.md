@@ -77,3 +77,13 @@
 - Chromium 모의 PDF 엔진으로 중첩 목차, 이름 목적지, 외부 링크 차단, 검색/결과 이동/없음/취소, 텍스트 없는 페이지, 기존 판서 유지, 모바일 폭/닫기 검사 통과. 전체 JS 문법, 이전 원본 역패치 및 자산/학생 페이지 동일성, ZIP 해시 확인. 실제 PDF.js/교과서/전체 3D/Windows/저장 지속성/실기기/독립 검증 미실시.
 - science_lounge_v46_integrated.html, science_textbook_v46.html, science-school-v0.46.zip, WiseWhisper_v46_GitHub_release_kit.zip, WORK_STATUS_v46_integrated.md 제작. 릴리스 ZIP 28151245 bytes, SHA256 684fe885f94df2fbfea2c2bee692936862864493eec1757e7b42110d7e54045c. 릴리스 자산 업로드 수단 없음; 공개 검증 후에만 latest.json 활성화. 현재 목록 비활성 유지. 원본 과학 실험 저장소 변경 없음.
 - 다음: 실제 PDF 및 Windows 설치/업데이트 검증, v0.47 비주얼수업노트 등록·관리.
+
+## 2026-12-03 배포 현황 및 v0.47–0.49
+- v0.47 웹: 3D 중앙 로비 기본 진입, 교실/캐릭터 자산/학생용/교과서/노트 페이지 업로드 확인. Windows 업데이트 목록은 v0.46 활성화 상태(실제 Release 자산 다운로드 미검증).
+- v0.48: 단원별 교과서 PDF 쪽·노트 페이지·관련 실험 최대 10개 연결, 최대 100개 단원, 수정·삭제·검색. 기존 자료 ID만 보존. GitHub 교실 commit 2b6c1d104449d650c5b4c81ceb34280335949c6c. 분리 Chromium 모의 저장 검사. 실제 저장 지속성/3D 미검증.
+- 온라인 과학실험실 홈에 미래형 과학학교 로비 입장 탭 추가: wisewhisper/wisewhisper.github.io commit b0dfe0f9be965c7e8fcace617f1ca5ba7f82271e. 기존 109개 카드 및 원본 코드 보존.
+- v0.49: 기존 수업 계획 보관함에 단원 연결 기반 새 50분 수업(5/12/18/10/5분), 편집 가능한 일반 탐구 목표/질문, 자료 ID 및 실험 순서 복사. 이전 계획 유지. 단계별 경과 시간/남은 시간/초과 표시, 시작/일시정지/재개/초기화, 이전/다음 단계. 실험 선택 및 자동 시연 시 단계 동기화. 교실 나갈 때 일시정지, 수업 전환·새로고침 시 시간 초기화. PDF 뷰어/이미지 칠판/기존 실험 목록 재사용.
+- 검사: JS 문법, ZIP 무결성, v0.48 이외 자산 동일성. 분리 Chromium 모의 저장/자료 모듈로 새 계획/50분 합계/기존 보존/실험 순서/저장/단계별 시간/일시정지/PDF·노트 열기 요청/390px 화면/수업 전환 초기화 통과. 실제 3D 파일 접근 차단, PDF 원본 렌더링/IndexedDB 및 localStorage 실제 지속성/실기기/독립 에이전트 검증 미실시.
+- GitHub 교실 commit 671b1ee28657ab0a78c25912d9f39bb9e29c1493, version marker commit 98d97fdf0544655db6259694a4dda33da1d299d8. 모듈 원본과 원격 FNV 일치, 기존 원격 v0.48 소스에 부분 수정. 공개 Pages 주소 접근 불가로 배포 실행 미확인. Windows 업데이트 목록 변경하지 않음. 
+- 산출물 science_lounge_v49_integrated.html, future_science_school_v49_web_upload.zip, v49_lesson_test.png, WORK_STATUS_v49_integrated.md. 로컬 ZIP 28168963 bytes, SHA256 2864f46cbea95d6c1b33b9a4cdf4b5e1185f971279e8dc48b1551a1b22fb2ac9. 로컬 v0.48과 원격 v0.48 원본에 일부 차이가 있으므로 별도 ZIP 전체 일치 미주장.
+- 다음 v0.50: 학생별 학습 자료 배정. 로컬 PDF/노트 공유 시 저작권 및 개인정보 보호, 기존 공개 QR에 원본 파일·학생 개인정보 삽입 금지. 실제 Pages/Windows 릴리스 검증 우선 병행.
