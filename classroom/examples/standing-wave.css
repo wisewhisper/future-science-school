@@ -34,3 +34,17 @@ iframe{width:100%;height:clamp(300px,68vh,730px);border:1px solid var(--line);bo
 #experiment-frame.expanded iframe{height:calc(100dvh - 75px)}
 #report p{white-space:pre-wrap}
 @media(max-width:490px){.qr-row{grid-template-columns:1fr}.qr-row img{width:min(190px,100%)}td,th{padding:5px 3px;font-size:.88rem}}
+
+.concept-notes figure{margin:12px 0 16px}
+.concept-notes figcaption{color:var(--muted);font-size:.91rem}
+.concept-notes .note{margin:0 0 4px;width:100%}
+.concept-notes p,.concept-notes li,.concept-notes dd{max-width:74ch}
+.concept-notes p{margin:12px 0}
+.concept-notes .formula-line{font-size:clamp(17px,3vw,21px);color:var(--accent);font-weight:650}
+.concept-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.concept-pairs div{border-left:3px solid var(--accent);padding:3px 12px}
+.concept-pairs dt{font-weight:700}
+.concept-pairs dd{margin:4px 0 0;color:var(--muted)}
+.concept-notes ol{padding-left:25px}
+.concept-notes li+li{margin-top:8px}
+@media(max-width:490px){.concept-pairs{grid-template-columns:1fr}}

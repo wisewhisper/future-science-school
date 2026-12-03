@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정상파 개념 학습 · 미래형 과학학교</title>
+<link rel="stylesheet" href="standing-wave.css?notes=2">
+</head>
+<body class="concept-notes">
+<header><a href="./">← 정상파 예시 수업</a><a href="./#experiment">정상파 실험 열기</a></header>
+<main>
+  <div class="intro">
+    <p class="eyebrow">고등학교 물리 · 비주얼수업노트</p>
+    <h1>정상파에서 마디는 왜 움직이지 않을까?</h1>
+    <p>줄 위의 한 점이 시간에 따라 어떻게 움직이는지 살펴보고, 그 결과를 줄 전체의 파형과 연결합니다.</p>
+  </div>
+  <nav class="sections" aria-label="정상파 개념 차례">
+    <a href="#interference">1. 정상파 만들기</a><a href="#positions">2. 마디와 배</a><a href="#modes">3. 진동 모드</a><a href="#explain">4. 실험으로 설명하기</a>
+  </nav>
+  <section id="interference">
+    <h2>1. 서로 반대 방향으로 가는 두 파동이 겹친다</h2>
+    <figure>
+      <a href="standing-wave-note.png?notes=2" target="_blank" rel="noopener"><img class="note" src="standing-wave-note.png?notes=2" width="1600" height="900" alt="입사파와 고정단에서 반사된 파동이 반대 방향으로 진행해 중첩되는 그림"></a>
+      <figcaption>그림을 누르면 전자칠판에 띄울 수 있는 큰 이미지가 열립니다.</figcaption>
+    </figure>
+    <p><strong>진행파</strong>의 마루와 골은 줄을 따라 이동합니다. 줄의 각 점은 평형 위치 주변에서 위아래로 진동합니다. 줄 자체가 파동의 진행 방향으로 쓸려가는 것은 아닙니다.</p>
+    <p>파동이 <strong>고정단</strong>에 닿으면 반사됩니다. 고정한 끝은 움직일 수 없으므로, 고정단의 변위를 상쇄하도록 반사파가 위아래로 뒤집힙니다. 줄 위에서는 <strong>입사파의 변위와 반사파의 변위를 같은 위치, 같은 순간에서 더해</strong> 실제 줄 모양을 구합니다.</p>
+    <p>같은 진폭과 진동수를 가진 파동이 반대 방향으로 진행해 겹치면, 어떤 위치에서는 언제나 두 변위가 상쇄되고, 다른 위치에서는 크게 합쳐집니다. 이렇게 진폭이 최대가 되는 자리와 0인 자리가 고정된 파동을 <strong>정상파</strong>라고 합니다.</p>
+    <details>
+      <summary>식으로 한 번 더 보기</summary>
+      <p class="formula-line">y(x,t) = 2A sin(kx) cos(ωt), &nbsp; k = 2π/λ, &nbsp; ω = 2πf</p>
+      <p>같은 진폭 A의 두 진행파를 더해 얻는 한 가지 표현입니다. 시간에 따라 달라지는 항은 <strong>cos(ωt)</strong>이고, 위치별 최대 변위를 결정하는 항은 <strong>2A |sin(kx)|</strong>입니다. 식에서 x = 0인 고정단의 변위는 모든 순간에 0입니다.</p>
+    </details>
+  </section>
+  <section id="positions">
+    <h2>2. 마디는 항상 0, 배는 진폭이 최대</h2>
+    <figure>
+      <a href="standing-wave-note-2.png" target="_blank" rel="noopener"><img class="note" src="standing-wave-note-2.png" width="1600" height="900" loading="lazy" alt="처음·4분의 1주기·반 주기의 줄 모양을 비교한 그림. 4분의 1주기에는 배도 평형 위치를 통과한다."></a>
+    </figure>
+    <dl class="concept-pairs">
+      <div><dt>마디</dt><dd>두 파동의 변위가 <strong>항상</strong> 상쇄됩니다. 평형 위치를 기준으로 진폭이 0이고, 줄이 진동하는 동안 위치가 고정됩니다.</dd></div>
+      <div><dt>배</dt><dd>그 위치의 진폭이 최대입니다. 위쪽 극점과 아래쪽 극점 사이를 오가므로, <strong>배도 진동 중에는 평형 위치를 통과</strong>합니다.</dd></div>
+    </dl>
+    <p>처음 위로 가장 크게 올라간 배는 <strong>반 주기 T/2가 지나면</strong> 아래로 가장 크게 내려갑니다. 마디는 두 장면 모두 같은 자리에 있습니다. 이웃한 두 마디 사이의 점들은 같은 위상으로 진동하며, 한 마디를 사이에 둔 두 구간은 반대 위상으로 진동합니다.</p>
+    <p>이웃한 <strong>마디에서 마디까지는 λ/2</strong>, 한 마디에서 가장 가까운 <strong>배까지는 λ/4</strong>입니다. 고정된 양쪽 끝도 마디이므로, 내부 마디를 셀 때만 양끝을 뺍니다.</p>
+    <details>
+      <summary>확인 질문 · 줄 전체가 잠시 평평해지면 모든 점이 마디일까?</summary>
+      <p>아닙니다. 줄이 순간적으로 평형 위치를 지나면 배에서도 변위가 0입니다. 그 자리가 마디인지 확인하려면 <strong>다른 시각에도 계속 변위가 0인지</strong> 봐야 합니다.</p>
+    </details>
+  </section>
+  <section id="modes">
+    <h2>3. 반파장이 줄 길이 안에 몇 개 들어갈까?</h2>
+    <figure>
+      <a href="standing-wave-note-3.png" target="_blank" rel="noopener"><img class="note" src="standing-wave-note-3.png" width="1600" height="900" loading="lazy" alt="1차, 2차, 3차 진동 모드에서 반파장이 각각 하나, 둘, 셋 들어가는 비교 그림과 계산값"></a>
+    </figure>
+    <p>양끝을 고정하면 양끝에 모두 마디가 생겨야 합니다. 마디 사이 간격이 λ/2이므로, 길이 L인 줄에 <strong>반파장이 정수 개</strong> 들어가는 모드가 허용됩니다.</p>
+    <p class="formula-line">L = nλ/2 → λ = 2L/n, &nbsp; f = v/λ = nv/(2L)</p>
+    <p>길이 <strong>1.20 m</strong>, 파동 속력 <strong>48 m/s</strong>로 일정한 이상적인 줄에서 계산하면 다음과 같습니다.</p>
+    <table>
+      <caption>양끝 고정 줄의 모드별 파장과 진동수</caption>
+      <thead><tr><th scope="col">모드</th><th scope="col">파장</th><th scope="col">진동수</th><th scope="col">내부 마디 위치</th></tr></thead>
+      <tbody><tr><th scope="row">1차</th><td>2.40 m</td><td>20 Hz</td><td>없음</td></tr>
+      <tr><th scope="row">2차</th><td>1.20 m</td><td>40 Hz</td><td>0.60 m</td></tr>
+      <tr><th scope="row">3차</th><td>0.80 m</td><td>60 Hz</td><td>0.40 m, 0.80 m</td></tr></tbody>
+    </table>
+    <p><strong>3차 모드 계산</strong>에서 줄의 길이를 세 등분하면 마디 간격은 1.20 ÷ 3 = 0.40 m입니다. 왼쪽 끝에서 이 간격을 차례로 더하면 마디는 0, 0.40, 0.80, 1.20 m에 있습니다. 배는 이웃 마디의 중간인 0.20, 0.60, 1.00 m에 있습니다.</p>
+  </section>
+  <section id="explain">
+    <h2>4. 실험에서 본 내용을 근거로 설명하기</h2>
+    <figure>
+      <a href="standing-wave-note-4.png" target="_blank" rel="noopener"><img class="note" src="standing-wave-note-4.png" width="1600" height="900" loading="lazy" alt="3차 모드의 마디를 예측·관찰하고 중첩으로 설명하는 탐구 절차와 오개념 점검"></a>
+    </figure>
+    <ol>
+      <li><strong>예측</strong> · 3차에는 반파장이 3개가 들어가므로 내부 마디가 2개일 것이라고 예상합니다.</li>
+      <li><strong>관찰</strong> · 실험의 1·2·3차 모드에서 줄 모양이 시간에 따라 바뀌어도 움직이지 않는 점을 찾습니다. 양끝을 구분해 내부 마디 수를 기록합니다.</li>
+      <li><strong>설명</strong> · “3차 모드의 이웃 마디 간격은 줄 길이의 1/3이다. 이 위치에서 반대 방향으로 진행하는 두 파동의 변위가 항상 상쇄된다”와 같이 <strong>관찰과 원리</strong>를 연결합니다.</li>
+    </ol>
+    <details>
+      <summary>확인 질문 · 차수가 커지면 줄을 따라 파동이 더 빠르게 진행할까?</summary>
+      <p>줄의 장력과 단위 길이당 질량을 일정하게 두면 파동 속력은 같습니다. 예를 들어 1차에서는 20 × 2.40 = 48 m/s이고, 3차에서는 60 × 0.80 = 48 m/s입니다. 차수가 커질 때는 진동수가 증가하고 파장이 짧아집니다.</p>
+    </details>
+    <details>
+      <summary>적용 질문 · 같은 줄의 4차 모드에서는 내부 마디가 어디에 있을까?</summary>
+      <p>마디 간격은 1.20 ÷ 4 = 0.30 m입니다. 왼쪽 고정단에서부터 0.30, 0.60, 0.90 m에 내부 마디가 있습니다. 파장은 0.60 m, 진동수는 80 Hz입니다.</p>
+    </details>
+    <p class="actions"><a class="button primary" href="./#experiment">정상파 실험으로 확인하기</a></p>
+  </section>
+</main>
+</body>
+</html>

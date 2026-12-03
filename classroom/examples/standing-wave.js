@@ -6,6 +6,13 @@ const LAB_TITLE = '정상파와 공명 통합 실험실';
 const LAB_URL = 'https://wisewhisper.github.io/04_파동과_소리_정상파공명통합.html?v=20261127-nosave-v2&nav=20261127-1';
 const SUBJECT = '물리학';
 const UNIT = '파동의 중첩과 정상파';
+const NOTE_TITLE = '[예시] 정상파에서 마디와 배 찾기';
+const NOTE_DB = 'ww-visual-notes-v1';
+const NOTE_STORES = [['notes', {keyPath: 'id'}]];
+const NOTE_FILES = ['standing-wave-note.png', 'standing-wave-note-2.png',
+  'standing-wave-note-3.png', 'standing-wave-note-4.png'];
+const LEGACY_NOTE_BYTES = 74797;
+const LEGACY_NOTE_HASH = 'd7dfa3f92d4bb1b6bb2bdbb8ba7f43764b60133c2fa088e66dd95edf53796ec3';
 const STAGES = ['도입', '예측', '실험', '분석·토론', '정리·평가'];
 const CRITERIA = ['예측과 근거', '실험 과정·관찰 기록', '결과 해석·과학적 추론', '결론과 적용'];
 const KEYS = {
@@ -172,11 +179,62 @@ async function getAsset(path, type) {
   if (!valid) throw Error('예시 자료 파일 형식이 다릅니다.');
   return new Blob([bytes], {type});
 }
+function isLegacyNoteShape(record) {
+  const page = record?.pages?.[0];
+  return record?.title === NOTE_TITLE && record.subject === SUBJECT && record.unit === UNIT &&
+    record.pages?.length === 1 && page?.name === NOTE_FILES[0] && page?.type === 'image/png' &&
+    page?.blob?.size === LEGACY_NOTE_BYTES;
+}
+async function readExampleNote() {
+  const db = await openDB(NOTE_DB, NOTE_STORES);
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('notes', 'readonly');
+      const request = tx.objectStore('notes').get(EXAMPLE_ID);
+      tx.oncomplete = () => resolve(request.result);
+      tx.onabort = () => reject(tx.error || Error('예시 노트를 읽지 못했습니다.'));
+    });
+  } finally {db.close();}
+}
+async function isLegacyExampleNote(record) {
+  if (!isLegacyNoteShape(record) || !crypto.subtle) return false;
+  const bytes = await record.pages[0].blob.arrayBuffer();
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('') === LEGACY_NOTE_HASH;
+}
+async function saveConceptNote(pages, upgrade) {
+  let result = 'existing';
+  await addAsset(NOTE_DB, NOTE_STORES, tx => {
+    const store = tx.objectStore('notes');
+    const request = store.get(EXAMPLE_ID);
+    request.onsuccess = () => {
+      const existing = request.result;
+      if (existing && !(upgrade && isLegacyNoteShape(existing))) {
+        if (existing.conceptNoteVersion !== 2) result = 'custom';
+        return;
+      }
+      const record = {id: EXAMPLE_ID, title: NOTE_TITLE, subject: SUBJECT, unit: UNIT,
+        size: pages.reduce((total, page) => total + page.blob.size, 0),
+        pages, conceptNoteVersion: 2};
+      if (existing) store.put(record);
+      else store.add(record);
+      result = existing ? 'updated' : 'added';
+    };
+  });
+  return result;
+}
 async function install(plan, update = false) {
   prepareCopy(plan, update);
-  const [pdf, note] = await Promise.all([
-    getAsset('standing-wave.pdf', 'application/pdf'), getAsset('standing-wave-note.png', 'image/png')
+  const [pdf, previousNote] = await Promise.all([
+    getAsset('standing-wave.pdf', 'application/pdf'), readExampleNote()
   ]);
+  const upgrade = await isLegacyExampleNote(previousNote);
+  let pages;
+  if (!previousNote || upgrade) {
+    pages = await Promise.all(NOTE_FILES.map(async name => ({
+      name, type: 'image/png', blob: await getAsset(name + '?notes=2', 'image/png')
+    })));
+  }
   await addAsset('ww-future-school-textbooks-v1', [['books', {keyPath: 'id'}], ['pdfs']], (tx, fail) => {
     const books = tx.objectStore('books');
     const request = books.getAll();
@@ -192,16 +250,10 @@ async function install(plan, update = false) {
       tx.objectStore('pdfs').add(pdf, EXAMPLE_ID);
     };
   });
-  await addAsset('ww-visual-notes-v1', [['notes', {keyPath: 'id'}]], tx => {
-    const store = tx.objectStore('notes');
-    const request = store.get(EXAMPLE_ID);
-    request.onsuccess = () => {
-      if (!request.result) store.add({id: EXAMPLE_ID, title: '[예시] 정상파에서 마디와 배 찾기',
-        subject: SUBJECT, unit: UNIT, size: note.size,
-        pages: [{name: 'standing-wave-note.png', type: 'image/png', blob: note}]});
-    };
-  });
+  const noteResult = pages ? await saveConceptNote(pages, upgrade) :
+    previousNote.conceptNoteVersion === 2 ? 'existing' : 'custom';
   saveCopy(prepareCopy(plan, update));
+  return noteResult;
 }
 
 const element = id => document.getElementById(id);
@@ -275,16 +327,20 @@ async function copy(update) {
     const plan = update ? formPlan() : (savedPlan() || samplePlan);
     if (!plan.title || !plan.goal || plan.steps.some(step => !step)) throw Error('제목, 학습 목표와 단계별 활동을 모두 입력해 주세요.');
     const saveLesson = () => install(plan, update);
-    if (navigator.locks) await navigator.locks.request(EXAMPLE_ID, saveLesson);
-    else await saveLesson();
+    const noteResult = navigator.locks ?
+      await navigator.locks.request(EXAMPLE_ID, saveLesson) : await saveLesson();
     const saved = savedPlan();
     loadEditor(saved);
     displayPlan(saved);
     element('open-classroom').hidden = false;
     element('edit-details').open = true;
-    copyButton.textContent = '복제한 예시 자료 확인';
-    status.textContent = update ? '복제본에 수정 내용을 저장했습니다.' :
-      '수업계획·PDF·노트·단원 연결·가상 배정과 보고서를 이 브라우저에 추가했습니다.';
+    copyButton.textContent = '보강 노트 4쪽 적용';
+    const savedMessage = update ? '복제본에 수정 내용을 저장했습니다.' :
+      '수업계획과 자료를 이 브라우저에 저장했습니다.';
+    const noteMessage = noteResult === 'custom' ?
+      ' 수정한 기존 노트를 보존했습니다. 새 노트는 개념 노트 링크에서 열 수 있습니다.' :
+      ' 보관함의 정상파 예시 노트는 4쪽입니다.';
+    status.textContent = savedMessage + noteMessage;
   } catch (error) {
     status.textContent = '저장 실패 · ' + error.message;
   } finally {
@@ -354,7 +410,7 @@ function start() {
   try {plan = savedPlan()} catch {element('status').textContent = '기존 보관함을 읽을 수 없습니다. 예시는 계속 체험할 수 있습니다.';}
   if (plan) {
     element('open-classroom').hidden = false;
-    element('copy-lesson').textContent = '복제한 예시 자료 확인';
+    element('copy-lesson').textContent = '보강 노트 4쪽 적용';
   }
   displayPlan(plan || samplePlan);
   loadEditor(plan || samplePlan);
