@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121923">
+<title>호수공원 비밀 연구실</title>
+<style>
+:root {color-scheme:dark; --night:#121923; --panel:#1a2531; --line:#364858; --ivory:#f7ead4; --cream:#e4c393; --muted:#c2ced7; --lake:#91d6d7; --room-image:url("room.webp?v=coffee"); --room-ratio:3/2; --window-left:20.5%; --window-top:12%; --window-width:48%; --window-height:31.5%; --window-clip:polygon(0 0,100% 4%,100% 98%,0 100%); --light-left:18.5%; --light-top:51%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 60% 0,#243344 0,var(--night) 55%);color:var(--ivory);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+button,input,textarea,select{font:inherit}
+button,select{color:var(--ivory);background:#26394a;border:1px solid #526677;border-radius:.6rem;padding:.55rem .85rem;cursor:pointer;min-height:44px}
+button:hover,select:hover{background:#344c5f}
+button[aria-pressed=true],button.primary{background:var(--cream);border-color:var(--cream);color:#20180f;font-weight:700}
+:focus-visible{outline:3px solid #9ee0e2;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--lake)}
+.head,.shell{width:min(100% - 2rem,1120px,max(680px,calc((100dvh - 125px) * 1.5)));margin-inline:auto}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;padding:1.15rem 0 .8rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
+.head p{color:var(--lake);font-size:.86rem;letter-spacing:.075em;margin-bottom:.24rem}
+.scene{position:relative;aspect-ratio:var(--room-ratio);isolation:isolate;overflow:hidden;border:1px solid #596371;border-radius:1rem;background-image:var(--room-image),radial-gradient(ellipse at 61% 55%,#513820,#1b2633 58%,#101823);background-size:100% 100%;box-shadow:0 15px 35px #0005}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#070b13ad,transparent 22%);pointer-events:none}
+.scene .atmosphere{position:absolute;z-index:1;left:var(--window-left,12%);top:var(--window-top,9%);width:var(--window-width,31%);height:var(--window-height,42%);opacity:.36;mix-blend-mode:screen;pointer-events:none;transition:background .4s;clip-path:var(--window-clip, polygon(0 5%,100% 0,100% 100%,0 95%))}
+.scene[data-window=dawn] .atmosphere{background:linear-gradient(160deg,#ea7f56 10%,#c06ca6 63%,#f3bb6f)}
+.scene[data-window=rain] .atmosphere{background:repeating-linear-gradient(110deg,#94b6e7 0 1px,transparent 2px 12px),#5684ad}
+.scene .light{position:absolute;left:var(--light-left,64%);top:var(--light-top,55%);width:25%;height:35%;background:radial-gradient(ellipse,var(--lamp-color,transparent),transparent 72%);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.62;pointer-events:none}
+.room-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.room-controls button{background:#2b2018;border-color:#ae8e69}
+.room-controls button:hover{background:#4b3424}
+.target{position:absolute;z-index:2;background:transparent;border:0;padding:0;min-height:0;color:transparent}
+.target:hover,.target:focus-visible{background:#fff0ce0c;outline:1px solid #ffe2b3aa}
+.desk-target{left:15%;top:59%;width:38%;height:21%}
+.chair-target{left:70%;top:50%;width:21%;height:30%}
+.walker{position:absolute;left:54%;top:96%;height:60%;width:16%;transform:translate(-50%,-100%);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
+.walker::after{content:"";position:absolute;z-index:-1;bottom:-1%;left:12%;width:76%;height:6%;border-radius:50%;background:#1b0e09aa;filter:blur(4px)}
+.walker-figure{position:absolute;inset:0;transform-origin:50% 96%;transform:scaleX(var(--facing,1));clip-path:inset(0);transition:filter .18s,clip-path .36s ease}
+.walker-figure img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);display:block}
+.walker-leg,.walker-upper{visibility:hidden}
+.walker[data-moving=true] .walker-still{visibility:hidden}
+.walker[data-moving=true] .walker-upper{visibility:visible;clip-path:inset(0 0 42% 0)}
+.walker[data-moving=true] .walker-leg{visibility:visible;animation:stride .84s ease-in-out infinite}
+.walker-leg.front{clip-path:polygon(0 56%,55% 56%,49% 100%,0 100%);transform-origin:44% 56%}
+.walker-leg.back{clip-path:polygon(54% 56%,100% 56%,100% 100%,49% 100%);transform-origin:66% 56%;animation-delay:-.42s!important}
+@keyframes stride{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+
+.walker[data-moving=true] .walker-figure{animation:step .42s ease-in-out infinite}
+.walker[data-pressing=true] .walker-figure{animation:press .3s ease-in-out}
+@keyframes step{0%,100%{transform:translateY(0) rotate(-1.4deg) scaleX(var(--facing,1))}50%{transform:translateY(-1.8%) rotate(1.4deg) scaleX(var(--facing,1))}}
+@keyframes press{50%{transform:rotate(-6deg) scaleX(var(--facing,1));filter:brightness(1.08)}}
+.scene[data-student=seated] .walker,.scene[data-student=sipping] .walker,.scene[data-student=pouring] .walker{opacity:0;transform:translate(-4%,-78%)}
+.scene[data-student=seated] .walker-figure,.scene[data-student=sipping] .walker-figure,.scene[data-student=pouring] .walker-figure{clip-path:inset(0 0 22% 0)}
+@media(prefers-reduced-motion:reduce){.walker,.walker-figure,.walker[data-moving=true] .walker-figure,.walker[data-pressing=true] .walker-figure{animation:none;transition:none}}
+.student-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:polygon(66% 36%,92% 36%,92% 89%,64% 89%,63% 76%,59% 76%,59% 67%,66% 67%);opacity:0;transition:opacity .45s ease}
+.scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip,.scene[data-student=pouring] .student-pour{opacity:1}
+.student-pour{clip-path:polygon(72% 38%,90% 38%,91% 84%,84% 88%,65% 88%,63% 78%,54% 75%,54% 62%,61% 50%,72% 47%)}
+.pour-stream{position:absolute;z-index:1;pointer-events:none;left:67.94%;top:59.9%;width:.22%;height:1.9%;background:linear-gradient(180deg,transparent,#ffedc8dc,transparent);opacity:0}
+.scene[data-student=pouring] .pour-stream{animation:water-flow .35s linear infinite}
+@keyframes water-flow{0%{opacity:.25;translate:0 -12%}100%{opacity:.72;translate:0 12%}}
+@media(prefers-reduced-motion:reduce){.scene[data-student=pouring] .pour-stream{animation:none;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.student-pose{transition:none}}
+.coffee-steam{position:absolute;left:var(--cup-x,63.2%);top:var(--cup-y,69.8%);width:1.7%;height:8%;transform:translate(-50%,-100%);pointer-events:none}
+.coffee-steam span{position:absolute;bottom:0;width:42%;height:88%;background:radial-gradient(ellipse,#fff4df9c,transparent 65%);filter:blur(.8px);animation:steam 2.8s ease-out infinite}
+.coffee-steam span+span{left:42%;animation-delay:-1.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(15%) scale(.7)}35%{opacity:.86}100%{opacity:0;transform:translate(40%,-70%) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.coffee-steam span{animation:none;opacity:.48}}
+.scene::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,#120b07 0,#372417 38%,#120b07 100%);transform-origin:left;animation:door-reveal .68s cubic-bezier(.22,.72,.26,1) both}
+@keyframes door-reveal{to{transform:scaleX(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.scene::after{display:none}}
+.room-frame,.room-token{position:absolute;pointer-events:none}
+.room-frame{left:75.2%;top:37%;width:5.2%;aspect-ratio:16/9;object-fit:cover;border:2px solid #b9925e;transform:rotate(6deg);box-shadow:0 2px 5px #110d09ab}
+.room-token{left:94%;top:41%;font-size:clamp(13px,2vw,27px);color:#e5f5f6;line-height:1;text-shadow:0 0 12px #8df7ff}
+.workbench-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.workbench-head h2{margin:0}
+.workbench-close{background:#201a17;border-color:#88735d}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;padding:.75rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.nav button{font-size:.875rem;padding:.42rem .25rem}
+.workbench-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;align-items:start}
+.shell:has(#workbench:not([hidden])){width:min(100% - 2rem,1280px)}
+#workbench{background:#1d242a;border-color:#8c745a;padding:.75rem}
+#workbench[data-location=chair] .nav{display:none}
+#workbench canvas{max-height:220px;object-fit:contain}
+@media(min-width:900px){
+  .shell{transition:width .24s ease}
+  .workbench-wrap{grid-template-columns:minmax(0,1fr) minmax(0,0px);column-gap:0;transition:grid-template-columns .24s ease,column-gap .24s ease}
+  .workbench-wrap:has(#workbench:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,355px);column-gap:.85rem}
+  #workbench{min-width:0;overflow-x:hidden}
+  @media(prefers-reduced-motion:reduce){.shell,.workbench-wrap{transition:none}}
+  #workbench{max-height:calc(100dvh - 125px);overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:899px){
+  #workbench:not([hidden]){max-height:42dvh;overflow:auto;overscroll-behavior:contain}
+  .shell:has(#workbench:not([hidden])){width:min(100% - 1rem,760px)}
+}
+.panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);padding:1rem;box-shadow:0 10px 24px #0003}
+.panel h2{font-size:1.25rem;margin-bottom:.55rem}
+.panel h3{font-size:1rem}
+.panel p{margin:.45rem 0;color:var(--muted)}
+.stack>*+*{margin-top:.7rem}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.small{font-size:.86rem}
+.readout{color:var(--lake)!important;min-height:1.4em}
+canvas{display:block;width:100%;height:auto;border-radius:.65rem;background:#101b27;border:1px solid var(--line)}
+input[type=range]{accent-color:var(--lake);min-width:0;width:100%;min-height:28px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{margin-bottom:.28rem}
+label.range{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:.45rem}
+label.range input{grid-column:1/-1}
+textarea,input[type=text]{width:100%;background:#101b27;border:1px solid #607383;border-radius:.5rem;color:var(--ivory);padding:.65rem}
+textarea{min-height:8rem;resize:vertical}
+hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
+.swatch{height:4.5rem;border:1px solid #607383;border-radius:.6rem;background:var(--lamp-color,#000);color:var(--swatch-text,#fff);display:grid;place-items:center;font-weight:750}
+.frame{margin:.65rem 0;border:6px solid #9c764b;background:#101b27;border-radius:.3rem;padding:.4rem}
+.frame img{display:block;width:100%;height:auto}
+.frame figcaption{margin-top:.35rem;font-size:.86rem}
+.footer{color:var(--muted);font-size:.82rem;padding:.4rem 0 1rem}
+@media(max-width:830px){.head,.shell{width:min(100% - 1rem,760px)}.head{padding-top:.8rem}}
+@media(max-width:460px){.room-controls button{font-size:.82rem}.nav{gap:.3rem;grid-template-columns:repeat(3,minmax(0,1fr))}.head{align-items:start}}
+
+/* Premium A5: preserve the room image and all interaction coordinates. */
+:root{--night:#14232f;--panel:#203341;--line:#637984;--ivory:#f6efe3;--cream:#dfc59c;--muted:#d0dce0;--lake:#9bdfdf}
+body{background:radial-gradient(ellipse at 55% 0,#435965 0,#233847 40%,var(--night) 82%)}
+.head{border-bottom:1px solid #d7bd932e;margin-bottom:.55rem}
+.head p{letter-spacing:.12em;color:#b9e0df}
+.head h1{font-weight:680;letter-spacing:-.04em}
+#returnToLobby{color:var(--ivory);border:1px solid #d4bc91;border-radius:.65rem;text-decoration:none;padding:.55rem .8rem;white-space:nowrap;font-size:.86rem}
+.scene{border-color:#dfc59c88;box-shadow:0 18px 50px #08131b77,0 0 0 3px #bdcdd314}
+.room-controls button{background:#233a48;border-color:#a89576}
+.room-controls button:hover{background:#365264}
+#workbench{background:#20313c;border-color:#c4ad8b}
+.workbench-close{background:#314552;border-color:#bda78b}
+.panel{box-shadow:0 12px 30px #0d192a44}
+@media(max-width:460px){#returnToLobby{font-size:.75rem;padding:.5rem}}
+
+</style>
+</head>
+<body>
+<header class="head"><div><p>나만의 물리 탐구 공간</p><h1>호수공원 비밀 연구실</h1></div><a id="returnToLobby" href="../premium-a13.html?v=A13" hidden>중앙 로비로</a></header>
+<main class="shell">
+  <div class="workbench-wrap">
+  <div class="room-view">
+  <section class="scene" id="scene" data-window="night" aria-label="은파호수가 보이는 연구실">
+    <div class="atmosphere" aria-hidden="true"></div><div class="light" aria-hidden="true"></div>
+    <div class="walker" id="walker" aria-hidden="true"><div class="walker-figure"><img class="walker-still" src="student-walk.webp" alt=""><img class="walker-leg back" src="student-walk.webp" alt=""><img class="walker-leg front" src="student-walk.webp" alt=""><img class="walker-upper" src="student-walk.webp" alt=""></div></div>
+    <img class="student-pose student-seated" src="student-seated.webp" alt="">
+    <img class="student-pose student-sip" src="student-sip.webp" alt="">
+    <img class="student-pose student-pour" src="student-pour.webp" alt="">
+    <span class="pour-stream" aria-hidden="true"></span>
+    <img class="room-frame" id="roomFrame" alt="" hidden>
+    <span class="room-token" id="roomToken" aria-hidden="true" hidden>✦</span>
+    <div class="coffee-steam" id="coffeeSteam" aria-hidden="true" hidden><span></span><span></span></div>
+    <button class="target desk-target" type="button" tabindex="-1" aria-hidden="true"></button>
+    <button class="target chair-target" type="button" tabindex="-1" aria-hidden="true"></button>
+  </section>
+  <div class="room-controls" aria-label="연구실 이동">
+    <button id="openWorkbench" type="button" aria-controls="workbench" aria-expanded="false">연구 책상</button>
+    <button id="openRest" type="button" aria-controls="workbench" aria-expanded="false">창가에서 쉬기</button>
+  </div>
+  <p id="roomStatus" class="readout small" role="status" hidden></p>
+  </div>
+  <section id="workbench" class="panel" aria-labelledby="workbenchTitle" hidden>
+    <header class="workbench-head">
+      <h2 id="workbenchTitle">연구 책상</h2>
+      <button class="workbench-close" id="closeWorkbench" type="button">닫기</button>
+    </header>
+    <nav class="nav" aria-label="연구실 도구">
+      <button data-panel="wave">줄 실험</button><button data-panel="ripple">물결 수조</button>
+      <button data-panel="lamp">조명</button><button data-panel="window">호수 창문</button>
+      <button data-panel="wall">발견의 벽</button><button data-panel="notes">노트·편지</button>
+    </nav>
+      <section id="home" class="stack" aria-labelledby="homeTitle">
+        <h2 id="homeTitle" tabindex="-1">오늘의 탐구</h2>
+        <p>줄 실험에서 가운데가 마디가 되는 진동을 찾으면 비밀 서랍이 열립니다.</p>
+        <div id="resumeBox" hidden>
+          <hr><h3>지난번에 남긴 편지</h3><p id="resumeQuestion"></p><button data-panel="notes">편지 이어 보기</button>
+        </div>
+      </section>
+      <section id="wave" class="stack" aria-labelledby="waveTitle" hidden>
+        <h2 id="waveTitle" tabindex="-1">양끝을 고정한 줄</h2>
+        <p>줄을 진동시키고 가운데 점을 보세요. 어느 모드에서 이 점이 마디가 되나요?</p>
+        <p class="small">줄의 움직임을 관찰하기 쉽게 느리게 표시합니다.</p>
+        <fieldset><legend>진동 모드</legend><div class="row"><button data-mode="1">1차</button><button data-mode="2">2차</button><button data-mode="3">3차</button></div></fieldset>
+        <canvas id="waveCanvas" width="600" height="245" aria-label="고정된 두 끝 사이에서 진동하는 줄과 중심 표시"></canvas>
+        <div class="row"><button id="wavePlay">정지</button><button id="waveReset">초기화</button><button id="checkWave" class="primary">가운데 확인</button></div>
+        <p class="readout small" id="waveResult" role="status">점선은 줄의 가운데를 표시합니다.</p>
+        <p class="small" id="waveDetail"></p>
+        <div id="drawer" hidden><hr><h3>비밀 서랍</h3><p>줄의 가운데를 지키는 마디를 발견했습니다.</p><button id="collect">은빛 마디 표식 수집</button><p class="readout small" id="collectResult" role="status"></p></div>
+      </section>
+      <section id="ripple" class="stack" aria-labelledby="rippleTitle" hidden>
+        <h2 id="rippleTitle" tabindex="-1">두 파원이 만드는 물결</h2>
+        <p>파원 간격과 위상차를 바꾸며 마디가 어디에 생기는지 관찰해 보세요.</p>
+        <canvas id="rippleCanvas" width="480" height="270" aria-label="두 파원이 만든 물결 변위 또는 진폭 분포"></canvas>
+        <label class="range">파원 간격 <output id="distanceOut"></output><input id="distance" type="range" min="1" max="5" step=".25" value="3"></label>
+        <label class="range">위상차 <output id="phaseOut"></output><input id="phase" type="range" min="0" max="360" step="15" value="0"></label>
+        <div class="row"><button id="ripplePlay">정지</button><button id="rippleReset">초기화</button><button id="amplitude" aria-pressed="false">진폭 보기</button><button id="saveRipple" class="primary">발견의 벽에 걸기</button></div>
+        <p class="small" id="rippleLegend">밝을수록 위쪽 변위, 어두울수록 아래쪽 변위입니다. 노란 점은 파원입니다.</p>
+        <p class="small">두 파원의 파장과 진폭은 같고 물결의 감쇠와 수조 벽에서의 반사는 생략했습니다.</p>
+        <p class="readout small" id="rippleResult" role="status"></p>
+      </section>
+      <section id="lamp" class="stack" aria-labelledby="lampTitle" hidden>
+        <h2 id="lampTitle" tabindex="-1">빛을 더하는 조명</h2>
+        <p>빨강, 초록, 파랑 빛의 밝기를 조절해 색을 섞어 보세요.</p>
+        <div id="swatch" class="swatch" aria-live="off"></div>
+        <label class="range">빨강 <output id="redOut"></output><input id="red" type="range" min="0" max="255"></label>
+        <label class="range">초록 <output id="greenOut"></output><input id="green" type="range" min="0" max="255"></label>
+        <label class="range">파랑 <output id="blueOut"></output><input id="blue" type="range" min="0" max="255"></label>
+        <div class="row"><button id="lampReset">따뜻한 조명</button><button id="lampWhite">흰색</button><button id="lampOff">끄기</button></div>
+        <p class="small">세 채널이 모두 최대면 흰색이 됩니다.</p>
+      </section>
+      <section id="window" class="stack" aria-labelledby="windowTitle" hidden>
+        <h2 id="windowTitle" tabindex="-1">은파호수 창문</h2>
+        <p>오늘 탐구를 함께할 호수의 빛을 골라 보세요.</p>
+        <div class="row"><button data-window="night">노을</button><button data-window="dawn">새벽</button><button data-window="rain">비 내리는 저녁</button></div>
+        <p class="readout small" id="windowResult" role="status"></p>
+      </section>
+      <section id="wall" class="stack" aria-labelledby="wallTitle" hidden>
+        <h2 id="wallTitle" tabindex="-1">발견의 벽</h2>
+        <div id="tokenBox"><h3>수집한 표식</h3><p id="tokenText"></p></div>
+        <div>
+          <h3>물결 액자</h3><p id="frameEmpty">물결 수조에서 관찰한 장면을 액자로 걸 수 있어요.</p>
+          <figure id="rippleFrame" class="frame" hidden><img id="rippleImage" alt="두 파원에서 발생한 물결의 저장 장면"><figcaption id="frameCaption"></figcaption></figure>
+        </div>
+      </section>
+      <section id="notes" class="stack" aria-labelledby="notesTitle" hidden>
+        <h2 id="notesTitle" tabindex="-1">탐구 노트와 나에게 보내는 편지</h2>
+        <label for="note">오늘의 관찰</label><textarea id="note" maxlength="8000" placeholder="바꾼 조건과 달라진 점을 기록해 보세요."></textarea>
+        <label for="letter">다음에 이어갈 질문</label><input id="letter" type="text" maxlength="240" placeholder="어떤 조건을 더 살펴보고 싶나요?">
+        <div class="row"><button class="primary" id="saveNotes">기록 저장</button></div>
+        <p class="readout small" id="notesResult" role="status"></p>
+      </section>
+      <section id="coffee" class="stack coffee-panel" aria-labelledby="coffeeTitle" hidden>
+        <h2 id="coffeeTitle" tabindex="-1">창가의 드립 커피</h2>
+        <p>드리퍼에 원두를 담고 커피포트로 천천히 물을 부어 보세요.</p>
+        <div class="row">
+          <button id="brewCoffee" class="primary">커피 내리기</button>
+          <button id="sitWithCoffee">창가에 앉기</button>
+          <button id="sipCoffee" hidden>한 모금 마시기</button>
+        </div>
+        <p class="readout small" id="coffeeStatus" role="status"></p>
+      </section>
+  </section>
+  </div>
+  <p class="footer" id="storageMessage">탐구 기록과 조명 설정은 이 브라우저에 저장됩니다.</p>
+</main>
+<script>
+'use strict';
+const get = (id) => document.getElementById(id);
+const storageKey = 'eunpa-study-room-v1';
+get('returnToLobby').hidden = window.top !== window.self || new URLSearchParams(location.search).get('entry') !== 'school';
+const warmLamp = [255, 161, 74];
+let state = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  if (saved && typeof saved === 'object') state = saved;
+} catch {
+  get('storageMessage').textContent = '이 환경에서는 저장된 기록을 불러오기 어렵습니다.';
+}
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    return true;
+  } catch {
+    get('storageMessage').textContent = '이 브라우저에서 저장할 수 없어 기록과 설정이 현재 화면에서만 유지됩니다.';
+    return false;
+  }
+}
+
+const workbench = get('workbench');
+const scene = get('scene');
+const walker = get('walker');
+const panels = ['home','wave','ripple','lamp','window','wall','notes','coffee'];
+const places = {entrance:[54,96], desk:[58,88], chair:[69.7,86.2]};
+const routes = {
+  'entrance:desk': [[56,93]], 'entrance:chair': [[59,93],[68,92]],
+  'desk:chair': [[59,92],[68,92]], 'chair:desk': [[68,92],[59,92]]
+};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let place = 'entrance';
+let moving = false;
+let sipTimer = 0;
+let pourTimer = 0;
+let panelAt = null;
+function showRoomStatus(message) {
+  const status = get('roomStatus');
+  status.hidden = !message;
+  status.textContent = message;
+}
+function setStudent(pose) {
+  scene.dataset.student = pose;
+  get('sitWithCoffee').textContent = pose === 'standing' ? '앉기' : '일어서기';
+}
+function setPosition([x,y]) {
+  walker.style.left = x + '%';
+  walker.style.top = y + '%';
+}
+setStudent('standing');
+setPosition(places.entrance);
+function walkSegment(from,to) {
+  const dx=to[0]-from[0],dy=to[1]-from[1];
+  if (dx) walker.style.setProperty('--facing',dx<0?1:-1);
+  const duration = Math.hypot(dx,dy)*49;
+  if (reducedMotion.matches || duration<1) { setPosition(to); return Promise.resolve(); }
+  return new Promise(resolve=>{
+    let start;
+    function advance(now) {
+      start ??= now;
+      const progress=Math.min(1,(now-start)/duration);
+      setPosition([from[0]+dx*progress,from[1]+dy*progress]);
+      if (progress<1) requestAnimationFrame(advance);
+      else resolve();
+    }
+    requestAnimationFrame(advance);
+  });
+}
+function openPanel(location) {
+  panelAt = location;
+  workbench.dataset.location = location;
+  get('workbenchTitle').textContent = location === 'chair' ? '창가 탁자' : '연구 책상';
+  workbench.hidden = false;
+  get(location === 'chair' ? 'openRest' : 'openWorkbench').setAttribute('aria-expanded','true');
+  showPanel(location === 'chair' ? 'coffee' : lastDeskPanel);
+}
+function closePanel(restoreFocus=false) {
+  workbench.hidden = true;
+  get('openWorkbench').setAttribute('aria-expanded','false');
+  get('openRest').setAttribute('aria-expanded','false');
+  if (restoreFocus) get(panelAt === 'chair' ? 'openRest' : 'openWorkbench').focus();
+  scheduleFrame();
+}
+async function visit(location) {
+  if (moving) return;
+  if (place !== location) {
+    moving = true;
+    clearTimeout(sipTimer);
+    stopPour(false);
+    closePanel();
+    if (scene.dataset.student !== 'standing') {
+      setStudent('standing');
+      if (!reducedMotion.matches) await new Promise(resolve=>setTimeout(resolve,330));
+    }
+    showRoomStatus(location === 'desk' ? '연구 책상으로 이동 중입니다.' : '창가 의자로 이동 중입니다.');
+    walker.dataset.moving='true';
+    let from=places[place];
+    for (const next of [...(routes[place+':'+location] || []),places[location]]) {
+      await walkSegment(from,next);
+      from=next;
+    }
+    walker.dataset.moving='false';
+    place=location;
+  }
+  if (location === 'chair') {
+    walker.style.setProperty('--facing',1);
+    if (scene.dataset.student === 'standing') setStudent('seated');
+    showRoomStatus('창가에 앉았습니다.');
+  } else {
+    walker.style.setProperty('--facing',1);
+    walker.dataset.pressing='true';
+    if (!reducedMotion.matches) await new Promise(resolve=>setTimeout(resolve,260));
+    walker.dataset.pressing='false';
+    showRoomStatus('');
+  }
+  moving=false;
+  openPanel(location);
+}
+get('openWorkbench').onclick = () => visit('desk');
+get('openRest').onclick = () => visit('chair');
+document.querySelector('.desk-target').onclick = () => visit('desk');
+document.querySelector('.chair-target').onclick = () => visit('chair');
+get('closeWorkbench').onclick = () => closePanel(true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!workbench.hidden) closePanel(true);
+});
+function stopPour(complete) {
+  if (!pourTimer) return;
+  clearTimeout(pourTimer);
+  pourTimer = 0;
+  get('brewCoffee').disabled = false;
+  get('sitWithCoffee').disabled = false;
+  if (complete) {
+    setStudent('seated');
+    get('brewCoffee').textContent = '다시 내리기';
+    get('sipCoffee').hidden = false;
+    get('coffeeSteam').hidden = false;
+    get('coffeeStatus').textContent = '포트를 내려놓았습니다. 드립 커피가 준비됐어요.';
+  } else {
+    get('coffeeStatus').textContent = '커피 내리기를 멈췄습니다.';
+  }
+}
+get('brewCoffee').onclick = () => {
+  clearTimeout(sipTimer);
+  get('brewCoffee').disabled = true;
+  get('sitWithCoffee').disabled = true;
+  get('sipCoffee').hidden = true;
+  get('coffeeSteam').hidden = true;
+  get('coffeeStatus').textContent = '포트를 들어 드리퍼에 물을 붓습니다.';
+  setStudent('pouring');
+  pourTimer = setTimeout(() => stopPour(true),2600);
+};
+get('sitWithCoffee').onclick = () => {
+  clearTimeout(sipTimer);
+  const sitting=scene.dataset.student==='standing';
+  setStudent(sitting?'seated':'standing');
+  showRoomStatus(sitting?'창가에 앉았습니다.':'의자 옆에 섰습니다.');
+};
+get('sipCoffee').onclick = () => {
+  get('sipCoffee').hidden = true;
+  get('coffeeSteam').hidden = true;
+  get('coffeeStatus').textContent = '향이 천천히 퍼집니다.';
+  setStudent('sipping');
+  sipTimer = setTimeout(() => setStudent('seated'),1500);
+};
+let lastDeskPanel='home';
+let active = 'home';
+let frameId = 0;
+let lastFrame = null;
+document.querySelectorAll('[data-panel]').forEach((button) => {
+  button.addEventListener('click', () => showPanel(button.dataset.panel));
+});
+function showPanel(name) {
+  active = name;
+  if(panelAt==='desk') lastDeskPanel=name;
+  panels.forEach((panel) => { get(panel).hidden = panel !== name; });
+  workbench.querySelectorAll('.nav button').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.panel === name));
+  });
+  if (name === 'wall') refreshWall();
+  if (name === 'wave') drawWave();
+  if (name === 'ripple') drawRipple();
+  const heading = get(name + 'Title');
+  heading.focus({preventScroll:true});
+  workbench.scrollTop = 0;
+  scheduleFrame();
+}
+function scheduleFrame() {
+  const playing = !workbench.hidden && ((active === 'wave' && wave.playing) || (active === 'ripple' && ripple.playing));
+  if (playing && !frameId) {
+    lastFrame = null;
+    frameId = requestAnimationFrame(animate);
+  }
+  if (!playing && frameId) {
+    cancelAnimationFrame(frameId);
+    frameId = 0;
+    lastFrame = null;
+  }
+}
+function animate(now) {
+  const dt = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, .04);
+  lastFrame = now;
+  if (active === 'wave' && wave.playing) {
+    wave.time += dt;
+    drawWave();
+  }
+  if (active === 'ripple' && ripple.playing) {
+    ripple.time += dt;
+    drawRipple();
+  }
+  frameId = requestAnimationFrame(animate);
+}
+
+const wave = {mode:1, time:0, playing:true};
+const waveCtx = get('waveCanvas').getContext('2d');
+function drawWave() {
+  const {width, height} = waveCtx.canvas;
+  const left = 42, right = width - 42, mid = height / 2, amp = 71;
+  waveCtx.clearRect(0, 0, width, height);
+  waveCtx.strokeStyle = '#657f92';
+  waveCtx.setLineDash([5, 7]);
+  waveCtx.beginPath();
+  waveCtx.moveTo(left, mid);
+  waveCtx.lineTo(right, mid);
+  waveCtx.moveTo(width / 2, 26);
+  waveCtx.lineTo(width / 2, height - 26);
+  waveCtx.stroke();
+  waveCtx.setLineDash([]);
+  const factor = Math.cos(2 * Math.PI * .52 * wave.mode * wave.time);
+  waveCtx.strokeStyle = '#a0e1e1';
+  waveCtx.lineWidth = 4;
+  waveCtx.beginPath();
+  for (let px = left; px <= right; px++) {
+    const x = (px - left) / (right - left);
+    const y = mid - amp * Math.sin(wave.mode * Math.PI * x) * factor;
+    if (px === left) waveCtx.moveTo(px, y);
+    else waveCtx.lineTo(px, y);
+  }
+  waveCtx.stroke();
+  waveCtx.lineWidth = 1;
+  waveCtx.fillStyle = '#eed0a3';
+  for (let i = 0; i <= wave.mode; i++) {
+    waveCtx.beginPath();
+    waveCtx.arc(left + (right - left) * i / wave.mode, mid, 5, 0, 2 * Math.PI);
+    waveCtx.fill();
+  }
+  waveCtx.fillStyle = '#fff5d9';
+  waveCtx.beginPath();
+  waveCtx.arc(width / 2, mid - amp * Math.sin(wave.mode * Math.PI / 2) * factor, 7, 0, 2 * Math.PI);
+  waveCtx.fill();
+  waveCtx.font = '18px system-ui';
+  waveCtx.textAlign = 'center';
+  waveCtx.fillText('가운데', width / 2, height - 11);
+}
+function setMode(mode) {
+  wave.mode = mode;
+  wave.time = 0;
+  document.querySelectorAll('[data-mode]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.mode) === mode));
+  });
+  get('waveResult').textContent = '점선은 줄의 가운데를 표시합니다.';
+  get('waveDetail').textContent = '';
+  drawWave();
+}
+document.querySelectorAll('[data-mode]').forEach((button) => {
+  button.onclick = () => setMode(Number(button.dataset.mode));
+});
+function setPlaying(experiment, id, playing) {
+  experiment.playing = playing;
+  get(id).textContent = playing ? '정지' : '재생';
+  scheduleFrame();
+}
+get('wavePlay').onclick = () => setPlaying(wave, 'wavePlay', !wave.playing);
+get('waveReset').onclick = () => {
+  setMode(1);
+  setPlaying(wave, 'wavePlay', true);
+};
+get('checkWave').onclick = () => {
+  if (wave.mode === 2) {
+    state.unlocked = true;
+    persist();
+    get('waveResult').textContent = '2차 모드에서 가운데는 마디입니다. 비밀 서랍이 열렸어요.';
+    get('waveDetail').textContent = '줄 길이를 L이라 하면 2차 모드의 마디는 양끝과 L/2에 생깁니다.';
+    refreshDrawer();
+  } else {
+    get('waveResult').textContent = '이 모드의 가운데는 배입니다. 시간에 따라 위아래로 움직여요.';
+    get('waveDetail').textContent = '한순간 변위가 0인 점과, 언제나 변위가 0인 마디를 구분해 보세요.';
+  }
+};
+function refreshDrawer() {
+  get('drawer').hidden = !state.unlocked;
+  get('collect').disabled = Boolean(state.token);
+  get('collectResult').textContent = state.token ? '은빛 마디 표식이 발견의 벽에 있습니다.' : '';
+}
+get('collect').onclick = () => {
+  state.token = true;
+  persist();
+  refreshDrawer();
+  refreshWall();
+};
+
+const ripple = {time:0, playing:true, amplitude:false};
+const rippleCtx = get('rippleCanvas').getContext('2d');
+const raster = document.createElement('canvas');
+raster.width = 240;
+raster.height = 135;
+const rasterCtx = raster.getContext('2d');
+const pixels = rasterCtx.createImageData(raster.width, raster.height);
+const waveField = new Float32Array(raster.width * raster.height * 2);
+const wavelengthPixels = 31;
+function recalculateRipple() {
+  const distance = Number(get('distance').value);
+  const phase = Number(get('phase').value);
+  const midX = raster.width / 2;
+  const midY = raster.height / 2;
+  const offset = distance * wavelengthPixels / 2;
+  const k = 2 * Math.PI / wavelengthPixels;
+  const phaseOffset = phase * Math.PI / 180;
+  for (let y = 0; y < raster.height; y++) {
+    for (let x = 0; x < raster.width; x++) {
+      const first = -k * Math.hypot(x - (midX - offset), y - midY);
+      const second = -k * Math.hypot(x - (midX + offset), y - midY) + phaseOffset;
+      const index = 2 * (y * raster.width + x);
+      waveField[index] = (Math.cos(first) + Math.cos(second)) / 2;
+      waveField[index + 1] = (Math.sin(first) + Math.sin(second)) / 2;
+    }
+  }
+  get('distanceOut').textContent = distance + ' λ';
+  get('phaseOut').textContent = phase + '°';
+  drawRipple();
+}
+function drawRipple() {
+  const timePhase = 2 * Math.PI * .67 * ripple.time;
+  const sine = Math.sin(timePhase);
+  const cosine = Math.cos(timePhase);
+  const rgba = pixels.data;
+  for (let i = 0, p = 0; i < waveField.length; i += 2, p += 4) {
+    const c = waveField[i], s = waveField[i + 1];
+    const intensity = ripple.amplitude ? Math.hypot(c, s) : (c * sine + s * cosine + 1) / 2;
+    rgba[p] = 10 + 183 * intensity * intensity;
+    rgba[p + 1] = 31 + 200 * intensity;
+    rgba[p + 2] = 49 + 184 * intensity;
+    rgba[p + 3] = 255;
+  }
+  rasterCtx.putImageData(pixels, 0, 0);
+  rippleCtx.drawImage(raster, 0, 0, rippleCtx.canvas.width, rippleCtx.canvas.height);
+  rippleCtx.fillStyle = '#ffdc92';
+  const center = rippleCtx.canvas.width / 2;
+  const offset = Number(get('distance').value) * wavelengthPixels;
+  for (const x of [center - offset, center + offset]) {
+    rippleCtx.beginPath();
+    rippleCtx.arc(x, rippleCtx.canvas.height / 2, 4, 0, 2 * Math.PI);
+    rippleCtx.fill();
+  }
+}
+get('distance').oninput = get('phase').oninput = recalculateRipple;
+get('ripplePlay').onclick = () => setPlaying(ripple, 'ripplePlay', !ripple.playing);
+function setAmplitude(amplitude) {
+  ripple.amplitude = amplitude;
+  get('amplitude').setAttribute('aria-pressed', String(amplitude));
+  get('amplitude').textContent = amplitude ? '순간 변위 보기' : '진폭 보기';
+  get('rippleLegend').textContent = amplitude ?
+    '어두운 곳일수록 진폭이 작습니다. 가장 어두운 띠는 마디를 나타냅니다.' :
+    '밝을수록 위쪽 변위, 어두울수록 아래쪽 변위입니다. 노란 점은 파원입니다.';
+  drawRipple();
+}
+get('amplitude').onclick = () => setAmplitude(!ripple.amplitude);
+get('rippleReset').onclick = () => {
+  get('distance').value = '3';
+  get('phase').value = '0';
+  ripple.time = 0;
+  setAmplitude(false);
+  setPlaying(ripple, 'ripplePlay', true);
+  recalculateRipple();
+  get('rippleResult').textContent = '';
+};
+get('saveRipple').onclick = () => {
+  state.frame = {
+    data: get('rippleCanvas').toDataURL('image/jpeg', .8),
+    label: '파원 간격 ' + get('distanceOut').textContent + ' · 위상차 ' + get('phaseOut').textContent +
+      ' · ' + (ripple.amplitude ? '진폭' : '순간 변위')
+  };
+  get('rippleResult').textContent = persist() ? '현재 물결을 발견의 벽에 걸었어요.' : '현재 화면의 발견의 벽에 물결을 걸었어요.';
+  refreshWall();
+};
+function refreshWall() {
+  get('tokenText').textContent = state.token ? '은빛 마디 표식' : '양끝을 고정한 줄 실험에서 비밀 서랍을 찾아보세요.';
+  const frame = state.frame;
+  const valid = typeof frame?.data === 'string' && frame.data.startsWith('data:image/jpeg;base64,');
+  get('frameEmpty').hidden = valid;
+  get('rippleFrame').hidden = !valid;
+  get('roomFrame').hidden = !valid;
+  get('roomToken').hidden = !state.token;
+  if (valid) {
+    get('rippleImage').src = frame.data;
+    get('roomFrame').src = frame.data;
+    get('frameCaption').textContent = frame.label;
+  }
+}
+
+const channels = ['red', 'green', 'blue'];
+function setLamp(values, save = true) {
+  channels.forEach((id, index) => {
+    get(id).value = values[index];
+    get(id + 'Out').textContent = get(id).value;
+  });
+  const rgb = channels.map((id) => Number(get(id).value));
+  const css = 'rgb(' + rgb.join(', ') + ')';
+  document.documentElement.style.setProperty('--lamp-color', css);
+  const luminance = rgb.map((value) => (value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [.2126,.7152,.0722][index], 0);
+  document.documentElement.style.setProperty('--swatch-text', luminance > .18 ? '#000' : '#fff');
+  get('swatch').textContent = css;
+  state.lamp = rgb;
+  if (save) persist();
+}
+channels.forEach((id) => {
+  get(id).oninput = () => setLamp(channels.map((channel) => Number(get(channel).value)));
+});
+get('lampReset').onclick = () => setLamp(warmLamp);
+get('lampWhite').onclick = () => setLamp([255,255,255]);
+get('lampOff').onclick = () => setLamp([0,0,0]);
+
+const windowThemes = {night:'해 질 무렵의 호수',dawn:'새벽빛으로 물드는 호수',rain:'빗줄기 너머로 보이는 호수'};
+function setWindow(name, save = true) {
+  const selected = Object.hasOwn(windowThemes, name) ? name : 'night';
+  get('scene').dataset.window = selected;
+  document.querySelectorAll('button[data-window]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.window === selected));
+  });
+  get('windowResult').textContent = windowThemes[selected];
+  state.window = selected;
+  if (save) persist();
+}
+document.querySelectorAll('button[data-window]').forEach((button) => {
+  button.onclick = () => setWindow(button.dataset.window);
+});
+function refreshLetter() {
+  get('resumeQuestion').textContent = state.letter || '';
+  get('resumeBox').hidden = !state.letter;
+}
+get('saveNotes').onclick = () => {
+  state.note = get('note').value;
+  state.letter = get('letter').value.trim();
+  refreshLetter();
+  get('notesResult').textContent = persist() ? '이 브라우저에 기록을 저장했어요.' : '브라우저 저장에 실패했습니다. 입력한 내용은 이 화면에 있습니다.';
+};
+
+setMode(1);
+recalculateRipple();
+setLamp(Array.isArray(state.lamp) && state.lamp.length === 3 ? state.lamp : warmLamp, false);
+setWindow(state.window, false);
+get('note').value = state.note || '';
+get('letter').value = state.letter || '';
+refreshLetter();
+refreshDrawer();
+refreshWall();
+</script>
+</body>
+</html>
