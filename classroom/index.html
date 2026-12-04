@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WiseWhisper 미래형 과학학교 v0.66 · 미래형 과학학교 · Premium A15 · Anatomical Character Refinement</title><meta name="theme-color" content="#182c36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WiseWhisper 미래형 과학학교 v0.66 · 미래형 과학학교 · Premium A15.1 · Distinct Characters & Natural Gait</title><meta name="theme-color" content="#182c36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>
 *{box-sizing:border-box}body{margin:0;background:#08121e;color:#eaf6ff;font:15px system-ui,sans-serif;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#scene{position:absolute;inset:0}header{position:absolute;top:0;left:0;right:0;padding:18px 24px;background:linear-gradient(#071422e8,transparent);pointer-events:none}h1{font-size:clamp(17px,2.4vw,26px);margin:0 0 5px}small{color:#a9c9df}button{background:#10283ce8;color:#e9f7ff;border:1px solid #507b96;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;touch-action:none}button:active,button[aria-pressed=true]{background:#14657d}#tools{position:absolute;right:18px;top:88px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:95%}#info{position:absolute;left:20px;bottom:24px;max-width:370px;background:#091928df;border:1px solid #365b73;border-radius:14px;padding:14px;pointer-events:none}#info b{color:#8ce5ef}#info p{margin:6px 0 0;font-size:13px;color:#bed2e0}#pad{position:absolute;right:20px;bottom:22px;display:grid;grid-template-columns:repeat(3,48px);gap:5px}#pad button{padding:0;height:48px;font-size:21px}#pad .up{grid-column:2}#pad .left{grid-column:1}#notice{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:#071827ed;padding:10px 18px;border-radius:10px;display:none;text-align:center;max-width:90%}@media(max-width:600px){header{padding:12px}#tools{top:70px;right:8px}#tools button{font-size:12px;padding:8px}#info{left:8px;bottom:8px;width:calc(100% - 174px);padding:9px}#info p{font-size:11px}#pad{right:8px;bottom:8px;grid-template-columns:repeat(3,44px)}#pad button{height:44px}}
 #wallet{position:absolute;top:57px;left:24px;font-size:13px;color:#baf4ff}#interact{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);display:none;background:#14657d}dialog{background:#10243a;color:#ecf8ff;border:1px solid #60a5c2;border-radius:16px;width:min(92vw,520px);max-height:85dvh;overflow:auto;padding:20px}dialog::backdrop{background:#030c18cc}dialog button{margin:4px;touch-action:manipulation}dialog input{width:100%;accent-color:#39d9e9}#gamecanvas{width:100%;height:auto;background:#081526;border-radius:8px;touch-action:auto}#result{min-height:2em;color:#9df2d9}#closepanel{float:right} @media(max-width:600px){#wallet{top:48px;left:12px;font-size:11px}#tools{top:70px}#interact{bottom:25%}}
 #panel input[type=range]{touch-action:pan-y}#playerStatus{position:absolute;left:20px;top:82px;background:#092135df;border-radius:8px;padding:6px 10px;color:#bdf8ff;font-size:12px;pointer-events:none}#interact{bottom:21%}@media(max-width:600px){#playerStatus{left:8px;top:49px}#wallet{top:31px;left:auto;right:8px}#tools{top:88px}#interact{bottom:25%}}button:disabled{opacity:.5}#panel.lab-wide{width:min(94vw,760px)}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}.lab-grid button{margin:0;min-height:48px}.lab-link{display:block;padding:12px;margin:6px 0;border:1px solid #507b96;border-radius:10px;color:#d9f8ff;text-decoration:none}.lab-link:hover,.lab-link:focus-visible{background:#14657d}.lab-note{font-size:13px;color:#b6d2e3;line-height:1.6}#labHub{border-color:#67e8f9;background:#15556b}
@@ -95,7 +95,7 @@ body.wwA14-pad #pad button{height:44px;touch-action:none;background:#203949e8}
 }
 @media(max-height:480px){body.wwA14-pad #pad{bottom:8px}#zoom24{max-width:50vw}#interact{bottom:68px}#guideBubble{bottom:110px}}
 body:has(#activityView:not([hidden])) #pad{display:none!important}
-</style><section id="activityView" hidden aria-label="온라인 체험"><div id="activityBar"><button id="activityLobby">← 중앙 로비</button><button id="activityReturn">이전 장소로</button><span id="activityTitle">온라인 과학실험실</span><a id="activityExternal" target="_blank" rel="noopener noreferrer">별도 탭으로 열기</a></div><iframe id="activityFrame" title="온라인 체험 화면" allow="fullscreen; autoplay"></iframe></section><div id="scene"><div id="boardShade35" hidden></div><iframe id="boardAutoFrame" title="전자칠판 자동 시연" sandbox="allow-scripts allow-same-origin" hidden></iframe><canvas id="c" aria-label="미래형 로비 3차원 탐색 화면"></canvas></div><header><h1>WISEWHISPER <span style="color:#79e5ed">과학학교</span></h1><small>미래형 과학학교 · Premium A15</small></header><div id="tools"><button id="classroom">과학 교실 입장</button><button id="labHub">과학실</button><button id="onlineLab59" type="button" title="온라인 과학실험실 메인 화면을 새 탭에서 열기" aria-label="온라인 과학실험실 바로가기 (새 탭)"><span class="ww59full">온라인 과학실험실</span><span class="ww59short">온라인 실험실</span></button><a id="arcadeDirect65" href="index.html?zone=game&amp;v=A15" title="과학 게임방 바로 입장" aria-label="과학 게임방 바로가기">과학 게임방</a><button id="library51">과학 도서관</button><button id="lessonManage38" hidden>수업 관리</button><button id="classView" hidden>학생 쪽 보기</button><button id="labTeacher" hidden>👩‍🏫 과학실 선생님</button><button id="menuToggle" aria-expanded="false" aria-controls="moreTools">☰ 메뉴</button><div id="moreTools" hidden><button id="standingWaveExample" type="button">정상파 예시 수업</button><button id="schoolOverview" type="button">학교 안내 및 실험 목록</button><button id="boardBtn" hidden>수업 관리</button><button id="boardDemoBtn" hidden>전자칠판 자동 시연</button><button id="lessonMenu36" hidden>수업 실험 선택</button><button id="study">개인 학습실</button><button id="campusExplore">전시장 입장</button><button id="day">☀ 낮 / 밤</button><button id="view">전망 시점</button><button id="home">처음 위치</button><button id="motion" aria-pressed="true">캐릭터 움직임</button><button id="wwA6Quality" type="button" title="자동 · 절전 · 균형 · 고화질 순서로 변경">화질: 자동</button><button id="avatar">캐릭터 보기</button><button id="playerView" aria-pressed="true">내 캐릭터 시점</button><button id="rest">휴식 좌석</button><button id="cutaway60" aria-pressed="true">건물 가림 방지 켜짐</button><button id="outfit">캐릭터 변경</button><button id="shops">자판기</button><button id="games">게임기</button><button id="arcadeBackup70" type="button">게임방 대체 실행</button><button id="networkBtn">함께 접속</button><button id="voiceToggle" aria-pressed="true">음성 안내 끄기</button><button id="helpToggle" aria-pressed="false">조작 안내</button></div></div><div id="boardAutoBar" hidden><span id="boardAutoLabel">자동 시연</span><button id="manageBoard38">수업 관리</button><button id="autoCycle" aria-pressed="true">자동 순환 중</button><button id="autoNext">다음 실험</button><button id="lessonChoose36">실험 선택</button><button id="lessonExplain36">교사 설명</button><button id="autoMinus" aria-label="칠판 축소">−</button><span id="autoLevel">1 / 4</span><button id="autoSize" aria-label="칠판 확대">＋</button><button id="autoHome">원래 크기</button><button id="openExternal38" hidden>새 탭</button><button id="ink38" aria-pressed="false">판서</button><span id="inkTools44" hidden><label title="펜 색상"><input id="inkColor44" type="color" value="#ffdf67" aria-label="칠판 펜 색상"></label><button id="inkPen44" aria-pressed="true">펜</button><button id="inkErase44" aria-pressed="false">지우개</button><button id="inkUndo44">↶ 이전</button><button id="inkClear44">전체 지우기</button></span><button id="onlineNext40" hidden>온라인 다음</button><button id="onlineStop40" hidden>자동 전환 정지</button><span id="ww49bar" hidden><span data-ww49-clock></span><button data-ww49-prev>이전 단계</button><button data-ww49-next>다음 단계</button><button data-ww49-toggle>수업 시간 시작</button></span><button id="autoStop">칠판 닫기</button></div><div id="lessonCaption36" role="status" hidden></div><div id="notice"></div><div id="playerStatus" role="status">나의 캐릭터 · 이동 가능</div><div id="wallet">가상 포인트: <span id="points">100</span> P</div><button id="interact">시설 이용</button><dialog id="panel"><button id="closepanel" aria-label="닫기">닫기</button><h2 id="paneltitle"></h2><div id="panelbody"></div></dialog><div id="info"><b>중앙 로비 · 자유 관람</b><p>바닥을 터치하면 이동 · 시설에 가까워지면 자동 음성 안내<br>화면을 상하좌우로 드래그하여 시점을 회전하세요. 휠·두 손가락으로 확대/축소.<br>학생 10명·교사 2명은 시연용 NPC입니다.<br>일부 학생은 자판기·게임기 방향으로 이동하고 잠시 멈춥니다.<br>캐릭터 보기 버튼으로 가까이 관찰하세요.</p></div><style>#ww58fallback{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:linear-gradient(145deg,#0a192b,#173b4e);color:#eaf6ff;padding:clamp(16px,4vw,48px);font:16px/1.6 system-ui,sans-serif}#ww58fallback[hidden]{display:none!important}#ww58fallback main{max-width:860px;margin:auto}#ww58fallback h1{font-size:clamp(24px,4vw,38px);line-height:1.25}#ww58fallback p{max-width:70ch}#ww58fallback nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0}#ww58fallback a{display:block;padding:16px;border:1px solid #6b9aa9;border-radius:12px;background:#16364b;color:#eaf6ff;text-decoration:none;overflow-wrap:anywhere}#ww58fallback a:focus-visible{outline:3px solid #ffdf67}#ww58fallback a small{display:block;color:#c2dbe7}#ww58fallback button{touch-action:auto;min-height:44px}#ww58fallback [role=status]{color:#ffdf9c}</style><section id="ww58fallback" hidden aria-label="2D 대체 학습 화면"><main><p>WISEWHISPER · v0.64</p><h1 tabindex="-1">과학학교 2D 대체 화면</h1><p id="ww58reason" role="status">3D 그래픽을 시작할 수 없습니다.</p><p>3D 로비 대신 아래 자료를 이용할 수 있습니다. 가상 공간 이동과 3D 교실 수업 관리는 이 화면에서 지원하지 않습니다.</p><nav><a href="arcade-fallback.html">과학 게임방<small>게임 10종 · 2D 대체 화면</small></a><a href="personal-study/index.html?entry=school">개인 학습실<small>정상파 미션·파동 실험·탐구 기록</small></a><a href="examples/">정상파 예시 수업<small>PDF·실험·학생 QR·평가</small></a><a href="https://wisewhisper.github.io/">온라인 과학실험실<small>실험과 개념 탐구</small></a><a href="https://wisewhisper.github.io/future-science-school/smartboard/">독립형 전자칠판<small>공개 웹 접속 필요</small></a><a data-local="textbooks/index.html" href="https://wisewhisper.github.io/future-science-school/textbooks/">교과서 보관함<small>등록 및 PDF 열람</small></a><a data-local="notes/index.html" href="https://wisewhisper.github.io/future-science-school/notes/">비주얼수업노트<small>자료 등록 및 열람</small></a><a data-local="student/index.html" href="https://wisewhisper.github.io/future-science-school/student/">학생 탐구<small>배정 링크 또는 JSON 이용</small></a><a href="https://wisewhisper.github.io/future-science-school/overview.html">학교 안내<small>공개 웹 접속 필요</small></a></nav><p>교과서와 수업 자료는 같은 주소(origin) 및 브라우저 프로필에서만 기존 저장 자료를 읽을 수 있습니다. 독립 HTML에서 웹으로 이동하면 별도 저장 영역입니다.</p><button id="ww58retry" type="button">3D 다시 시도</button><p>반복되면 브라우저의 그래픽 가속 설정과 학교 PC 정책을 확인하세요.</p></main></section><div id="pad"><button class="up" data-k="w" aria-label="앞">▲</button><button class="left" data-k="a" aria-label="왼쪽">◀</button><button data-k="s" aria-label="뒤">▼</button><button data-k="d" aria-label="오른쪽">▶</button></div><script>
+</style><section id="activityView" hidden aria-label="온라인 체험"><div id="activityBar"><button id="activityLobby">← 중앙 로비</button><button id="activityReturn">이전 장소로</button><span id="activityTitle">온라인 과학실험실</span><a id="activityExternal" target="_blank" rel="noopener noreferrer">별도 탭으로 열기</a></div><iframe id="activityFrame" title="온라인 체험 화면" allow="fullscreen; autoplay"></iframe></section><div id="scene"><div id="boardShade35" hidden></div><iframe id="boardAutoFrame" title="전자칠판 자동 시연" sandbox="allow-scripts allow-same-origin" hidden></iframe><canvas id="c" aria-label="미래형 로비 3차원 탐색 화면"></canvas></div><header><h1>WISEWHISPER <span style="color:#79e5ed">과학학교</span></h1><small>미래형 과학학교 · Premium A15.1</small></header><div id="tools"><button id="classroom">과학 교실 입장</button><button id="labHub">과학실</button><button id="onlineLab59" type="button" title="온라인 과학실험실 메인 화면을 새 탭에서 열기" aria-label="온라인 과학실험실 바로가기 (새 탭)"><span class="ww59full">온라인 과학실험실</span><span class="ww59short">온라인 실험실</span></button><a id="arcadeDirect65" href="index.html?zone=game&amp;v=A15.1" title="과학 게임방 바로 입장" aria-label="과학 게임방 바로가기">과학 게임방</a><button id="library51">과학 도서관</button><button id="lessonManage38" hidden>수업 관리</button><button id="classView" hidden>학생 쪽 보기</button><button id="labTeacher" hidden>👩‍🏫 과학실 선생님</button><button id="menuToggle" aria-expanded="false" aria-controls="moreTools">☰ 메뉴</button><div id="moreTools" hidden><button id="standingWaveExample" type="button">정상파 예시 수업</button><button id="schoolOverview" type="button">학교 안내 및 실험 목록</button><button id="boardBtn" hidden>수업 관리</button><button id="boardDemoBtn" hidden>전자칠판 자동 시연</button><button id="lessonMenu36" hidden>수업 실험 선택</button><button id="study">개인 학습실</button><button id="campusExplore">전시장 입장</button><button id="day">☀ 낮 / 밤</button><button id="view">전망 시점</button><button id="home">처음 위치</button><button id="motion" aria-pressed="true">캐릭터 움직임</button><button id="wwA6Quality" type="button" title="자동 · 절전 · 균형 · 고화질 순서로 변경">화질: 자동</button><button id="avatar">캐릭터 보기</button><button id="playerView" aria-pressed="true">내 캐릭터 시점</button><button id="rest">휴식 좌석</button><button id="cutaway60" aria-pressed="true">건물 가림 방지 켜짐</button><button id="outfit">캐릭터 변경</button><button id="shops">자판기</button><button id="games">게임기</button><button id="arcadeBackup70" type="button">게임방 대체 실행</button><button id="networkBtn">함께 접속</button><button id="voiceToggle" aria-pressed="true">음성 안내 끄기</button><button id="helpToggle" aria-pressed="false">조작 안내</button></div></div><div id="boardAutoBar" hidden><span id="boardAutoLabel">자동 시연</span><button id="manageBoard38">수업 관리</button><button id="autoCycle" aria-pressed="true">자동 순환 중</button><button id="autoNext">다음 실험</button><button id="lessonChoose36">실험 선택</button><button id="lessonExplain36">교사 설명</button><button id="autoMinus" aria-label="칠판 축소">−</button><span id="autoLevel">1 / 4</span><button id="autoSize" aria-label="칠판 확대">＋</button><button id="autoHome">원래 크기</button><button id="openExternal38" hidden>새 탭</button><button id="ink38" aria-pressed="false">판서</button><span id="inkTools44" hidden><label title="펜 색상"><input id="inkColor44" type="color" value="#ffdf67" aria-label="칠판 펜 색상"></label><button id="inkPen44" aria-pressed="true">펜</button><button id="inkErase44" aria-pressed="false">지우개</button><button id="inkUndo44">↶ 이전</button><button id="inkClear44">전체 지우기</button></span><button id="onlineNext40" hidden>온라인 다음</button><button id="onlineStop40" hidden>자동 전환 정지</button><span id="ww49bar" hidden><span data-ww49-clock></span><button data-ww49-prev>이전 단계</button><button data-ww49-next>다음 단계</button><button data-ww49-toggle>수업 시간 시작</button></span><button id="autoStop">칠판 닫기</button></div><div id="lessonCaption36" role="status" hidden></div><div id="notice"></div><div id="playerStatus" role="status">나의 캐릭터 · 이동 가능</div><div id="wallet">가상 포인트: <span id="points">100</span> P</div><button id="interact">시설 이용</button><dialog id="panel"><button id="closepanel" aria-label="닫기">닫기</button><h2 id="paneltitle"></h2><div id="panelbody"></div></dialog><div id="info"><b>중앙 로비 · 자유 관람</b><p>바닥을 터치하면 이동 · 시설에 가까워지면 자동 음성 안내<br>화면을 상하좌우로 드래그하여 시점을 회전하세요. 휠·두 손가락으로 확대/축소.<br>학생 10명·교사 2명은 시연용 NPC입니다.<br>일부 학생은 자판기·게임기 방향으로 이동하고 잠시 멈춥니다.<br>캐릭터 보기 버튼으로 가까이 관찰하세요.</p></div><style>#ww58fallback{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:linear-gradient(145deg,#0a192b,#173b4e);color:#eaf6ff;padding:clamp(16px,4vw,48px);font:16px/1.6 system-ui,sans-serif}#ww58fallback[hidden]{display:none!important}#ww58fallback main{max-width:860px;margin:auto}#ww58fallback h1{font-size:clamp(24px,4vw,38px);line-height:1.25}#ww58fallback p{max-width:70ch}#ww58fallback nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0}#ww58fallback a{display:block;padding:16px;border:1px solid #6b9aa9;border-radius:12px;background:#16364b;color:#eaf6ff;text-decoration:none;overflow-wrap:anywhere}#ww58fallback a:focus-visible{outline:3px solid #ffdf67}#ww58fallback a small{display:block;color:#c2dbe7}#ww58fallback button{touch-action:auto;min-height:44px}#ww58fallback [role=status]{color:#ffdf9c}</style><section id="ww58fallback" hidden aria-label="2D 대체 학습 화면"><main><p>WISEWHISPER · v0.64</p><h1 tabindex="-1">과학학교 2D 대체 화면</h1><p id="ww58reason" role="status">3D 그래픽을 시작할 수 없습니다.</p><p>3D 로비 대신 아래 자료를 이용할 수 있습니다. 가상 공간 이동과 3D 교실 수업 관리는 이 화면에서 지원하지 않습니다.</p><nav><a href="arcade-fallback.html">과학 게임방<small>게임 10종 · 2D 대체 화면</small></a><a href="personal-study/index.html?entry=school">개인 학습실<small>정상파 미션·파동 실험·탐구 기록</small></a><a href="examples/">정상파 예시 수업<small>PDF·실험·학생 QR·평가</small></a><a href="https://wisewhisper.github.io/">온라인 과학실험실<small>실험과 개념 탐구</small></a><a href="https://wisewhisper.github.io/future-science-school/smartboard/">독립형 전자칠판<small>공개 웹 접속 필요</small></a><a data-local="textbooks/index.html" href="https://wisewhisper.github.io/future-science-school/textbooks/">교과서 보관함<small>등록 및 PDF 열람</small></a><a data-local="notes/index.html" href="https://wisewhisper.github.io/future-science-school/notes/">비주얼수업노트<small>자료 등록 및 열람</small></a><a data-local="student/index.html" href="https://wisewhisper.github.io/future-science-school/student/">학생 탐구<small>배정 링크 또는 JSON 이용</small></a><a href="https://wisewhisper.github.io/future-science-school/overview.html">학교 안내<small>공개 웹 접속 필요</small></a></nav><p>교과서와 수업 자료는 같은 주소(origin) 및 브라우저 프로필에서만 기존 저장 자료를 읽을 수 있습니다. 독립 HTML에서 웹으로 이동하면 별도 저장 영역입니다.</p><button id="ww58retry" type="button">3D 다시 시도</button><p>반복되면 브라우저의 그래픽 가속 설정과 학교 PC 정책을 확인하세요.</p></main></section><div id="pad"><button class="up" data-k="w" aria-label="앞">▲</button><button class="left" data-k="a" aria-label="왼쪽">◀</button><button data-k="s" aria-label="뒤">▼</button><button data-k="d" aria-label="오른쪽">▶</button></div><script>
 (()=>{
 const menuToggle=document.querySelector('#menuToggle'),moreTools=document.querySelector('#moreTools');
 document.querySelector('#standingWaveExample').addEventListener('click',()=>window.location.assign('examples/'));
@@ -566,14 +566,14 @@ function skinChain(a,b,c,radii,col){
  const mix=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t),sub=(p,q)=>p.map((v,i)=>v-q[i]);
  const norm=v=>{let n=Math.hypot(...v)||1;return v.map(x=>x/n)};
  const cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
- const centers=[a,mix(a,b,.27),mix(a,b,.72),b,mix(b,c,.28),mix(b,c,.72),c],N=wwA6MeshLevel===2?16:wwA6MeshLevel===1?10:6;
+ const centers=[a,mix(a,b,.27),mix(a,b,.72),b,mix(b,c,.28),mix(b,c,.72),c],N=wwA6MeshLevel===2?24:wwA6MeshLevel===1?16:10;
  const rings=centers.map((p,i)=>{let tangent=norm(sub(centers[Math.min(i+1,6)],centers[Math.max(i-1,0)]));let X=norm([1-tangent[0]*tangent[0],-tangent[0]*tangent[1],-tangent[0]*tangent[2]]);if(Math.hypot(...X)<.1)X=[0,0,1];let Z=norm(cross(tangent,X));let r=radii[i];return Array.from({length:N},(_,j)=>{let t=j*2*Math.PI/N;return p.map((v,k)=>v+r*(X[k]*Math.cos(t)+Z[k]*Math.sin(t)*1.02))})});
  for(let i=0;i<6;i++)for(let j=0;j<N;j++){let k=(j+1)%N;quad(rings[i][j],rings[i+1][j],rings[i+1][k],rings[i][k],col,.69+.30*Math.max(0,Math.cos(j*2*Math.PI/N-.8)))}
  for(let j=0;j<N;j++){let k=(j+1)%N;tri(a,rings[0][j],rings[0][k],col,.8);tri(c,rings[6][k],rings[6][j],col,.8)}
 }
-function shoe(x,y,z){surface([[x,y-.10,z+.055,.061,.119],[x,y-.087,z+.055,.066,.122],[x,y-.068,z+.055,.066,.122]],'26394d',16);surface([[x,y-.068,z+.055,.065,.120],[x,y-.037,z+.050,.064,.116],[x,y-.013,z+.012,.057,.083],[x,y+.022,z-.008,.049,.052],[x,y+.027,z-.008,0,0]],'dce6ed',16);}
+function shoe(x,y,z,col='dce6ed'){surface([[x,y-.10,z+.055,.061,.119],[x,y-.087,z+.055,.066,.122],[x,y-.068,z+.055,.066,.122]],'26394d',16);surface([[x,y-.068,z+.055,.065,.120],[x,y-.037,z+.050,.064,.116],[x,y-.013,z+.012,.057,.083],[x,y+.022,z-.008,.049,.052],[x,y+.027,z-.008,0,0 ]],col,16);}
 // Drive the cycle with distance in world units, for the player, NPCs and peers.
-const WALK_CYCLE=.78,WALK_STANCE=.62,WALK_TAU=2*Math.PI;
+const WALK_CYCLE=1.04,WALK_STANCE=.60,WALK_TAU=2*Math.PI;
 function advanceGait(actor,dx,dz){
  const distance=Math.hypot(dx,dz);
  actor.walk=distance>.0001;
@@ -585,7 +585,7 @@ function advanceGait(actor,dx,dz){
 }
 function updateGait(actor,dt,walking=actor.walk){
  const blend=actor.gaitBlend||0;
- actor.gaitBlend=actor.sit?0:walking?Math.min(1,blend+dt*8):Math.max(0,blend-dt*12);
+ actor.gaitBlend=actor.sit?0:walking?Math.min(1,blend+dt*5):Math.max(0,blend-dt*8);
  if(walking&&Number.isFinite(actor.gaitX)&&Number.isFinite(actor.gaitZ)){const target=Math.atan2(actor.gaitX,actor.gaitZ),old=Number.isFinite(actor.yaw)?actor.yaw:target;actor.yaw=old+Math.atan2(Math.sin(target-old),Math.cos(target-old))*(1-Math.exp(-15*dt))}
 }
 function gaitPose(phase,side,blend){
@@ -595,7 +595,7 @@ function gaitPose(phase,side,blend){
  const t=(cycle-WALK_STANCE)/(1-WALK_STANCE),arc=Math.sin(Math.PI*t)**2;
  // Match the stance velocity at toe-off and heel strike. The sole lifts only in swing.
  const forward=-contact/2+contact*t-WALK_CYCLE*Math.sin(2*Math.PI*t)/(2*Math.PI);
- return {forward:forward*blend,lift:.065*arc*blend};
+ return {forward:forward*blend,lift:.075*arc*blend};
 }
 function ww61SeatPose(a,area){
  let yaw=Number.isFinite(a.yaw)?a.yaw:0,y=.505,front=.295,back=.235;
@@ -615,16 +615,21 @@ function ww61SeatPose(a,area){
 }
 // Premium A3: anatomical, stylized digital humans. Shared model and consistent world scale.
 const WW62_STYLES=[
- {top:'c6b59d',pants:'303b4a',hair:'312c28',skin:'e0b697',shirt:'f2efe8',tie:'34455d'},
- {top:'657c91',pants:'343e50',hair:'27272a',skin:'d6a98f',shirt:'eef0ea',tie:'34485d'},
- {top:'a2a99e',pants:'37414d',hair:'47352c',skin:'e5bd9f',shirt:'f3f0e8',tie:'405564'},
- {top:'9ca6b8',pants:'2d3b4d',hair:'302a27',skin:'d6ac91',shirt:'f5f2ec',tie:'394b62'}
+ {kind:'hoodie',label:'후드티 · 진청 데님',top:'586b7f',pants:'344b65',hair:'292824',skin:'e0b697',shirt:'dce1e0',shoe:'d6dadc',tie:'394654'},
+ {kind:'tee',label:'반소매 티셔츠 · 면바지',top:'e4e0d7',pants:'948579',hair:'3c3029',skin:'d6a98f',shirt:'c4c8c3',shoe:'697582',tie:'34485d'},
+ {kind:'knit',label:'니트 · 차콜 슬랙스',top:'788b78',pants:'444752',hair:'262423',skin:'e5bd9f',shirt:'eee8df',shoe:'ece8df',tie:'405564'},
+ {kind:'jacket',label:'데님 재킷 · 면바지',top:'66819e',pants:'b0a18a',hair:'332a25',skin:'d6ac91',shirt:'eeece5',shoe:'444a50',tie:'394b62'},
+ {kind:'cardigan',label:'카디건 · 블랙 데님',top:'a78c83',pants:'333e46',hair:'3c322b',skin:'deb89e',shirt:'e7e2d8',shoe:'dedbd1',tie:'364757'},
+ {kind:'sweat',label:'맨투맨 · 조거 팬츠',top:'b7ada0',pants:'53636b',hair:'262628',skin:'dcb193',shirt:'c7c1b4',shoe:'72838e',tie:'384858'},
+ {kind:'shirt',label:'셔츠 · 네이비 팬츠',top:'d1dce2',pants:'3b465b',hair:'372f2b',skin:'e2baa2',shirt:'e9e4db',shoe:'c8c4b9',tie:'465569'},
+ {kind:'vest',label:'니트 조끼 · 데님',top:'63727d',pants:'516981',hair:'2d2928',skin:'d0a184',shirt:'e8e7e3',shoe:'4c555e',tie:'394b62'}
 ];
+function wwA151Hash(name){let h=2166136261;for(const ch of String(name||'나')){h=Math.imul(h^ch.codePointAt(0),16777619)}return h>>>0}
 function ww62Style(a){
- const n=Array.from(String(a.name||'나')).reduce((sum,ch)=>sum+ch.codePointAt(0),0);
- const base=WW62_STYLES[n%4];
- if(!a.teacher)return {...base,style:n%3};
- return {...base,top:a.long?['9c9186','7e9191'][n%2]:['40536a','555b66'][n%2],pants:'303945',shirt:'f5f2ec',tie:'657488',style:n%3};
+ const n=wwA151Hash(a.name),number=String(a.name||'').match(/(\d+)$/),i=Number.isInteger(a.wwOutfit)?a.wwOutfit:number?(Number(number[1])-1)%8:n%8;
+ const base=WW62_STYLES[(i+8)%8],shape=((n>>>5)%5-2)*.008;
+ if(!a.teacher)return {...base,style:(n>>>9)%5,shape,headWidth:1+((n>>>12)%5-2)*.018,headHeight:1+((n>>>16)%5-2)*.014};
+ return {...base,kind:(n%2?'jacket':'shirt'),top:a.long?['9c9186','7e9191'][n%2]:['40536a','555b66'][n%2],pants:'303945',shirt:'f5f2ec',tie:'657488',shoe:'3d4348',style:(n>>>9)%5,shape,headWidth:1.01,headHeight:1};
 }
 function ww62Oval(x,y,z,rx,ry,rz,col){
  const rings=[],n=Math.max(rx,ry,rz)<.055?4:7,seg=n===4?6:10;for(let j=0;j<=n;j++){const t=Math.PI*j/n;rings.push([x,y-ry*Math.cos(t),z,rx*Math.sin(t),rz*Math.sin(t)])}surface(rings,col,seg);
@@ -671,7 +676,7 @@ function wwB4Iris(st,long){
 }
 const wwA3HeadCache=new Map();
 function wwA3Head(st,long,teacher,y,z){
- const key=[st.skin,st.hair,st.style,long,teacher,wwA6MeshLevel,'a15'].join('|');
+ const key=[st.skin,st.hair,st.style,st.headWidth,st.headHeight,long,teacher,wwA6MeshLevel,'a151'].join('|');
  let mesh=wwA3HeadCache.get(key);
  if(!mesh){
   const start=verts.length, w=teacher?.094:.091, jaw=long?.94:1.00;
@@ -682,7 +687,7 @@ function wwA3Head(st,long,teacher,y,z){
   const N=wwA6MeshLevel===2?48:wwA6MeshLevel===1?32:24,M=wwA6MeshLevel===2?16:wwA6MeshLevel===1?12:9;
   const hairPoint=(i,j)=>{
    const a=i*2*Math.PI/N,front=Math.max(0,Math.sin(a)),back=Math.max(0,-Math.sin(a));
-   const fringe=(.13*Math.sin(a*2+st.style*1.5)+.026*Math.sin(a*7+st.style))*front;
+   const fringe=((st.style===0?.04:st.style===1?.21:.12)*Math.sin(a*2+st.style*1.3)+.026*Math.sin(a*7+st.style))*front;
    const max=1.54-.50*front+.35*back+fringe+(long?.07:0);
    const p=.025+(max-.025)*j/M;
    const ripple=1+.012*Math.cos(a*19+p*6)+.009*Math.sin(a*13-p*9);return [(w+.006)*ripple*Math.sin(p)*Math.cos(a),.008+.120*Math.cos(p)*ripple,-.012+.114*ripple*Math.sin(p)*Math.sin(a)];
@@ -690,12 +695,12 @@ function wwA3Head(st,long,teacher,y,z){
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){const k=(i+1)%N;quad(hairPoint(i,j),hairPoint(k,j),hairPoint(k,j+1),hairPoint(i,j+1),st.hair,.78+.16*Math.max(0,Math.sin((i+.5)*2*Math.PI/N+.7))+.026*Math.sin(i*2.7+j*.6))}
   // Long hair has a single connected back silhouette; short hair keeps the ears visible.
   if(long){
-   const length=teacher?.145:st.style===1?.205:.165;
+   const length=teacher?.145:[.095,.205,.16,.12,.18][st.style%5];
    surface([[0,-length-.055,-.062,.018,.020],[0,-length-.025,-.073,.067,.028],[0,-.090,-.069,.086,.046],[0,-.030,-.052,.096,.065],[0,.040,-.029,.099,.082],[0,.091,-.025,.076,.065]],st.hair,16);
    for(const side of [-1,1])surface([[side*.072,-length-.025,-.031,.013,.015],[side*.086,-.090,-.025,.021,.026],[side*.092,-.026,-.011,.014,.027],[side*.075,.052,-.008,.022,.038]],st.hair,10);
   }
   // Teacher glasses for one variant, thin and close to the eyes.
-  if(teacher&&st.style===1&&wwA6MeshLevel>0){
+  if(((teacher&&st.style===1)||(!teacher&&st.style===4))&&wwA6MeshLevel>0){
    for(const side of [-1,1]){let x=side*.034;
     for(let k=0;k<16;k++){const a=k*Math.PI/8,b=(k+1)*Math.PI/8;const p=(t,r)=>[x+(.024+r)*Math.cos(t),.010+(.013+r)*Math.sin(t),.096];quad(p(a,.0015),p(b,.0015),p(b,-.0015),p(a,-.0015),'42474b')}
    }limb([-.010,.012,.096],[.010,.012,.096],.0018,.0018,'42474b',1);
@@ -703,19 +708,19 @@ function wwA3Head(st,long,teacher,y,z){
   mesh=new Float32Array(verts.slice(start));verts.length=start;
   wwA3HeadCache.set(key,mesh);
  }
- for(let i=0;i<mesh.length;i+=6)verts.push(mesh[i],mesh[i+1]+y,mesh[i+2]+z,mesh[i+3],mesh[i+4],mesh[i+5]);
+ for(let i=0;i<mesh.length;i+=6)verts.push(mesh[i]*(st.headWidth||1),mesh[i+1]*(st.headHeight||1)+y,mesh[i+2]+z,mesh[i+3],mesh[i+4],mesh[i+5]);
 }
 // Premium A4: leg IK and continuous seat render poses. Logical collision / server state stays authoritative.
 const wwA4Mix=(a,b,t)=>a+(b-a)*t;
 const wwA4Ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 const wwA4Angle=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
 function wwA4WalkHip(phase,blend){
- let h=.850;
- for(const side of [-1,1]){const f=gaitPose(phase,side,blend);h=Math.min(h,.125+f.lift+Math.sqrt(Math.max(0,.729*.729-f.forward*f.forward)));}
+ let h=.875;
+ for(const side of [-1,1]){const f=gaitPose(phase,side,blend);h=Math.min(h,.125+f.lift+Math.sqrt(Math.max(0,.764*.764-f.forward*f.forward)));}
  return h;
 }
 function wwA4Knee(thigh,ankle){
- const L1=.37,L2=.36,dy=ankle[1]-thigh[1],dz=ankle[2]-thigh[2],actual=Math.hypot(dy,dz),d=Math.max(.011,Math.min(L1+L2-.00001,actual)),uy=dy/(actual||1),uz=dz/(actual||1);
+ const L1=.39,L2=.375,dy=ankle[1]-thigh[1],dz=ankle[2]-thigh[2],actual=Math.hypot(dy,dz),d=Math.max(.011,Math.min(L1+L2-.00001,actual)),uy=dy/(actual||1),uz=dz/(actual||1);
  const along=(L1*L1-L2*L2+d*d)/(2*d),bend=Math.sqrt(Math.max(0,L1*L1-along*along));
  return [thigh[0],thigh[1]+uy*along+uz*bend,thigh[2]+uz*along-uy*bend];
 }
@@ -750,7 +755,7 @@ function wwA4RenderPose(a){
  return {x:a.x,z:a.z,yaw:p?p.yaw:(a.yaw||0),amount:p?1:0,pose:p};
 }
 function wwA3HeadAnchor(a){
- const v=wwA4RenderPose(a),p=v.pose,offset=p?p.hip*v.amount:0,h=wwA4Mix(wwA4WalkHip(v.gaitPhase??a.gaitPhase??0,v.gaitBlend??a.gaitBlend??0),p?p.y+.115:.850,v.amount);
+ const v=wwA4RenderPose(a),p=v.pose,offset=p?p.hip*v.amount:0,h=wwA4Mix(wwA4WalkHip(v.gaitPhase??a.gaitPhase??0,v.gaitBlend??a.gaitBlend??0),p?p.y+.115:.875,v.amount);
  return [v.x+Math.sin(v.yaw)*offset,h+.64+(a.teacher?.027:0)+.165,v.z+Math.cos(v.yaw)*offset];
 }
 // A9: MakeHuman hm08 helper-tights (CC0), clothing proxy geometry, original walking/seat pose.
@@ -779,45 +784,75 @@ function wwB2Clothing(st,H,hipZ,wide,shoulder,joints,level=wwA6MeshLevel){
  const light=points.map((p,i)=>{const j=i*3,n=wwB2Unit([normals[j],normals[j+1],normals[j+2]]),[x,y,z]=bind[i].p;return (.70+.24*Math.max(0,wwB2Dot(n,[-.33,.79,.51]))+.06*Math.max(0,wwB2Dot(n,[.75,.15,-.55])))*(level===0?1:1+.017*Math.sin(x*17+y*19+z*13))});
  for(let i=0;i<faces.length;i+=4){const col=colors[faces[i+3]];for(let k=0;k<3;k++){const j=faces[i+k];verts.push(...points[j],col[0]*light[j],col[1]*light[j],col[2]*light[j])}}
 }
+// Articulated tailored clothing. Separate limb chains cannot cross-bind to the opposite leg.
+function wwA151Garments(st,H,z,w,S,joints,teacher){
+ const k=st.kind,bulky=k==='hoodie'||k==='sweat',outer=k==='jacket'||k==='cardigan',loose=bulky?.018:outer?.012:k==='tee'?.006:0;
+ const front=z+.108+loose,neck=S+.025,hem=H-.046;
+ const profile=[[0,hem,z,w*.70+loose,.092+loose],[0,H+.035,z,w*.72+loose,.101+loose],[0,H+.15,z,w*.70+loose,.100+loose],[0,H+.29,z,w*.85+loose,.108+loose],[0,S-.045,z,w+.006+loose,.100+loose],[0,S+.012,z,w*.79+loose,.084+loose],[0,neck,z,.057,.049]];
+ surface(profile,st.top,28);
+ surface([[0,hem-.007,z,w*.70+loose,.092+loose],[0,hem+.018,z,w*.70+loose,.095+loose]],st.top,24);
+ // Shoulder seams, necklines, cuffs and different silhouettes.
+ if(k==='tee'||k==='sweat'||k==='knit'||k==='hoodie'||k==='vest'){
+  surface([[0,neck-.018,z,.062,.053],[0,neck-.009,z,.057,.048],[0,neck,z,.049,.043]],k==='vest'?st.shirt:st.top,24);
+ }
+ if(k==='hoodie'){
+  surface([[0,S-.115,z-.069,.028,.026],[0,S-.05,z-.077,.082,.061],[0,S+.005,z-.077,.093,.072],[0,S+.037,z-.061,.065,.045]],st.top,24);
+  for(const sign of [-1,1])limb([sign*.025,S+.004,front-.055],[sign*.043,H+.245,front-.002],.003,.003,'d3d5d2',1);
+  const y=H+.075;quad([-.085,y,front-.006],[.085,y,front-.006],[.071,y+.072,front+.004],[-.071,y+.072,front+.004],st.top,.87);
+ }else if(outer||k==='shirt'){
+  tri([-.054,S+.015,front-.035],[.054,S+.015,front-.035],[0,H+.24,front+.006],st.shirt);
+  for(const sign of [-1,1])tri([sign*.067,S+.005,front-.015],[sign*.019,S-.061,front+.010],[sign*.070,S-.112,front+.005],k==='jacket'?st.top:st.shirt);
+  for(let i=0;i<5;i++)ww62Oval(0,H+.035+i*.055,front-.001,.0045,.0045,.0028,k==='jacket'?'b8bab7':'777e81');
+  if(k==='jacket')for(const sign of [-1,1]){box(sign*.084,H+.255,front-.012,.061,.048,.004,st.top);box(sign*.084,H+.302,front-.008,.064,.008,.005,'9baebd')}
+ }else if(k==='vest'){
+  tri([-.065,S+.02,front-.030],[.065,S+.02,front-.030],[0,H+.227,front+.003],st.shirt);
+ }
+ if(teacher&&k==='shirt')tri([-.014,S-.071,front+.013],[.014,S-.071,front+.013],[0,H+.24,front+.015],st.tie);
+ for(const side of [-1,1]){
+  const a=joints[side].arm,b=joints[side].leg;
+  if(k==='tee'){
+   const cuff=a[0].map((v,i)=>v+(a[1][i]-v)*.44);
+   limb(a[0],cuff,.058,.052,st.top,.86);
+   skinChain(cuff,a[1],a[2],[.038,.037,.036,.035,.032,.027,.025],st.skin);
+  }else{
+   const col=k==='vest'?st.shirt:st.top,R=.052+loose*.6;
+   skinChain(a[0],a[1],a[2],[R,R*.97,R*.86,R*.82,R*.78,R*.69,.032],col);
+  }
+  const R=.076+(bulky?.005:0);
+  skinChain(b[0],b[1],b[2],[R,R*.97,R*.90,R*.79,R*.76,R*.65,k==='sweat'?.041:.050],st.pants);
+ }
+}
 function wwA6HumanMesh(a,phase=a.gaitPhase||0){
  const first=verts.length,st=ww62Style(a),v=wwA4RenderPose(a),amount=v.amount,seatPose=v.pose,sit=amount>.999,transition=a===player&&!!wwA4Motion,blend=sit?0:transition?v.gaitBlend:(a.gaitBlend||0);if(transition)phase=v.gaitPhase;
  const reading=sit&&!transition&&a!==player&&!a.teacher&&!room&&(zone==='scienceLibrary'||zone==='study'||(zone==='lobby'&&(/^학생 0[135]$/.test(a.name))));
- const key=blend===0&&!transition?JSON.stringify([v.x,v.z,seatPose||v.yaw,a.name,a.long,a.teacher,reading,wwA6MeshLevel]):null;
+ const key=blend===0&&!transition?JSON.stringify([v.x,v.z,seatPose||v.yaw,a.name,a.long,a.teacher,a.wwOutfit,reading,wwA6MeshLevel]):null;
  if(key&&a.ww62Key===key&&a.ww62Mesh){for(const v of a.ww62Mesh)verts.push(v);return;}
- const hipY=wwA4Mix(wwA4WalkHip(phase,blend),seatPose?seatPose.y+.115:.850,amount),hipZ=seatPose?seatPose.hip*amount:0;
+ const hipY=wwA4Mix(wwA4WalkHip(phase,blend),seatPose?seatPose.y+.115:.875,amount),hipZ=seatPose?seatPose.hip*amount:0;
  const H=hipY,adult=a.teacher?.027:0,shoulder=H+.398+adult,neck=H+.475+adult,head=H+.64+adult;
- const teacher=!!a.teacher,wide=teacher?(a.long?.163:.177):(a.long?.148:.160);
+ const teacher=!!a.teacher,wide=(teacher?(a.long?.163:.177):(a.long?.148:.160))+st.shape;
  // Tapered shoulders, waist and hips; clothing is built into the actual mesh.
  const wwB2Joints={};
  ww62Oval(0,neck-.017,hipZ,.038,.063,.039,st.skin);
  const Z=hipZ+.099;
- // Collared shirt under a knit cardigan or jacket, plus a subtle lapel.
- tri([-.060,shoulder+.016,Z-.036],[.060,shoulder+.016,Z-.036],[0,H+.242,Z+.007],st.shirt);
- for(const side of [-1,1]){
-  tri([side*.067,shoulder+.006,Z-.020],[side*.025,shoulder-.078,Z+.012],[side*.070,shoulder-.106,Z+.007],st.shirt);
-  if(teacher)tri([side*.094,shoulder-.014,Z-.004],[side*.040,H+.210,Z+.010],[side*.105,H+.275,Z-.007],a.long?'7f7672':'384654',.95);
- }
- if(teacher&&!a.long)tri([-.014,shoulder-.069,Z+.013],[.014,shoulder-.069,Z+.013],[0,H+.228,Z+.014],st.tie);
- for(let i=0;i<3;i++)ww62Oval(0,H+.09+i*.055,Z-.003,.005,.005,.003,'697078');
- if(teacher){const x=-wide*.48;box(x,H+.250,Z-.001,.039,.045,.008,'d4d9d8');box(x,H+.286,Z+.008,.029,.007,.004,'7ca3ad');}
+ // Garment details now follow the selected clothing type, not a universal uniform.
  wwA3Head(st,!!a.long,teacher,head,hipZ);
  for(const side of [-1,1]){
-  const foot=gaitPose(phase,side,blend),swing=-foot.forward*.28;
+  const foot=gaitPose(phase,side,blend),swing=-foot.forward*.40;
   const arm0=[side*(wide-.005),shoulder-.014,hipZ];
   const elbow=[side*(wide+.010),H+.206+adult*.5,hipZ+wwA4Mix(swing*.65,.095,amount)];
   const hand=[side*wwA4Mix(wide+.004,reading?.085:wide+.018,amount),H+wwA4Mix(.033,reading?.17:.105,amount),hipZ+wwA4Mix(swing,reading?.29:.27,amount)];
   wwB2Joints[side]={arm:[arm0,elbow,hand]};
   ww62Oval(hand[0],hand[1]-.019,hand[2],.026,.039,.021,st.skin);
   ww62Oval(hand[0]-side*.021,hand[1]-.012,hand[2]+.010,.010,.019,.011,st.skin);if(wwA6MeshLevel===2)for(let k=0;k<3;k++)ww62Oval(hand[0]+side*(k-1)*.010,hand[1]-.049+(k===1?-.002:.003),hand[2]+.001,.005,.014,.009,st.skin);
-  const x=side*.086,thigh=[x,H-.025,hipZ];
+  const x=side*(.087+st.shape*.35),thigh=[x,H-.025,hipZ];
   const ankle=[x,.10+foot.lift*(1-amount),wwA4Mix(foot.forward,seatPose?seatPose.front+.17:0,amount)];
   const kneeIK=wwA4Knee(thigh,ankle),knee=[x,wwA4Mix(kneeIK[1],seatPose?seatPose.y+.095:kneeIK[1],amount),wwA4Mix(kneeIK[2],seatPose?seatPose.front+.115:kneeIK[2],amount)];
   // One continuous trouser mesh per leg, no disconnected capsule at the knee.
   wwB2Joints[side].leg=[thigh,knee,ankle];
-  shoe(...ankle);
-  if(wwA6MeshLevel>0)for(let j=0;j<3;j++)box(ankle[0],ankle[1]-.015,ankle[2]+.028+j*.018,.055,.003,.005,'f3f4f3');
+  shoe(...ankle,st.shoe);
+  if(wwA6MeshLevel>0&&st.kind!=='shirt')for(let j=0;j<3;j++)box(ankle[0],ankle[1]-.015,ankle[2]+.028+j*.018,.055,.003,.005,'d7d9d7');
  }
- wwB2Clothing(st,H,hipZ,wide,shoulder,wwB2Joints);
+ wwA151Garments(st,H,hipZ,wide,shoulder,wwB2Joints,teacher);
  if(reading){const bz=hipZ+.29;box(0,H+.145,bz,.24,.018,.16,'324d61');box(-.058,H+.163,bz,.113,.009,.149,'eee9d9');box(.058,H+.163,bz,.113,.009,.149,'f3eee0');for(const side of [-1,1])for(let j=0;j<4;j++)box(side*.058,H+.172,bz-.048+j*.026,.081,.001,.003,'a8a59b');}
  const yaw=v.yaw,co=Math.cos(yaw),si=Math.sin(yaw);
  for(let i=first;i<verts.length;i+=6){const x=verts[i],z=verts[i+2];verts[i]=v.x+co*x+si*z;verts[i+2]=v.z-si*x+co*z}
