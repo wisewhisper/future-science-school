@@ -23,8 +23,8 @@ h1,h2,h3{line-height:1.2}
 h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .head p{color:var(--lake);font-size:.86rem;letter-spacing:.075em;margin-bottom:.24rem}
 .scene{position:relative;aspect-ratio:var(--room-ratio);isolation:isolate;overflow:hidden;border:1px solid #596371;border-radius:1rem;background-image:var(--room-image),radial-gradient(ellipse at 61% 55%,#513820,#1b2633 58%,#101823);background-size:100% 100%;box-shadow:0 15px 35px #0005}
-.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b13ad,transparent 22%);pointer-events:none}
-.scene .atmosphere{position:absolute;left:var(--window-left,12%);top:var(--window-top,9%);width:var(--window-width,31%);height:var(--window-height,42%);opacity:.36;mix-blend-mode:screen;pointer-events:none;transition:background .4s;clip-path:var(--window-clip, polygon(0 5%,100% 0,100% 100%,0 95%))}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#070b13ad,transparent 22%);pointer-events:none}
+.scene .atmosphere{position:absolute;z-index:1;left:var(--window-left,12%);top:var(--window-top,9%);width:var(--window-width,31%);height:var(--window-height,42%);opacity:.36;mix-blend-mode:screen;pointer-events:none;transition:background .4s;clip-path:var(--window-clip, polygon(0 5%,100% 0,100% 100%,0 95%))}
 .scene[data-window=dawn] .atmosphere{background:linear-gradient(160deg,#ea7f56 10%,#c06ca6 63%,#f3bb6f)}
 .scene[data-window=rain] .atmosphere{background:repeating-linear-gradient(110deg,#94b6e7 0 1px,transparent 2px 12px),#5684ad}
 .scene .light{position:absolute;left:var(--light-left,64%);top:var(--light-top,55%);width:25%;height:35%;background:radial-gradient(ellipse,var(--lamp-color,transparent),transparent 72%);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.62;pointer-events:none}
@@ -51,11 +51,16 @@ h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .walker[data-pressing=true] .walker-figure{animation:press .3s ease-in-out}
 @keyframes step{0%,100%{transform:translateY(0) rotate(-1.4deg) scaleX(var(--facing,1))}50%{transform:translateY(-1.8%) rotate(1.4deg) scaleX(var(--facing,1))}}
 @keyframes press{50%{transform:rotate(-6deg) scaleX(var(--facing,1));filter:brightness(1.08)}}
-.scene[data-student=seated] .walker,.scene[data-student=sipping] .walker{opacity:0;transform:translate(-4%,-78%)}
-.scene[data-student=seated] .walker-figure,.scene[data-student=sipping] .walker-figure{clip-path:inset(0 0 22% 0)}
+.scene[data-student=seated] .walker,.scene[data-student=sipping] .walker,.scene[data-student=pouring] .walker{opacity:0;transform:translate(-4%,-78%)}
+.scene[data-student=seated] .walker-figure,.scene[data-student=sipping] .walker-figure,.scene[data-student=pouring] .walker-figure{clip-path:inset(0 0 22% 0)}
 @media(prefers-reduced-motion:reduce){.walker,.walker-figure,.walker[data-moving=true] .walker-figure,.walker[data-pressing=true] .walker-figure{animation:none;transition:none}}
 .student-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:polygon(66% 36%,92% 36%,92% 89%,64% 89%,63% 76%,59% 76%,59% 67%,66% 67%);opacity:0;transition:opacity .45s ease}
-.scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip{opacity:1}
+.scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip,.scene[data-student=pouring] .student-pour{opacity:1}
+.student-pour{clip-path:polygon(72% 38%,90% 38%,91% 84%,84% 88%,65% 88%,63% 78%,54% 75%,54% 62%,61% 50%,72% 47%)}
+.pour-stream{position:absolute;z-index:1;pointer-events:none;left:67.94%;top:59.9%;width:.22%;height:1.9%;background:linear-gradient(180deg,transparent,#ffedc8dc,transparent);opacity:0}
+.scene[data-student=pouring] .pour-stream{animation:water-flow .35s linear infinite}
+@keyframes water-flow{0%{opacity:.25;translate:0 -12%}100%{opacity:.72;translate:0 12%}}
+@media(prefers-reduced-motion:reduce){.scene[data-student=pouring] .pour-stream{animation:none;opacity:.55}}
 @media(prefers-reduced-motion:reduce){.student-pose{transition:none}}
 .coffee-steam{position:absolute;left:var(--cup-x,63.2%);top:var(--cup-y,69.8%);width:1.7%;height:8%;transform:translate(-50%,-100%);pointer-events:none}
 .coffee-steam span{position:absolute;bottom:0;width:42%;height:88%;background:radial-gradient(ellipse,#fff4df9c,transparent 65%);filter:blur(.8px);animation:steam 2.8s ease-out infinite}
@@ -126,6 +131,8 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
     <div class="walker" id="walker" aria-hidden="true"><div class="walker-figure"><img class="walker-still" src="student-walk.webp" alt=""><img class="walker-leg back" src="student-walk.webp" alt=""><img class="walker-leg front" src="student-walk.webp" alt=""><img class="walker-upper" src="student-walk.webp" alt=""></div></div>
     <img class="student-pose student-seated" src="student-seated.webp" alt="">
     <img class="student-pose student-sip" src="student-sip.webp" alt="">
+    <img class="student-pose student-pour" src="student-pour.webp" alt="">
+    <span class="pour-stream" aria-hidden="true"></span>
     <img class="room-frame" id="roomFrame" alt="" hidden>
     <span class="room-token" id="roomToken" aria-hidden="true" hidden>✦</span>
     <div class="coffee-steam" id="coffeeSteam" aria-hidden="true" hidden><span></span><span></span></div>
@@ -258,6 +265,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let place = 'entrance';
 let moving = false;
 let sipTimer = 0;
+let pourTimer = 0;
 let panelAt = null;
 function showRoomStatus(message) {
   const status = get('roomStatus');
@@ -311,6 +319,7 @@ async function visit(location) {
   if (place !== location) {
     moving = true;
     clearTimeout(sipTimer);
+    stopPour(false);
     closePanel();
     if (scene.dataset.student !== 'standing') {
       setStudent('standing');
@@ -348,17 +357,31 @@ get('closeWorkbench').onclick = () => closePanel(true);
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!workbench.hidden) closePanel(true);
 });
-get('brewCoffee').onclick = () => {
-  get('brewCoffee').disabled = true;
-  get('sipCoffee').hidden = true;
-  get('coffeeSteam').hidden = false;
-  get('coffeeStatus').textContent = '가느다란 물줄기가 원두 위로 내려갑니다.';
-  setTimeout(() => {
-    get('brewCoffee').disabled = false;
+function stopPour(complete) {
+  if (!pourTimer) return;
+  clearTimeout(pourTimer);
+  pourTimer = 0;
+  get('brewCoffee').disabled = false;
+  get('sitWithCoffee').disabled = false;
+  if (complete) {
+    setStudent('seated');
     get('brewCoffee').textContent = '다시 내리기';
     get('sipCoffee').hidden = false;
-    get('coffeeStatus').textContent = '따뜻한 드립 커피가 준비됐어요.';
-  }, 1800);
+    get('coffeeSteam').hidden = false;
+    get('coffeeStatus').textContent = '포트를 내려놓았습니다. 드립 커피가 준비됐어요.';
+  } else {
+    get('coffeeStatus').textContent = '커피 내리기를 멈췄습니다.';
+  }
+}
+get('brewCoffee').onclick = () => {
+  clearTimeout(sipTimer);
+  get('brewCoffee').disabled = true;
+  get('sitWithCoffee').disabled = true;
+  get('sipCoffee').hidden = true;
+  get('coffeeSteam').hidden = true;
+  get('coffeeStatus').textContent = '포트를 들어 드리퍼에 물을 붓습니다.';
+  setStudent('pouring');
+  pourTimer = setTimeout(() => stopPour(true),2600);
 };
 get('sitWithCoffee').onclick = () => {
   clearTimeout(sipTimer);
