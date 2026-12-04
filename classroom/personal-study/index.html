@@ -42,18 +42,18 @@ h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .walker-leg,.walker-upper{visibility:hidden}
 .walker[data-moving=true] .walker-still{visibility:hidden}
 .walker[data-moving=true] .walker-upper{visibility:visible;clip-path:inset(0 0 42% 0)}
-.walker[data-moving=true] .walker-leg{visibility:visible;animation:stride .84s ease-in-out infinite}
+.walker[data-moving=true] .walker-leg{visibility:visible;animation:stride 1.12s ease-in-out infinite}
 .walker-leg.front{clip-path:polygon(0 56%,55% 56%,49% 100%,0 100%);transform-origin:44% 56%}
-.walker-leg.back{clip-path:polygon(54% 56%,100% 56%,100% 100%,49% 100%);transform-origin:66% 56%;animation-delay:-.42s!important}
-@keyframes stride{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+.walker-leg.back{clip-path:polygon(54% 56%,100% 56%,100% 100%,49% 100%);transform-origin:66% 56%;animation-delay:-.56s!important}
+@keyframes stride{0%,100%{transform:translateX(-50%) rotate(-2.5deg)}50%{transform:translateX(-50%) rotate(2.5deg)}}
 
-.walker[data-moving=true] .walker-figure{animation:step .42s ease-in-out infinite}
+.walker[data-moving=true] .walker-figure{animation:step .56s ease-in-out infinite}
 .walker[data-pressing=true] .walker-figure{animation:press .3s ease-in-out}
-@keyframes step{0%,100%{transform:translateY(0) rotate(-1.4deg) scaleX(var(--facing,1))}50%{transform:translateY(-1.8%) rotate(1.4deg) scaleX(var(--facing,1))}}
+@keyframes step{0%,100%{transform:translateY(0) rotate(-.35deg) scaleX(var(--facing,1))}50%{transform:translateY(-.55%) rotate(.35deg) scaleX(var(--facing,1))}}
 @keyframes press{50%{transform:rotate(-6deg) scaleX(var(--facing,1));filter:brightness(1.08)}}
 .scene[data-student=seated] .walker,.scene[data-student=sipping] .walker,.scene[data-student=pouring] .walker{opacity:0;transform:translate(-4%,-78%)}
 .scene[data-student=seated] .walker-figure,.scene[data-student=sipping] .walker-figure,.scene[data-student=pouring] .walker-figure{clip-path:inset(0 0 22% 0)}
-@media(prefers-reduced-motion:reduce){.walker,.walker-figure,.walker[data-moving=true] .walker-figure,.walker[data-pressing=true] .walker-figure{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.walker,.walker-figure,.walker[data-moving=true] .walker-figure,.walker[data-pressing=true] .walker-figure,.walker[data-moving=true] .walker-leg{animation:none;transition:none}}
 .student-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:polygon(66% 36%,92% 36%,92% 89%,64% 89%,63% 76%,59% 76%,59% 67%,66% 67%);opacity:0;transition:opacity .45s ease}
 .scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip,.scene[data-student=pouring] .student-pour{opacity:1}
 .student-pour{clip-path:polygon(72% 38%,90% 38%,91% 84%,84% 88%,65% 88%,63% 78%,54% 75%,54% 62%,61% 50%,72% 47%)}
@@ -301,7 +301,7 @@ setPosition(places.entrance);
 function walkSegment(from,to) {
   const dx=to[0]-from[0],dy=to[1]-from[1];
   if (dx) walker.style.setProperty('--facing',dx<0?1:-1);
-  const duration = Math.hypot(dx,dy)*49;
+  const duration = Math.hypot(dx,dy)*72;
   if (reducedMotion.matches || duration<1) { setPosition(to); return Promise.resolve(); }
   return new Promise(resolve=>{
     let start;
