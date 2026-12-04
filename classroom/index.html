@@ -253,12 +253,12 @@ function humanMesh(a,phase){
  let start=verts.length,sit=a.sit,blend=a.gaitBlend||0,sw=blend*Math.sin(phase)*.14,bob=blend*Math.abs(Math.sin(phase))*.018,seatPose=sit?ww61SeatPose(a,room?'classroom':zone):null,h=sit?seatPose.y+.42:.85;
  let suit=a.teacher?'a69681':'273851',plate=a.teacher?'c6b5a0':'3c4c65',glow='e5e9e8';
  // Closed protective suit, armor panels and compact helmet; no weapons.
- box(0,h-.36,0,.38,.42,.23,suit);box(0,h-.29,.128,.27,.25,.035,plate);box(0,h-.28,.15,.045,.15,.012,glow);box(0,h-.48,.01,.38,.06,.26,'1d303d');
+ box(0,h-.36,0,.38,.42,.23,suit);box(0,h-.29,.128,.27,.25,.035,plate);box(0,h-.28,.15,.045,.15,.012,glow);box(0,h-(sit?.42:.48),.01,.38,.06,.26,'1d303d');
  oval(0,h+.18+bob,0,.165,.205,.16,'edc4a8');oval(0,h+.32+bob,-.03,.17,.11,.16,a.long?'5b4036':'29282e');for(let side of [-1,1])oval(side*.058,h+.19+bob,.147,.018,.027,.012,'293541');
  for(let side of [-1,1]){oval(side*.205,h-.04,0,.10,.10,.13,plate);limb([side*.21,h-.05,0],[side*.26,h-.32,side*sw],.07,.075,suit);oval(side*.26,h-.34,side*sw,.067,.06,.06,'243847');if(sit){
-  const kneeZ=seatPose.front+.08-seatPose.hip,footZ=kneeZ+.04;
-  limb([side*.10,h-.33,0],[side*.10,seatPose.y+.04,kneeZ],.085,.09,suit);
-  limb([side*.10,seatPose.y+.04,kneeZ],[side*.10,.09,footZ],.073,.08,suit);
+  const kneeZ=seatPose.front+.12-seatPose.hip,footZ=kneeZ+.04;
+  limb([side*.10,h-.31,0],[side*.10,seatPose.y+.10,kneeZ],.085,.09,suit);
+  limb([side*.10,seatPose.y+.10,kneeZ],[side*.10,.09,footZ],.073,.08,suit);
   oval(side*.10,.075,footZ+.035,.09,.07,.14,'1d303d');
  }else{
   const foot=gaitPose(phase,side,blend),hip=[side*.106,h-.33,0];
@@ -273,7 +273,7 @@ function humanMesh(a,phase){
 const characterSources=WWCharacterPart1.concat(WWCharacterPart2);
 let spriteActors=[];const spriteImages=characterSources.map(src=>{let image=new Image();image.src=src;return image});
 let spriteProgram=null,spriteBuffer=null,spriteTextures=[];
-function characterImageIndex(a,camera){let base=a.teacher?2:a.long?1:0;let angle=Number.isFinite(a.yaw)?a.yaw:0,dx=camera[0]-a.x,dz=camera[2]-a.z,dist=Math.hypot(dx,dz)||1;let front=(dx*Math.sin(angle)+dz*Math.cos(angle))/dist;if(a.sit)return base+(front<0?18:6);if(Math.abs(front)<.58){if(a.walk&&a.gaitBlend>.18){const phase=(a.gaitPhase||0)%(2*Math.PI);if(Math.abs(Math.sin(phase))>.34)return 12+2*base+(Math.sin(phase)<0?1:0)}return base+9;}return base+(front<0?3:0)}
+function characterImageIndex(a,camera){let base=a.teacher?2:a.long?1:0;let angle=a.sit?ww61SeatPose(a,room?'classroom':zone).yaw:Number.isFinite(a.yaw)?a.yaw:0,dx=camera[0]-a.x,dz=camera[2]-a.z,dist=Math.hypot(dx,dz)||1;let front=(dx*Math.sin(angle)+dz*Math.cos(angle))/dist;if(a.sit)return base+(front<0?18:6);if(Math.abs(front)<.58){if(a.walk&&a.gaitBlend>.18){const phase=(a.gaitPhase||0)%(2*Math.PI);if(Math.abs(Math.sin(phase))>.34)return 12+2*base+(Math.sin(phase)<0?1:0)}return base+9;}return base+(front<0?3:0)}
 function human(a,phase=a.gaitPhase||0){
  const pose=cameraPose(),index=characterImageIndex(a,pose.o),image=spriteImages[index];
  if(!image.complete||!image.naturalWidth){humanMesh(a,phase);return}
@@ -304,9 +304,9 @@ function spriteGaitVertices(a,phase,index,flip,image,view){
  }
  if(a.sit){const hip=index>=18?.69:.64,knee=index>=18?.77:.74,hipY=seatPose.y+.10,lift=hipY-(ground-hip)*h;
   // Keep the thigh over the actual cushion, and the shin outside its front edge even in an oblique view.
-  const oblique=.23*Math.abs(right[0]*dirX+right[2]*dirZ),kneeZ=seatPose.front+.08+oblique,footZ=kneeZ+.04;
+  const oblique=.30*w*Math.abs(right[0]*dirX+right[2]*dirZ),kneeZ=seatPose.front+.10+oblique,footZ=kneeZ+.04;
   const row=(v,forward,y)=>[v,forward,y-(ground-v)*h];
-  strip(0,1,[[0,seatPose.hip,lift],[hip,seatPose.hip,lift],row(knee,kneeZ,seatPose.y+.045),row(.95,footZ,.018),row(1,footZ,-.01)]);return vertices}
+  strip(0,1,[[0,seatPose.hip,lift],[hip,seatPose.hip,lift],row(knee,kneeZ,seatPose.y+.09),row(.95,footZ,.018),row(1,footZ,-.01)]);return vertices}
  if(!blend||(index>=9&&index<=17)){const bob=a.walk&&index>=9&&index<=17?.009*(1-Math.cos(2*phase))*.5:0;strip(0,1,[[0,0,bob],[1,0,bob]]);return vertices}
  const hip=.635,knee=.78,ankle=.895,bob=blend*.012*(1-Math.cos(2*phase))*.5;
  for(const side of [-1,1]){const foot=gaitPose(phase,side,blend),left=side===-1?0:.5,rightEdge=side===-1?.5:1;strip(left,rightEdge,[[hip,0,bob],[knee,foot.forward*.38,bob*.35+foot.lift*.3],[ankle,foot.forward*.7,foot.lift],[1,foot.forward*.7,foot.lift]])}
@@ -343,7 +343,7 @@ function sitAt(v){stopWalk();playerMode=true;seat=v;pos=[v.x,1.6,v.z];player.sit
 function bounds273(id=zone){return id==='lobby'?[14.6,16.4]:id==='classroom'?[7.55,8]:[7.5,8]}
 function inside273(x,z,id=zone){let [w,h]=bounds273(id);return Number.isFinite(x)&&Number.isFinite(z)&&Math.abs(x)<=w&&Math.abs(z)<=h}
 function safe273(x,z){if(walkable(x,z))return [x,z];let [w,h]=bounds273();let a=Math.max(-w+.15,Math.min(w-.15,Number.isFinite(x)?x:0)),b=Math.max(-h+.15,Math.min(h-.15,Number.isFinite(z)?z:5.6));for(let r=0;r<=36;r++)for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;let u=a+i*.4,v=b+j*.4;if(walkable(u,v))return [u,v]}return [0,zone==='lobby'?12:room?7.4:5.6]}
-function blocked(x,z){if(!inside273(x,z))return true;if(activeSpace())return Math.abs(x)>7.5||Math.abs(z)>8||activeSpace().obstacles.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h);if(room)return Math.abs(x)>7.55||Math.abs(z)>8.0||desks.some(d=>Math.abs(x-d.x)<.78&&Math.abs(z-d.z)<.49||Math.abs(x-d.x)<.40&&Math.abs(z-d.z-.78)<.39);if(studySeats.some(v=>Math.abs(x-v.x)<.85&&Math.abs(z-v.z-1)<.65)||Math.abs(x+4.5)<1.7&&Math.abs(z+14.1)<.65)return true;if(Math.hypot(x,z)<3.45)return true;if(facilities.some(v=>Math.abs(x-v.x)<1.1&&Math.abs(z-v.z)<.86))return true;if([-11,11].some(gx=>[-8,8].some(gz=>Math.abs(x-gx)<1.9&&Math.abs(z-gz)<2.45)))return true;if([-12,12].some(gx=>[-2,2].some(gz=>Math.abs(x-gx)<.98&&Math.abs(z-gz)<.85)))return true;let rad=Math.hypot(x,z),ang=Math.atan2(z,x);if(rad>5.62&&rad<7.13&&Math.abs(Math.sin(2*ang))<Math.sin(.94))return true;if([0,Math.PI/2,Math.PI,3*Math.PI/2].some(a=>Math.hypot(x-4.5*Math.cos(a),z-4.5*Math.sin(a))<.86))return true;return false}
+function blocked(x,z){if(!inside273(x,z))return true;if(activeSpace())return Math.abs(x)>7.5||Math.abs(z)>8||activeSpace().obstacles.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h);if(room)return Math.abs(x)>7.55||Math.abs(z)>8.0||desks.some(d=>Math.abs(x-d.x)<.78&&Math.abs(z-d.z)<.49||Math.abs(x-d.x)<.40&&Math.abs(z-d.z-.78)<.39);if(studySeats.some(v=>(Math.abs(x-v.x)<.52&&Math.abs(z-v.z)<.50)||(Math.abs(x-v.x)<.85&&Math.abs(z-v.z-1)<.65))||Math.abs(x+4.5)<1.7&&Math.abs(z+14.1)<.65)return true;if(Math.hypot(x,z)<3.45)return true;if(facilities.some(v=>Math.abs(x-v.x)<1.1&&Math.abs(z-v.z)<.86))return true;if([-11,11].some(gx=>[-8,8].some(gz=>Math.abs(x-gx)<1.9&&Math.abs(z-gz)<2.45)))return true;if([-12,12].some(gx=>[-2,2].some(gz=>Math.abs(x-gx)<.98&&Math.abs(z-gz)<.85)))return true;let rad=Math.hypot(x,z),ang=Math.atan2(z,x);if(rad>5.12&&rad<7.13&&Math.abs(Math.sin(2*ang))<Math.sin(.94))return true;if([0,Math.PI/2,Math.PI,3*Math.PI/2].some(a=>Math.hypot(x-4.5*Math.cos(a),z-4.5*Math.sin(a))<.86))return true;return false}
 const routes={8:[[-3,11],[-8,11],[-8,3],[-8,-10],[-6,-11],[-8,-10],[-8,3],[-8,11]],9:[[4,11],[8,11],[8,3],[8,-10],[6,-11],[8,-10],[8,3],[8,11]],10:[[-8,-10],[-9,-11],[-8,-10],[-8,3],[-8,-5]],11:[[8,-10],[10.8,-11],[8,-10],[8,3],[8,-5]]};
 function localStep(a,x,z,step){let dx=x-a.x,dz=z-a.z,d=Math.hypot(dx,dz);if(d<.02)return null;let angle=Math.atan2(dx,dz),others=[...(net.active?visiblePeers():room?[]:activeActors()),player].filter(b=>b!==a);for(let turn of [0,.55,-.55,1.05,-1.05,1.57,-1.57]){let nx=a.x+Math.sin(angle+turn)*Math.min(step,d),nz=a.z+Math.cos(angle+turn)*Math.min(step,d);if(!segmentOK([a.x,a.z],[nx,nz]))continue;if(others.some(b=>Math.hypot(nx-b.x,nz-b.z)<.64&&Math.hypot(nx-b.x,nz-b.z)<Math.hypot(a.x-b.x,a.z-b.z)-.001))continue;return [nx,nz]}return null}
 function updateNPC(a,dt,i){a.walk=false;if(!inside273(a.x,a.z)||(!a.sit&&!walkable(a.x,a.z))){[a.x,a.z]=safe273(a.x,a.z);a.route=[];a.sit=false}if(a.sit)return;a.wait??=i*.3;if(a.wait>0){a.wait-=dt;a.walk=false;return}let goals=activeSpace()?[[-5.8,5],[5.8,5],[5.8,-1],[-5.8,-1]]:routes[i]||[[-8,11],[8,11],[5,-10],[-5,-10]];if(!a.route?.length){a.routeIndex=((a.routeIndex??-1)+1)%goals.length;a.route=planPath([a.x,a.z],goals[a.routeIndex]);if(!a.route.length){a.wait=1;return}}while(a.route.length&&Math.hypot(a.route[0][0]-a.x,a.route[0][1]-a.z)<.035)a.route.shift();
