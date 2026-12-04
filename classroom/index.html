@@ -490,7 +490,7 @@ function wwA3Head(st,long,teacher,y,z){
   // Teacher glasses for one variant, thin and close to the eyes.
   if(teacher&&st.style===1){
    for(const side of [-1,1]){let x=side*.034;
-    for(let k=0;k<12;k++){const a=k*Math.PI/6,b=(k+1)*Math.PI/6;const p=t=>[x+.024*Math.cos(t),.010+.013*Math.sin(t),.096];limb(p(a),p(b),.0018,.0018,'42474b',.9)}
+    for(let k=0;k<16;k++){const a=k*Math.PI/8,b=(k+1)*Math.PI/8;const p=(t,r)=>[x+(.024+r)*Math.cos(t),.010+(.013+r)*Math.sin(t),.096];quad(p(a,.0015),p(b,.0015),p(b,-.0015),p(a,-.0015),'42474b')}
    }limb([-.010,.012,.096],[.010,.012,.096],.0018,.0018,'42474b',1);
   }
   mesh=new Float32Array(verts.slice(start));verts.length=start;
