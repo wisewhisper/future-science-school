@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#121923">
-<title>은파호수 비밀 연구실</title>
+<title>호수공원 비밀 연구실</title>
 <style>
-:root {color-scheme:dark; --night:#121923; --panel:#1a2531; --line:#364858; --ivory:#f7ead4; --cream:#e4c393; --muted:#c2ced7; --lake:#91d6d7; --room-image:url("room.webp"); --room-ratio:3/2; --window-left:20.5%; --window-top:12%; --window-width:48%; --window-height:31.5%; --window-clip:polygon(0 0,100% 4%,100% 98%,0 100%); --light-left:18.5%; --light-top:51%}
+:root {color-scheme:dark; --night:#121923; --panel:#1a2531; --line:#364858; --ivory:#f7ead4; --cream:#e4c393; --muted:#c2ced7; --lake:#91d6d7; --room-image:url("room.webp?v=coffee"); --room-ratio:3/2; --window-left:20.5%; --window-top:12%; --window-width:48%; --window-height:31.5%; --window-clip:polygon(0 0,100% 4%,100% 98%,0 100%); --light-left:18.5%; --light-top:51%}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 60% 0,#243344 0,var(--night) 55%);color:var(--ivory);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 60% 0,#243344 0,var(--night) 55%);color:var(--ivory);font:1rem/1.55 system-ui,-apple-system,sans-serif}
 button,input,textarea,select{font:inherit}
 button,select{color:var(--ivory);background:#26394a;border:1px solid #526677;border-radius:.6rem;padding:.55rem .85rem;cursor:pointer;min-height:44px}
 button:hover,select:hover{background:#344c5f}
@@ -16,30 +16,42 @@ button[aria-pressed=true],button.primary{background:var(--cream);border-color:va
 :focus-visible{outline:3px solid #9ee0e2;outline-offset:3px}
 [hidden]{display:none!important}
 a{color:var(--lake)}
-.head,.shell{width:min(100% - 2rem,1300px);margin-inline:auto}
+.head,.shell{width:min(100% - 2rem,1120px,max(680px,calc((100dvh - 125px) * 1.5)));margin-inline:auto}
 .head{display:flex;justify-content:space-between;align-items:end;gap:1rem;padding:1.15rem 0 .8rem}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.2}
 h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .head p{color:var(--lake);font-size:.86rem;letter-spacing:.075em;margin-bottom:.24rem}
-.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:1rem;align-items:start}
 .scene{position:relative;aspect-ratio:var(--room-ratio);isolation:isolate;overflow:hidden;border:1px solid #596371;border-radius:1rem;background-image:var(--room-image),radial-gradient(ellipse at 61% 55%,#513820,#1b2633 58%,#101823);background-size:100% 100%;box-shadow:0 15px 35px #0005}
 .scene::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b13ad,transparent 22%);pointer-events:none}
 .scene .atmosphere{position:absolute;left:var(--window-left,12%);top:var(--window-top,9%);width:var(--window-width,31%);height:var(--window-height,42%);opacity:.36;mix-blend-mode:screen;pointer-events:none;transition:background .4s;clip-path:var(--window-clip, polygon(0 5%,100% 0,100% 100%,0 95%))}
 .scene[data-window=dawn] .atmosphere{background:linear-gradient(160deg,#ea7f56 10%,#c06ca6 63%,#f3bb6f)}
 .scene[data-window=rain] .atmosphere{background:repeating-linear-gradient(110deg,#94b6e7 0 1px,transparent 2px 12px),#5684ad}
 .scene .light{position:absolute;left:var(--light-left,64%);top:var(--light-top,55%);width:25%;height:35%;background:radial-gradient(ellipse,var(--lamp-color,transparent),transparent 72%);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.62;pointer-events:none}
-.pin{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border:1px solid #f8d49e;background:#1f2126e8;box-shadow:0 0 12px #e6a66ba0;color:#ffdeb0;border-radius:50%;display:grid;place-items:center;font-weight:800}
-.pin[aria-pressed=true]{background:#f1c793;color:#21170d;box-shadow:0 0 16px #ffdba8}
+.desk-button{position:absolute;z-index:2;left:30%;top:74%;transform:translate(-50%,-50%);background:#2b2018ed;border:1px solid #ceaa79;border-radius:.55rem;color:#fff0d4;box-shadow:0 3px 13px #160b07a8;font-weight:700;white-space:nowrap}
+.desk-button:hover{background:#4b3424}
+.student-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:polygon(66% 36%,92% 36%,92% 89%,64% 89%,63% 76%,59% 76%,59% 67%,66% 67%);opacity:0;transition:opacity .45s ease}
+.scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip{opacity:1}
+@media(prefers-reduced-motion:reduce){.student-pose{transition:none}}
+.coffee-steam{position:absolute;left:var(--cup-x,63.2%);top:var(--cup-y,69.8%);width:1.7%;height:8%;transform:translate(-50%,-100%);pointer-events:none}
+.coffee-steam span{position:absolute;bottom:0;width:42%;height:88%;background:radial-gradient(ellipse,#fff4df9c,transparent 65%);filter:blur(.8px);animation:steam 2.8s ease-out infinite}
+.coffee-steam span+span{left:42%;animation-delay:-1.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(15%) scale(.7)}35%{opacity:.86}100%{opacity:0;transform:translate(40%,-70%) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.coffee-steam span{animation:none;opacity:.48}}
 .scene::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,#120b07 0,#372417 38%,#120b07 100%);transform-origin:left;animation:door-reveal .68s cubic-bezier(.22,.72,.26,1) both}
 @keyframes door-reveal{to{transform:scaleX(0);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scene::after{display:none}}
 .room-frame,.room-token{position:absolute;pointer-events:none}
 .room-frame{left:75.2%;top:37%;width:5.2%;aspect-ratio:16/9;object-fit:cover;border:2px solid #b9925e;transform:rotate(6deg);box-shadow:0 2px 5px #110d09ab}
 .room-token{left:94%;top:41%;font-size:clamp(13px,2vw,27px);color:#e5f5f6;line-height:1;text-shadow:0 0 12px #8df7ff}
-.scene-caption{position:absolute;left:.8rem;bottom:.6rem;color:#fff1d7;text-shadow:0 1px 4px #0b0f15;font-size:.83rem;font-weight:650}
-.nav{display:flex;flex-wrap:wrap;gap:.42rem;margin:.65rem 0}
-.nav button{font-size:.88rem}
+.workbench-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.workbench-head h2{margin:0}
+.workbench-close{background:#201a17;border-color:#88735d}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;padding:.75rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.nav button{font-size:.875rem;padding:.42rem .25rem}
+dialog.panel{width:min(650px,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;overscroll-behavior:contain;color:var(--ivory);background:#1d242a;border-color:#8c745a;box-shadow:0 22px 65px #0009}
+dialog::backdrop{background:#0a090858}
+
 .panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);padding:1rem;box-shadow:0 10px 24px #0003}
 .panel h2{font-size:1.25rem;margin-bottom:.55rem}
 .panel h3{font-size:1rem}
@@ -62,39 +74,38 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
 .frame img{display:block;width:100%;height:auto}
 .frame figcaption{margin-top:.35rem;font-size:.86rem}
 .footer{color:var(--muted);font-size:.82rem;padding:.4rem 0 1rem}
-@media(max-width:830px){.layout{grid-template-columns:1fr}.head,.shell{width:min(100% - 1rem,760px)}.head{padding-top:.8rem}.panel{margin-bottom:.7rem}}
-@media(max-width:460px){.pin{width:42px;height:42px;min-height:42px}.scene-caption{font-size:.73rem}.nav{gap:.3rem}.nav button{padding-inline:.55rem}.head{align-items:start}}
+@media(max-width:830px){.head,.shell{width:min(100% - 1rem,760px)}.head{padding-top:.8rem}}
+@media(max-width:460px){.desk-button{font-size:.82rem}.nav{gap:.3rem;grid-template-columns:repeat(3,minmax(0,1fr))}.head{align-items:start}}
 </style>
 </head>
 <body>
-<header class="head"><div><p>나만의 물리 탐구 공간</p><h1>은파호수 비밀 연구실</h1></div><a id="returnToLobby" href="../index.html" hidden>중앙 로비로</a></header>
+<header class="head"><div><p>나만의 물리 탐구 공간</p><h1>호수공원 비밀 연구실</h1></div><a id="returnToLobby" href="../index.html" hidden>중앙 로비로</a></header>
 <main class="shell">
-  <div class="layout">
-    <div>
-      <section class="scene" id="scene" data-window="night" aria-label="은파호수가 보이는 연구실">
-        <div class="atmosphere" aria-hidden="true"></div><div class="light" aria-hidden="true"></div>
-        <button class="pin" data-panel="wave" aria-label="줄 실험" title="줄 실험" style="--x:28%;--y:64%">∿</button>
-        <button class="pin" data-panel="ripple" aria-label="물결 수조" title="물결 수조" style="--x:54%;--y:36%">≋</button>
-        <button class="pin" data-panel="lamp" aria-label="RGB 조명" title="RGB 조명" style="--x:18.5%;--y:45%">☼</button>
-        <button class="pin" data-panel="window" aria-label="호수 창문" title="호수 창문" style="--x:37%;--y:22%">◫</button>
-        <button class="pin" data-panel="wall" aria-label="발견의 벽" title="발견의 벽" style="--x:79%;--y:28%">▧</button>
-        <button class="pin" data-panel="notes" aria-label="내 탐구 노트" title="내 탐구 노트" style="--x:44%;--y:72%">✉︎</button>
-        <button class="pin" data-panel="wall" aria-label="실험 진열장" title="실험 진열장" style="--x:91%;--y:53%">◇</button>
-        <img class="room-frame" id="roomFrame" alt="" hidden>
-        <span class="room-token" id="roomToken" aria-hidden="true" hidden>✦</span>
-      </section>
-      <nav class="nav" aria-label="연구실 도구">
-        <button data-panel="wave">줄 실험</button><button data-panel="ripple">물결 수조</button>
-        <button data-panel="lamp">조명</button><button data-panel="window">호수 창문</button>
-        <button data-panel="wall">발견의 벽</button><button data-panel="notes">노트·편지</button>
-      </nav>
-      <p class="footer" id="storageMessage">기록과 설정은 이 브라우저에 저장됩니다.</p>
-    </div>
-    <div class="panel">
+  <section class="scene" id="scene" data-window="night" aria-label="은파호수가 보이는 연구실">
+    <div class="atmosphere" aria-hidden="true"></div><div class="light" aria-hidden="true"></div>
+    <img class="student-pose student-seated" src="student-seated.webp" alt="">
+    <img class="student-pose student-sip" src="student-sip.webp" alt="">
+    <img class="room-frame" id="roomFrame" alt="" hidden>
+    <span class="room-token" id="roomToken" aria-hidden="true" hidden>✦</span>
+    <div class="coffee-steam" id="coffeeSteam" aria-hidden="true" hidden><span></span><span></span></div>
+    <button class="desk-button" id="openWorkbench" type="button" aria-haspopup="dialog">연구 책상 열기</button>
+  </section>
+  <p class="footer" id="storageMessage">탐구 기록과 조명 설정은 이 브라우저에 저장됩니다.</p>
+  <p id="roomStatus" class="readout small" role="status" hidden></p>
+  <dialog id="workbench" class="panel" aria-labelledby="workbenchTitle">
+    <header class="workbench-head">
+      <h2 id="workbenchTitle">연구 책상</h2>
+      <button class="workbench-close" id="closeWorkbench" type="button">닫기</button>
+    </header>
+    <nav class="nav" aria-label="연구실 도구">
+      <button data-panel="wave">줄 실험</button><button data-panel="ripple">물결 수조</button>
+      <button data-panel="lamp">조명</button><button data-panel="window">호수 창문</button>
+      <button data-panel="wall">발견의 벽</button><button data-panel="notes">노트·편지</button>
+      <button data-panel="coffee">드립 커피</button>
+    </nav>
       <section id="home" class="stack" aria-labelledby="homeTitle">
-        <h2 id="homeTitle">연구실에 오신 것을 환영합니다</h2>
+        <h2 id="homeTitle" tabindex="-1">오늘의 탐구</h2>
         <p>책상 위의 줄부터 살펴보세요. 줄의 한가운데가 움직이지 않는 진동을 찾으면 비밀 서랍을 열 수 있어요.</p>
-        <button class="primary" data-panel="wave">줄 실험 시작</button>
         <div id="resumeBox" hidden>
           <hr><h3>지난번에 남긴 편지</h3><p id="resumeQuestion"></p><button data-panel="notes">편지 이어 보기</button>
         </div>
@@ -152,8 +163,17 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
         <div class="row"><button class="primary" id="saveNotes">기록 저장</button></div>
         <p class="readout small" id="notesResult" role="status"></p>
       </section>
-    </div>
-  </div>
+      <section id="coffee" class="stack coffee-panel" aria-labelledby="coffeeTitle" hidden>
+        <h2 id="coffeeTitle" tabindex="-1">창가의 드립 커피</h2>
+        <p>드리퍼에 원두를 담고 커피포트로 천천히 물을 부어 보세요.</p>
+        <div class="row">
+          <button id="brewCoffee" class="primary">커피 내리기</button>
+          <button id="sitWithCoffee">창가에 앉기</button>
+          <button id="sipCoffee" hidden>한 모금 마시기</button>
+        </div>
+        <p class="readout small" id="coffeeStatus" role="status"></p>
+      </section>
+  </dialog>
 </main>
 <script>
 'use strict';
@@ -178,7 +198,61 @@ function persist() {
   }
 }
 
-const panels = ['home','wave','ripple','lamp','window','wall','notes'];
+const workbench = get('workbench');
+const panels = ['home','wave','ripple','lamp','window','wall','notes','coffee'];
+get('openWorkbench').onclick = () => {
+  workbench.showModal();
+  workbench.scrollTop = 0;
+  get('closeWorkbench').focus();
+  scheduleFrame();
+};
+get('closeWorkbench').onclick = () => workbench.close();
+workbench.addEventListener('close', () => {
+  scheduleFrame();
+  get('openWorkbench').focus();
+});
+let sipTimer=0;
+function setStudent(pose) {
+  get('scene').dataset.student = pose;
+  get('sitWithCoffee').textContent = pose === 'standing' ? '창가에 앉기' : '자리에서 일어나기';
+}
+function showRoomStatus(message) {
+  const status = get('roomStatus');
+  status.hidden = false;
+  status.textContent = message;
+}
+setStudent('standing');
+get('brewCoffee').onclick = () => {
+  get('brewCoffee').disabled = true;
+  get('sipCoffee').hidden = true;
+  get('coffeeSteam').hidden = false;
+  get('coffeeStatus').textContent = '가느다란 물줄기가 원두 위로 내려갑니다.';
+  setTimeout(() => {
+    get('brewCoffee').disabled = false;
+    get('brewCoffee').textContent = '다시 내리기';
+    get('sipCoffee').hidden = false;
+    get('coffeeStatus').textContent = '따뜻한 드립 커피가 준비됐어요.';
+  }, 1800);
+};
+get('sitWithCoffee').onclick = () => {
+  clearTimeout(sipTimer);
+  const sitting = get('scene').dataset.student === 'standing';
+  setStudent(sitting ? 'seated' : 'standing');
+  showRoomStatus(sitting ? '창가 의자에 앉아 은파호수를 바라봅니다.' : '학생이 자리에서 일어났습니다.');
+  workbench.close();
+};
+get('sipCoffee').onclick = () => {
+  get('sipCoffee').hidden = true;
+  get('coffeeSteam').hidden = true;
+  get('coffeeStatus').textContent = '커피를 한 모금 마시며 잠깐 쉬어 갑니다.';
+  setStudent('sipping');
+  showRoomStatus('따뜻한 커피를 한 모금 마십니다.');
+  workbench.close();
+  sipTimer = setTimeout(() => {
+    setStudent('seated');
+    showRoomStatus('창가에 앉아 잠시 쉬어 갑니다.');
+  }, 1500);
+};
 let active = 'home';
 let frameId = 0;
 let lastFrame = null;
@@ -188,7 +262,7 @@ document.querySelectorAll('[data-panel]').forEach((button) => {
 function showPanel(name) {
   active = name;
   panels.forEach((panel) => { get(panel).hidden = panel !== name; });
-  document.querySelectorAll('.pin,[aria-label="연구실 도구"] button').forEach((button) => {
+  workbench.querySelectorAll('.nav button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.panel === name));
   });
   if (name === 'wall') refreshWall();
@@ -196,11 +270,11 @@ function showPanel(name) {
   if (name === 'ripple') drawRipple();
   const heading = get(name + 'Title');
   heading.focus({preventScroll:true});
-  if (window.matchMedia('(max-width: 830px)').matches) heading.scrollIntoView({block:'start'});
+  workbench.scrollTop = 0;
   scheduleFrame();
 }
 function scheduleFrame() {
-  const playing = (active === 'wave' && wave.playing) || (active === 'ripple' && ripple.playing);
+  const playing = workbench.open && ((active === 'wave' && wave.playing) || (active === 'ripple' && ripple.playing));
   if (playing && !frameId) {
     lastFrame = null;
     frameId = requestAnimationFrame(animate);
