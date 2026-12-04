@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WiseWhisper 미래형 과학학교 v0.59 · 통합 실험실</title><style>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WiseWhisper 미래형 과학학교 v0.62 · 통합 실험실</title><style>
 *{box-sizing:border-box}body{margin:0;background:#08121e;color:#eaf6ff;font:15px system-ui,sans-serif;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#scene{position:absolute;inset:0}header{position:absolute;top:0;left:0;right:0;padding:18px 24px;background:linear-gradient(#071422e8,transparent);pointer-events:none}h1{font-size:clamp(17px,2.4vw,26px);margin:0 0 5px}small{color:#a9c9df}button{background:#10283ce8;color:#e9f7ff;border:1px solid #507b96;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;touch-action:none}button:active,button[aria-pressed=true]{background:#14657d}#tools{position:absolute;right:18px;top:88px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:95%}#info{position:absolute;left:20px;bottom:24px;max-width:370px;background:#091928df;border:1px solid #365b73;border-radius:14px;padding:14px;pointer-events:none}#info b{color:#8ce5ef}#info p{margin:6px 0 0;font-size:13px;color:#bed2e0}#pad{position:absolute;right:20px;bottom:22px;display:grid;grid-template-columns:repeat(3,48px);gap:5px}#pad button{padding:0;height:48px;font-size:21px}#pad .up{grid-column:2}#pad .left{grid-column:1}#notice{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:#071827ed;padding:10px 18px;border-radius:10px;display:none;text-align:center;max-width:90%}@media(max-width:600px){header{padding:12px}#tools{top:70px;right:8px}#tools button{font-size:12px;padding:8px}#info{left:8px;bottom:8px;width:calc(100% - 174px);padding:9px}#info p{font-size:11px}#pad{right:8px;bottom:8px;grid-template-columns:repeat(3,44px)}#pad button{height:44px}}
 #wallet{position:absolute;top:57px;left:24px;font-size:13px;color:#baf4ff}#interact{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);display:none;background:#14657d}dialog{background:#10243a;color:#ecf8ff;border:1px solid #60a5c2;border-radius:16px;width:min(92vw,520px);max-height:85dvh;overflow:auto;padding:20px}dialog::backdrop{background:#030c18cc}dialog button{margin:4px;touch-action:manipulation}dialog input{width:100%;accent-color:#39d9e9}#gamecanvas{width:100%;height:auto;background:#081526;border-radius:8px;touch-action:auto}#result{min-height:2em;color:#9df2d9}#closepanel{float:right} @media(max-width:600px){#wallet{top:48px;left:12px;font-size:11px}#tools{top:70px}#interact{bottom:25%}}
 #panel input[type=range]{touch-action:pan-y}#playerStatus{position:absolute;left:20px;top:82px;background:#092135df;border-radius:8px;padding:6px 10px;color:#bdf8ff;font-size:12px;pointer-events:none}#interact{bottom:21%}@media(max-width:600px){#playerStatus{left:8px;top:49px}#wallet{top:31px;left:auto;right:8px}#tools{top:88px}#interact{bottom:25%}}button:disabled{opacity:.5}#panel.lab-wide{width:min(94vw,760px)}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}.lab-grid button{margin:0;min-height:48px}.lab-link{display:block;padding:12px;margin:6px 0;border:1px solid #507b96;border-radius:10px;color:#d9f8ff;text-decoration:none}.lab-link:hover,.lab-link:focus-visible{background:#14657d}.lab-note{font-size:13px;color:#b6d2e3;line-height:1.6}#labHub{border-color:#67e8f9;background:#15556b}
@@ -85,7 +85,7 @@ window.addEventListener('error',event=>{
   if(new URL(event.filename,location.href).pathname!==location.pathname)return;
   ww58Fallback('3D 화면을 준비하는 중 문제가 발생했습니다. 다시 시작하거나 2D 자료를 이용하세요.');
 });
-</script><script src="assets/characters-1.js"></script><script src="assets/characters-2.js"></script><script>
+</script><script>
 'use strict';
 const c=document.querySelector('#c');let gl=null;try{gl=c.getContext('webgl',{antialias:true})}catch(e){}if(!gl){ww58Fallback('이 브라우저에서 WebGL을 시작하지 못했습니다. 2D 자료를 이용할 수 있습니다.');throw Error('WebGL unavailable; 2D fallback shown')}c.addEventListener('webglcontextlost',()=>ww58Fallback('3D 그래픽 연결이 중단되었습니다. 다시 시작하거나 2D 자료를 이용하세요.'));
 const vs=`attribute vec3 p;attribute vec3 col;uniform mat4 vp;varying vec3 v;void main(){gl_Position=vp*vec4(p,1.);v=col;}`;const fs=`precision mediump float;varying vec3 v;uniform float light;void main(){gl_FragColor=vec4(v*light,1.);}`;function shader(t,s){let h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h}let pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);let verts=[];const rgb=h=>[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];function tri(a,b,d,color,shade=1){let q=rgb(color).map(x=>x*shade);for(let p of [a,b,d])verts.push(...p,...q)}function quad(a,b,d,e,col,s=1){tri(a,b,d,col,s);tri(a,d,e,col,s)}function box(x,y,z,w,h,d,col){let a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],f=[x+w/2,y,z+d/2],e=[x-w/2,y,z+d/2];let A=[a[0],y+h,a[2]],B=[b[0],y+h,b[2]],F=[f[0],y+h,f[2]],E=[e[0],y+h,e[2]];quad(a,b,B,A,col,.72);quad(b,f,F,B,col,.56);quad(f,e,E,F,col,.88);quad(e,a,A,E,col,.66);quad(A,B,F,E,col,1)}function cyl(x,y,z,r,h,col,n=40,r2=r){for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;let p=[x+r*Math.cos(a),y,z+r*Math.sin(a)],q=[x+r*Math.cos(b),y,z+r*Math.sin(b)],P=[x+r2*Math.cos(a),y+h,z+r2*Math.sin(a)],Q=[x+r2*Math.cos(b),y+h,z+r2*Math.sin(b)];quad(p,q,Q,P,col,.72+.25*Math.sin(a+.7));tri([x,y+h,z],P,Q,col)}}function ring(x,y,z,r,w,h,col,start=0,end=Math.PI*2){let n=Math.ceil((end-start)*24);for(let i=0;i<n;i++){let a=start+(end-start)*i/n,b=start+(end-start)*(i+1)/n;let pt=(r,a,Y)=>[x+r*Math.cos(a),Y,z+r*Math.sin(a)];quad(pt(r,a,y+h),pt(r,b,y+h),pt(r-w,b,y+h),pt(r-w,a,y+h),col);quad(pt(r,a,y),pt(r,b,y),pt(r,b,y+h),pt(r,a,y+h),col,.67);quad(pt(r-w,a,y),pt(r-w,b,y),pt(r-w,b,y+h),pt(r-w,a,y+h),col,.8)}}function sphere(x,y,z,r,col){for(let j=0;j<14;j++)for(let i=0;i<28;i++){let f=(a,b)=>[x+r*Math.sin(a)*Math.cos(b),y+r*Math.cos(a),z+r*Math.sin(a)*Math.sin(b)];let a=j*Math.PI/14,b=(j+1)*Math.PI/14,u=i*Math.PI/14,v=(i+1)*Math.PI/14;quad(f(a,u),f(b,u),f(b,v),f(a,v),col,.55+.4*Math.max(0,Math.sin(a)*Math.cos(u-.8)))}}
@@ -160,6 +160,11 @@ const studySeats=[{x:10.5,z:12.3,yaw:0,hip:.69,seatY:.48},{x:13,z:12.3,yaw:0,hip
 for(let v of studySeats){box(v.x,.42,v.z,.68,.06,.65,'567b96');box(v.x,.48,v.z-.3,.68,.52,.08,'88b4c9');for(let dx of [-.25,.25])for(let dz of [-.23,.23])box(v.x+dx,0,v.z+dz,.05,.42,.05,'486b81');box(v.x,.72,v.z+1,1.4,.07,.72,'dae8ef');for(let dx of [-.58,.58])box(v.x+dx,0,v.z+1,.07,.72,.6,'527b91');box(v.x,.82,v.z+1.25,.72,.47,.07,'284c66');box(v.x,.85,v.z+1.20,.65,.39,.04,'72d4e3');}
 // observation bench facing the rear panoramic window
 const skySeat={x:-4.5,z:-14.1,yaw:Math.PI,hip:.69,seatY:.49};box(-4.5,.12,-14.1,3.0,.37,.85,'dce5eb');box(-4.5,.49,-13.73,3,.46,.12,'6c9bb8');
+// WW62: brushed-metal and warm-stone finishes on existing lobby architecture.
+for(let x of [-14,14]){box(x,.022,0,.26,.016,31,'e7d7b7');box(x+(x<0?.2:-.2),.025,0,.045,.013,31,'85e7ee');}
+ring(0,.031,0,7.55,.12,.012,'e2cda2');ring(0,.033,0,11.98,.085,.012,'e2cda2');
+for(const p of portals){box(p.x,4.76,p.z,4.58,.055,.73,'f2dfb7');box(p.x,3.80,p.z,4.45,.055,.73,'d9f5f2');}
+for(let x of [-15.42,15.42])for(let z of [-13,-7,-1,5,11]){box(x,.18,z,.06,.72,2.2,'c6bda9');box(x,.93,z,.09,.04,2.24,'e9d7b1');}
 const staticCount=verts.length/6;
 const desks=Array.from({length:30},(_,i)=>({x:(i%6-2.5)*2.05,z:-4+Math.floor(i/6)*2.1}));
 const ww60Teacher={name:'과학 선생님',x:-2.8,z:-6.7,yaw:0,teacher:true,long:false};
@@ -172,6 +177,10 @@ for(let d of desks){let {x,z}=d;box(x,.72,z,1.25,.075,.68,'e5edf1');for(let a of
 box(-5.9,.91,-6.4,.22,.45,.22,'c3eaf5');cyl(-5.5,.91,-6.4,.13,.28,'55b8d4',16);box(-6.3,.91,-6.4,.24,.10,.25,'405a6e');box(6.6,0,8.32,1.8,.28,.15,'206278');// Classroom architectural finish: acoustic wall panels and desk contact shading.
 for(let x of [-6.8,6.8]){box(x,1.15,-8.35,1.2,2.3,.08,'a0b5b5');for(let y=1.35;y<3.4;y+=.25)box(x,y,-8.29,1.05,.025,.025,'718b91')}
 for(let d of desks)contact27(d.x,d.z,1.34,.8);
+// Classroom: warm acoustic strips, inset lighting and floor borders.
+for(let x of [-7.65,7.65]){box(x,.017,0,.13,.015,16.3,'a2b7b9');box(x,.035,0,.04,.012,16.3,'d0eeee');}
+for(let x of [-6.8,6.8])for(let j=0;j<8;j++)box(x-.48+j*.135,.30,-8.31,.055,.79,.055,'ad9678');
+box(0,3.87,-8.34,15.3,.07,.16,'f1e4c7');
 const roomCount=verts.length/6-staticCount;
 
 // Independent cutaway rooms; all positions are local to their zone.
@@ -228,6 +237,13 @@ for(const [id,items] of Object.entries({lab:labStations,lounge:loungeStations,ga
  if(id==='lab'||id==='exhibit'){for(const x of [-3.5,3.5])chair60(x,id==='lab'?3.2:5.4,'휴게 의자 '+(seating.length+1))}
  if(id==='lounge'||id==='game'){const sx=id==='lounge'?4:4.6,sz=id==='lounge'?1:2.4;for(const x of [-sx,sx])for(const dx of [-.93,0,.93])seating.push({x:x+dx,z:sz+.04,yaw:0,hip:.69,seatY:.60,name:'소파 '+(seating.length+1)})}
  const npcs=[{name:id==='lab'?'과학실 선생님':'안내원',teacher:true,x:-5.8,z:5.4,yaw:0,guideText:id==='lab'?'어서 와요! 실험을 시작하기 전에 함께 안전 수칙부터 살펴볼까요?':'안녕하세요. 이 공간에서는 가까운 전시물이나 시설에 다가가면 자동 설명이 시작됩니다.'},{name:'학생 A',x:5.8,z:3.5,yaw:0,long:true},{name:'학생 B',x:-5.8,z:-1,yaw:0}];
+ // Same architectural finish family in every room, with differentiated accents.
+ const accent={lab:'8adfe6',lounge:'d9bb91',game:'ae9bfa',exhibit:'7ed6e6',study:'cfb892',scienceLibrary:'ddc5a0'}[id];
+ for(let x of [-7.55,7.55]){box(x,.020,0,.17,.014,15.7,'a8b8ba');box(x+(x<0?.16:-.16),.022,0,.05,.012,15.7,accent);}
+ for(let z of [-7.92,7.92])box(0,.018,z,14.9,.014,.095,accent);
+ if(id!=='exhibit'){for(let x of [-6.6,-3.3,0,3.3,6.6]){box(x,.18,-8.25,.13,2.31,.055,'9aaeb2');box(x,2.49,-8.19,2.7,.055,.09,accent);}}
+ if(id==='game'){for(const v of items){box(v.x,2.79,v.z+.56,1.45,.055,.09,'a7f5ff');box(v.x,.018,v.z+1.44,1.9,.02,.09,accent);}}
+ if(id==='scienceLibrary'||id==='study'){for(let x of [-6.7,6.7])box(x,.035,4.8,1.0,.014,4.2,'d4c5ad');}
  spaces[id]={offset,count:verts.length/6-offset,items:[...items,exit],obstacles,npcs,seating};
 }
 function activeSpace(){return spaces[zone]||null}function activeItems(){return activeSpace()?.items||[...portals,...facilities]}function activeActors(){return activeSpace()?.npcs||actors}
@@ -289,143 +305,65 @@ function ww61SeatPose(a,area){
  }else yaw=Math.PI;
  return {yaw,y,front,back,hip:Math.max(.10,front-.29)};
 }
-function humanMesh(a,phase){
- let start=verts.length,sit=a.sit,blend=a.gaitBlend||0,sw=blend*Math.sin(phase)*.14,bob=blend*Math.abs(Math.sin(phase))*.018,seatPose=sit?ww61SeatPose(a,room?'classroom':zone):null,h=sit?seatPose.y+.42:.85;
- let suit=a.teacher?'a69681':'273851',plate=a.teacher?'c6b5a0':'3c4c65',glow='e5e9e8';
- // Closed protective suit, armor panels and compact helmet; no weapons.
- box(0,h-.36,0,.38,.42,.23,suit);box(0,h-.29,.128,.27,.25,.035,plate);box(0,h-.28,.15,.045,.15,.012,glow);box(0,h-(sit?.42:.48),.01,.38,.06,.26,'1d303d');
- oval(0,h+.18+bob,0,.165,.205,.16,'edc4a8');oval(0,h+.32+bob,-.03,.17,.11,.16,a.long?'5b4036':'29282e');for(let side of [-1,1])oval(side*.058,h+.19+bob,.147,.018,.027,.012,'293541');
- for(let side of [-1,1]){oval(side*.205,h-.04,0,.10,.10,.13,plate);limb([side*.21,h-.05,0],[side*.26,h-.32,side*sw],.07,.075,suit);oval(side*.26,h-.34,side*sw,.067,.06,.06,'243847');if(sit){
-  const kneeZ=seatPose.front+.12-seatPose.hip,footZ=kneeZ+.04;
-  limb([side*.10,h-.31,0],[side*.10,seatPose.y+.10,kneeZ],.085,.09,suit);
-  limb([side*.10,seatPose.y+.10,kneeZ],[side*.10,.09,footZ],.073,.08,suit);
-  oval(side*.10,.075,footZ+.035,.09,.07,.14,'1d303d');
- }else{
-  const foot=gaitPose(phase,side,blend),hip=[side*.106,h-.33,0];
-  const ankle=[hip[0],.10+foot.lift,foot.forward];
-  const knee=[hip[0],(hip[1]+ankle[1])*.5,foot.forward*.53+foot.lift*.6];
-  skinChain(hip,knee,ankle,[.083,.081,.074,.070,.067,.061,.052],suit);
-  shoe(...ankle);
- }}
- let heading=sit?seatPose.yaw:a.yaw,co=Math.cos(heading),si=Math.sin(heading),scale=sit?1:a.teacher?1.04:1;for(let i=start;i<verts.length;i+=6){let x=verts[i]*scale,z=verts[i+2]*scale+(sit?seatPose.hip:0);verts[i]=a.x+co*x+si*z;verts[i+1]=verts[i+1]*scale;verts[i+2]=a.z-si*x+co*z}
+// WW62: shared articulated campus model; identical skeleton for every role and zone.
+const WW62_STYLES=[
+ {top:'d7c4a5',pants:'26354a',hair:'392c27',skin:'e2b89b',shirt:'f5f1e8',tie:'293c59'},
+ {top:'7791a5',pants:'303b4c',hair:'29272b',skin:'d9ab90',shirt:'f0f0e9',tie:'304961'},
+ {top:'b7b9a8',pants:'343c4d',hair:'4d362c',skin:'e6bea2',shirt:'faf4eb',tie:'35435c'},
+ {top:'a8b0c0',pants:'27394b',hair:'332a25',skin:'d6a78b',shirt:'f6f4ef',tie:'3c5366'}
+];
+function ww62Style(a){
+ const n=Array.from(String(a.name||'나')).reduce((sum,ch)=>sum+ch.codePointAt(0),0);
+ const base=WW62_STYLES[a.long?0:1+n%3];
+ return a.teacher?{...base,top:a.long?'958677':'47576a',pants:'303945',shirt:'f8f4ed',tie:'697b91'}:base;
 }
-// Illustrations stay embedded for offline use. Each sprite is depth-tested against the room.
-const characterSources=WWCharacterPart1.concat(WWCharacterPart2);
-let spriteActors=[];const spriteImages=characterSources.map(src=>{let image=new Image();image.src=src;return image});
-let spriteProgram=null,spriteBuffer=null,spriteTextures=[];
-function characterImageIndex(a,camera){
- const base=a.teacher?2:a.long?1:0;
- const angle=a.sit?ww61SeatPose(a,room?'classroom':zone).yaw:a.yaw||0;
- const dx=camera[0]-a.x,dz=camera[2]-a.z;
- const front=(dx*Math.sin(angle)+dz*Math.cos(angle))/(Math.hypot(dx,dz)||1);
- if(a.sit)return base+(front<0?18:6);
- if(Math.abs(front)<.58)return base+9;
- return base+(front<0?3:0);
+function ww62Oval(x,y,z,rx,ry,rz,col){
+ const rings=[];for(let j=0;j<=8;j++){const t=Math.PI*j/8;rings.push([x,y-ry*Math.cos(t),z,rx*Math.sin(t),rz*Math.sin(t)])}surface(rings,col,12);
 }
 function human(a,phase=a.gaitPhase||0){
- const pose=cameraPose(),index=characterImageIndex(a,pose.o),image=spriteImages[index];
- if(!image.complete||!image.naturalWidth){humanMesh(a,phase);return}
- const angle=Number.isFinite(a.yaw)?a.yaw:0;
- const flip=index>=9&&(Math.sin(angle)*pose.r[0]+Math.cos(angle)*pose.r[2]>0);
- if(a.sit&&!room&&zone==='lobby')drawLobbySeatedLegs(a);
- spriteActors.push({a,phase,image,flip,index});
-}
-function drawLobbySeatedLegs(a){
- const {yaw,y,hip,front}=ww61SeatPose(a,'lobby');
- const sin=Math.sin(yaw),cos=Math.cos(yaw);
- const point=(side,height,forward)=>[a.x+cos*side+sin*forward,height,a.z-sin*side+cos*forward];
- const pants=a.teacher?'55483b':'293446';
- for(const side of [-.081,.081]){
-  const knee=point(side,y+.106,front+.105);
-  const ankle=point(side,.09,front+.145);
-  limb(point(side,y+.105,hip-.015),knee,.073,.072,pants);
-  limb(knee,ankle,.070,.056,pants);
-  const toe=point(side,.065,front+.218);
-  limb(ankle,toe,.056,.066,'222d38');
+ const first=verts.length,st=ww62Style(a),sit=!!a.sit,blend=sit?0:(a.gaitBlend||0);
+ const seatPose=sit?ww61SeatPose(a,room?'classroom':zone):null;
+ const hipY=sit?seatPose.y+.115:.80,hipZ=sit?seatPose.hip:0;
+ const bob=blend*.012*(1-Math.cos(2*phase))*.5;
+ const H=hipY+bob,shoulder=H+.38,neck=H+.46,head=H+.61;
+ const teacher=a.teacher===true,wide=teacher?.158:.145;
+ // Rounded tailored torso, collar, knit placket and trouser waistband.
+ surface([[0,H-.055,hipZ,wide*.83,.080],[0,H+.025,hipZ,wide,.103],[0,H+.20,hipZ,wide*.91,.101],[0,shoulder-.035,hipZ,wide*1.12,.098],[0,shoulder+.025,hipZ,.088,.075]],st.top,16);
+ ww62Oval(0,H-.035,hipZ,wide,.08,.102,st.pants);
+ ww62Oval(0,neck-.02,hipZ,.053,.078,.052,st.skin);
+ const Z=hipZ+.103;
+ tri([-.070,shoulder+.005,Z],[.070,shoulder+.005,Z],[0,H+.23,Z+.014],st.shirt);
+ tri([-.022,shoulder-.04,Z+.018],[.022,shoulder-.04,Z+.018],[0,H+.20,Z+.019],st.tie);
+ if(!teacher){tri([-.065,shoulder-.055,Z+.018],[0,shoulder-.08,Z+.025],[-.058,shoulder-.115,Z+.018],st.tie);tri([.065,shoulder-.055,Z+.018],[0,shoulder-.08,Z+.025],[.058,shoulder-.115,Z+.018],st.tie);}
+ for(let i=0;i<4;i++)ww62Oval(0,H+.035+i*.048,Z+.006,.010,.010,.006,'8d7155');
+ // Face and hair are true 3D geometry, not a camera-facing cutout.
+ ww62Oval(0,head,hipZ,.111,.145,.105,st.skin);
+ for(const side of [-1,1]){
+  ww62Oval(side*.108,head-.015,hipZ,.025,.039,.024,st.skin);
+  ww62Oval(side*.043,head+.013,hipZ+.098,.022,.010,.009,'f4eee6');
+  ww62Oval(side*.043,head+.013,hipZ+.107,.010,.010,.005,'30292b');
+  ww62Oval(side*.043,head+.034,hipZ+.096,.024,.004,.007,st.hair);
  }
-}
-function initSpriteProgram(){
- if(spriteProgram)return;
- const vs=shader(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec2 uv;uniform mat4 vp;varying vec2 v;void main(){gl_Position=vp*vec4(p,1.);v=uv;}`);
- const fs=shader(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D tex;varying vec2 v;void main(){vec4 c=texture2D(tex,v);if(c.a<.025)discard;gl_FragColor=c;}`);
- spriteProgram=gl.createProgram();
- gl.attachShader(spriteProgram,vs);gl.attachShader(spriteProgram,fs);gl.linkProgram(spriteProgram);
- if(!gl.getProgramParameter(spriteProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(spriteProgram));
- spriteBuffer=gl.createBuffer();
-}
-function spriteTexture(image){let k=spriteImages.indexOf(image);if(!spriteTextures[k]){let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);let scale=Math.min(1,768/Math.max(image.naturalWidth,image.naturalHeight)),resized=document.createElement('canvas');resized.width=Math.max(1,Math.round(image.naturalWidth*scale));resized.height=Math.max(1,Math.round(image.naturalHeight*scale));resized.getContext('2d').drawImage(image,0,0,resized.width,resized.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,resized);spriteTextures[k]=t}return spriteTextures[k]}
-// Lower-body strips share the original costume textures. The torso stays over the hips.
-const SPRITE_SOLE=[.962,.962,.964,.958,.959,.960,1,1,1,.973,.955,.953];
-const SPRITE_SEATED_SOLE={6:.948,7:.979,8:.980,18:.957,19:.937,20:.949};
-const PROFILE_HIP=[.627,.622,.635];
-function spriteGaitVertices(a,phase,index,flip,image,view){
- const h=a.sit?1.42:1.63,w=h*image.naturalWidth/image.naturalHeight;
- const ground=a.sit?SPRITE_SEATED_SOLE[index]:SPRITE_SOLE[index]||.96;
- const blend=a.sit?0:(a.gaitBlend||0);
- const {r:right}=view,seatPose=a.sit?ww61SeatPose(a,room?'classroom':zone):null;
- const angle=seatPose?seatPose.yaw:a.yaw||0,dirX=Math.sin(angle),dirZ=Math.cos(angle);
- const vertices=[];
- function strip(left,rightEdge,rows,lateral=0,knee=Infinity){
-  const point=(u,row)=>{
-   const [v,forward,lift]=row,across=(u-.5)*w;
-   let x=right[0]*across+dirX*forward+dirZ*lateral;
-   let z=right[2]*across+dirZ*forward-dirX*lateral;
-   if(seatPose){
-    const depth=x*dirX+z*dirZ;
-    // The hips clear the backrest, and the shins stay outside the seat base during rotation.
-    const minimum=v>=knee?seatPose.front+.035:-seatPose.back+.07;
-    const clearance=Math.max(0,minimum-depth);
-    x+=dirX*clearance;z+=dirZ*clearance;
-   }
-   return [a.x+x,(ground-v)*h+lift,a.z+z,flip?1-u:u,v];
-  };
-  for(let i=1;i<rows.length;i++){
-   const top=rows[i-1],bottom=rows[i],ll=point(left,bottom),rl=point(rightEdge,bottom),rh=point(rightEdge,top),lh=point(left,top);
-   vertices.push(...ll,...rl,...rh,...ll,...rh,...lh);
-  }
+ ww62Oval(0,head-.023,hipZ+.102,.019,.026,.024,st.skin);
+ ww62Oval(0,head-.060,hipZ+.092,.026,.005,.009,'a26963');
+ ww62Oval(0,head+.079,hipZ-.014,.119,.089,.112,st.hair);
+ ww62Oval(0,head+.016,hipZ-.066,.114,.123,.062,st.hair);
+ if(a.long){for(const side of [-1,1])ww62Oval(side*.083,head-.122,hipZ-.056,.053,.18,.057,st.hair);ww62Oval(0,head-.167,hipZ-.10,.095,.16,.044,st.hair);}
+ else ww62Oval(-.034,head+.062,hipZ+.066,.080,.038,.045,st.hair);
+ for(const side of [-1,1]){
+  const foot=gaitPose(phase,side,blend),swing=blend*Math.sin(phase+ (side===1?Math.PI:0))*.105;
+  const arm0=[side*(wide+.025),shoulder-.005,hipZ];
+  const elbow=[side*(wide+.048),H+.19,hipZ+(sit?.09:swing*.65)];
+  const hand=[side*(wide+.035),H+(sit?.12:.045),hipZ+(sit?.27:swing)];
+  limb(arm0,elbow,.055,.058,st.top,.85);limb(elbow,hand,.046,.047,st.top,.76);ww62Oval(...hand,.042,.052,.035,st.skin);
+  const x=side*.077,thigh=[x,H-.025,hipZ];
+  const knee=sit?[x,seatPose.y+.095,seatPose.front+.115]:[x,.44+foot.lift*.35,foot.forward*.48];
+  const ankle=sit?[x,.10,seatPose.front+.17]:[x,.10+foot.lift,foot.forward];
+  limb(thigh,knee,.073,.077,st.pants,.90);limb(knee,ankle,.060,.064,st.pants,.76);
+  shoe(...ankle);
  }
- if(a.sit){
-  const hip=index>=18?.69:.64,knee=index>=18?.77:.74,hipY=seatPose.y+.105;
-  const row=(v,forward,y)=>[v,forward,y-(ground-v)*h];
-  if(!room&&zone==='lobby'){
-   strip(0,1,[row(0,seatPose.hip,hipY+hip*h),row(hip+.025,seatPose.hip,hipY-.025*h)]);return vertices;
-  }
-  const kneeZ=seatPose.front+.12,footZ=kneeZ+.035;
-  const rows=[row(0,seatPose.hip,hipY+hip*h),row(hip,seatPose.hip,hipY),
-   row(knee,kneeZ,seatPose.y+.10),row(ground,footZ,.018),row(1,footZ,.018-(1-ground)*h)];
-  strip(0,1,rows,0,knee);return vertices;
- }
- if(!blend){strip(0,1,[[0,0,0],[1,0,0]]);return vertices}
- const profile=index>=9,hip=profile?PROFILE_HIP[index-9]:.635,knee=hip+(ground-hip)*.45;
- const ankle=ground-.055,bob=blend*.012*(1-Math.cos(2*phase))*.5;
- const farSide=(view.o[0]-a.x)*dirZ-(view.o[2]-a.z)*dirX>0?-1:1;
- for(const side of [farSide,-farSide]){
-  const foot=gaitPose(phase,side,blend);
-  const left=profile?0:side===-1?0:.5,rightEdge=profile?1:side===-1?.5:1;
-  strip(left,rightEdge,[[hip,0,bob],[knee,foot.forward*.47,bob*.3+foot.lift*.35],
-   [ankle,foot.forward,foot.lift],[1,foot.forward,foot.lift]],profile?side*.075*blend:0);
- }
- strip(0,1,[[0,0,bob],[hip,0,bob]]);return vertices;
-}
-function paintCharacters(m){
- if(!spriteActors.length)return;
- initSpriteProgram();const view=cameraPose();
- gl.useProgram(spriteProgram);gl.uniformMatrix4fv(gl.getUniformLocation(spriteProgram,'vp'),false,m);
- gl.uniform1i(gl.getUniformLocation(spriteProgram,'tex'),0);
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
- const pp=gl.getAttribLocation(spriteProgram,'p'),uu=gl.getAttribLocation(spriteProgram,'uv');
- gl.enableVertexAttribArray(pp);gl.enableVertexAttribArray(uu);gl.bindBuffer(gl.ARRAY_BUFFER,spriteBuffer);
- spriteActors.sort((A,B)=>Math.hypot(view.o[0]-B.a.x,view.o[2]-B.a.z)-Math.hypot(view.o[0]-A.a.x,view.o[2]-A.a.z));
- gl.activeTexture(gl.TEXTURE0);
- for(const {a,phase,image,flip,index} of spriteActors){
-  const vertices=spriteGaitVertices(a,phase,index,flip,image,view);
-  gl.bindTexture(gl.TEXTURE_2D,spriteTexture(image));
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);
-  gl.vertexAttribPointer(pp,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(uu,2,gl.FLOAT,false,20,12);
-  gl.drawArrays(gl.TRIANGLES,0,vertices.length/5);
- }
- gl.depthMask(true);gl.disable(gl.BLEND);gl.disableVertexAttribArray(pp);gl.disableVertexAttribArray(uu);
- gl.useProgram(pr);gl.enableVertexAttribArray(gl.getAttribLocation(pr,'p'));gl.enableVertexAttribArray(gl.getAttribLocation(pr,'col'));
+ const yaw=seatPose?seatPose.yaw:(a.yaw||0),co=Math.cos(yaw),si=Math.sin(yaw);
+ for(let i=first;i<verts.length;i+=6){const x=verts[i],z=verts[i+2];verts[i]=a.x+co*x+si*z;verts[i+2]=a.z-si*x+co*z}
 }
 const actors=[{name:'과학 교사',teacher:true,x:2.8,z:8.6,yaw:0,hair:'28232a',long:true},{name:'과학 교사 2',teacher:true,x:-5,z:-9,yaw:1.2},...[-.165,.16,Math.PI/2-.16,Math.PI/2+.16,-Math.PI/2-.145,-Math.PI/2+.145].map((angle,i)=>({
  name:'학생 '+String(i+1).padStart(2,'0'),...curvedSeat(angle),sit:true,long:i%2===0
@@ -552,7 +490,7 @@ else if(path.length&&!panel.open&&playerMode){
  while(path.length&&Math.hypot(path[0][0]-pos[0],path[0][1]-pos[2])<.025)path.shift();
  if(!path.length)status('목적지 도착');
 }
-if((f||r)&&!panel.open){if(seat){stand();roomSeat=-1;}if(!playerMode){playerMode=true;pos[1]=2.1}let oldX=pos[0],oldZ=pos[2];let k=1.25*dt/Math.hypot(f,r);let x=Math.max(-14.6,Math.min(14.6,pos[0]+(s*f+co*r)*k)),z=Math.max(-16.4,Math.min(16.4,pos[2]+(-co*f+s*r)*k));if(!blocked(x,pos[2]))pos[0]=x;if(!blocked(pos[0],z))pos[2]=z;advanceGait(player,pos[0]-oldX,pos[2]-oldZ);if(player.walk){let target=Math.atan2(player.gaitX,player.gaitZ);player.yaw+=Math.atan2(Math.sin(target-player.yaw),Math.cos(target-player.yaw))*Math.min(1,dt*12);}}else if(path.length&&!panel.open&&playerMode){let [x,z]=path[0];let q=localStep(player,x,z,dt*1.35);if(q){let oldPX=pos[0],oldPZ=pos[2];player.waitBlock=0;pos[0]=q[0];pos[2]=q[1];let targetYaw=Math.atan2(q[0]-oldPX,q[1]-oldPZ);player.yaw+=Math.atan2(Math.sin(targetYaw-player.yaw),Math.cos(targetYaw-player.yaw))*Math.min(1,dt*12);advanceGait(player,q[0]-oldPX,q[1]-oldPZ)}else{player.walk=false;player.waitBlock=(player.waitBlock||0)+dt;if(player.waitBlock>2){let end=path.at(-1);path=planPath([pos[0],pos[2]],end);player.waitBlock=0}}}else player.walk=false; if(playerMode){if(!inside273(pos[0],pos[2])||(!player.sit&&!walkable(pos[0],pos[2]))){[pos[0],pos[2]]=safe273(pos[0],pos[2]);stopWalk();player.sit=false;seat=null;roomSeat=-1}syncPlayer()}ww60SeatTick(dt);faceFacility27(dt);document.querySelector('#labTeacher').hidden=zone!=='lab';syncView37();player.consume=t<consumeUntil;let d=Math.min(devicePixelRatio||1,1.6),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=overlay.width=w;c.height=overlay.height=h}gl.viewport(0,0,w,h);gl.clearColor(...(night?[.016,.03,.075,1]:[.055,.10,.16,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let a=w/Math.max(h,1),ff=focal24(a);let n=.08,far=150;let p=[ff/a,0,0,0,0,ff,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0],m=mult(p,camera());lastVP=m;positionAutoBoard(m);gl.uniformMatrix4fv(u,false,m);gl.uniform1f(ul,night?.63:1);gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let [n,o] of [['p',0],['col',12]])gl.vertexAttribPointer(gl.getAttribLocation(pr,n),3,gl.FLOAT,false,24,o);ww60DrawArchitecture();if(!room&&!activeSpace())drawPortalSigns(m);if(room&&!boardAutoActive)drawBoard(m);if(moving)clock+=dt;let architecture=verts;verts=[];spriteActors=[];if(net.active){}else if(!room)activeActors().forEach((a,i)=>{if(moving&&!(a.chatHoldUntil>performance.now()))updateNPC(a,dt,i);else a.walk=false;updateGait(a,dt,a.walk&&moving);human(a)});else {human(ww60Teacher,0);for(let i=0;i<classroomActors.length;i++){if(roomSeat===i)continue;let a=classroomActors[i];let target=a.chatHoldUntil>performance.now()?Math.atan2(pos[0]-a.x,pos[2]-a.z):lesson36Target(a,i,t);a.yaw+=Math.atan2(Math.sin(target-a.yaw),Math.cos(target-a.yaw))*Math.min(1,dt*(2.4+(i%4)*.28));human(a,0)}}if(net.active)drawPeers(dt);updateGait(player,dt);if(playerMode)human(player);if(!room&&dispense&&t<dispense.end){let v=dispense.f,progress=1-(dispense.end-t)/900;cyl(v.x,.42+.65*(1-progress),v.z+.71,.08,.18,"65d6c0",12)}gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);for(let [n,o] of [['p',0],['col',12]])gl.vertexAttribPointer(gl.getAttribLocation(pr,n),3,gl.FLOAT,false,24,o);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);paintCharacters(m);studentTick();guideTick();verts=architecture;ww58StartupComplete=true;ctx.clearRect(0,0,w,h);if(path.length){let dest=path.at(-1),q=project(m,[dest[0],.06,dest[1]]);if(q){ctx.strokeStyle="#67e8f9";ctx.lineWidth=3*d;ctx.beginPath();ctx.ellipse(q[0],q[1],12*d,6*d,0,0,Math.PI*2);ctx.stroke()}}for(let a of (net.active?visiblePeers():room?[]:activeActors()).slice().sort((a,b)=>Math.hypot(pos[0]-a.x,pos[2]-a.z)-Math.hypot(pos[0]-b.x,pos[2]-b.z)).slice(0,3)){let q=project(m,[a.x,a.sit?1.25:(a.teacher?1.45:1.33),a.z]);if(a===studentNear||!q||q[2]>45||Math.hypot(pos[0]-a.x,pos[2]-a.z)>5)continue;ctx.font=`${Math.max(10,Math.min(15,95/q[2]))*d}px system-ui`;ctx.textAlign='center';ctx.fillStyle=a.teacher?'#a9f5ff':'#ffffff';ctx.fillText(a.name,q[0],q[1])}for(let v of room?[]:activeSpace()?activeItems():facilities){if(!activeSpace()&&(!playerMode||Math.hypot(pos[0]-v.x,pos[2]-v.z)>2.8))continue;let q=project(m,[v.x,2.8,v.z]);if(!q||q[0]<0||q[0]>w||q[1]<0||q[1]>h)continue;ctx.font=`bold ${Math.max(11,Math.min(18,130/q[2]))*d}px system-ui`;ctx.textAlign='center';let tw=ctx.measureText(v.name).width;ctx.fillStyle='#081b2ee8';ctx.fillRect(q[0]-tw/2-5*d,q[1]-15*d,tw+10*d,20*d);ctx.fillStyle='#bdf9ff';ctx.fillText(v.name,q[0],q[1]);}if(room){const ib=document.querySelector('#interact'),nearSeat=ww60NearestSeat();ib.style.display=playerMode&&!panel.open&&(seat||nearSeat)&&!ww60Pending?'block':'none';ib.textContent=seat?'일어서기':'좌석에 앉기';ib.onclick=()=>seat?stand():nearSeat&&ww60GoSeat(nearSeat);document.querySelector('#rest').textContent=seat?'일어서기':'교실 좌석';document.querySelector('#notice').style.display='none';requestAnimationFrame(render);return;}let closest=nearbyFacility27();let facility=closest&&(activeSpace()||facilities.includes(closest))?closest:null;let nearbySeat=ww60NearestSeat();const ib=document.querySelector('#interact');ib.style.display=playerMode&&(facility||nearbySeat||seat)&&!panel.open?'block':'none';if(seat){ib.textContent='일어서기';ib.onclick=stand}else if(facility){ib.textContent=facility.name+' 이용';ib.onclick=()=>facility.action?facility.action():openFacility(facility)}else if(nearbySeat){ib.textContent='좌석에 앉기';ib.onclick=()=>ww60GoSeat(nearbySeat)}document.querySelector('#rest').textContent=seat?'일어서기':'휴식 좌석';let near=!room&&portals.includes(closest)?closest:null;let no=document.querySelector('#notice');no.style.display='none';if(near&&!seat&&!panel.open&&playerMode){const action=campusPortalActions[near.name];if(action){ib.style.display='block';ib.textContent=near.name+' 입장';ib.onclick=action;}}requestAnimationFrame(render)}
+if((f||r)&&!panel.open){if(seat){stand();roomSeat=-1;}if(!playerMode){playerMode=true;pos[1]=2.1}let oldX=pos[0],oldZ=pos[2];let k=1.25*dt/Math.hypot(f,r);let x=Math.max(-14.6,Math.min(14.6,pos[0]+(s*f+co*r)*k)),z=Math.max(-16.4,Math.min(16.4,pos[2]+(-co*f+s*r)*k));if(!blocked(x,pos[2]))pos[0]=x;if(!blocked(pos[0],z))pos[2]=z;advanceGait(player,pos[0]-oldX,pos[2]-oldZ);if(player.walk){let target=Math.atan2(player.gaitX,player.gaitZ);player.yaw+=Math.atan2(Math.sin(target-player.yaw),Math.cos(target-player.yaw))*Math.min(1,dt*12);}}else if(path.length&&!panel.open&&playerMode){let [x,z]=path[0];let q=localStep(player,x,z,dt*1.35);if(q){let oldPX=pos[0],oldPZ=pos[2];player.waitBlock=0;pos[0]=q[0];pos[2]=q[1];let targetYaw=Math.atan2(q[0]-oldPX,q[1]-oldPZ);player.yaw+=Math.atan2(Math.sin(targetYaw-player.yaw),Math.cos(targetYaw-player.yaw))*Math.min(1,dt*12);advanceGait(player,q[0]-oldPX,q[1]-oldPZ)}else{player.walk=false;player.waitBlock=(player.waitBlock||0)+dt;if(player.waitBlock>2){let end=path.at(-1);path=planPath([pos[0],pos[2]],end);player.waitBlock=0}}}else player.walk=false; if(playerMode){if(!inside273(pos[0],pos[2])||(!player.sit&&!walkable(pos[0],pos[2]))){[pos[0],pos[2]]=safe273(pos[0],pos[2]);stopWalk();player.sit=false;seat=null;roomSeat=-1}syncPlayer()}ww60SeatTick(dt);faceFacility27(dt);document.querySelector('#labTeacher').hidden=zone!=='lab';syncView37();player.consume=t<consumeUntil;let d=Math.min(devicePixelRatio||1,1.6),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=overlay.width=w;c.height=overlay.height=h}gl.viewport(0,0,w,h);gl.clearColor(...(night?[.016,.03,.075,1]:[.055,.10,.16,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let a=w/Math.max(h,1),ff=focal24(a);let n=.08,far=150;let p=[ff/a,0,0,0,0,ff,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0],m=mult(p,camera());lastVP=m;positionAutoBoard(m);gl.uniformMatrix4fv(u,false,m);gl.uniform1f(ul,night?.63:1);gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let [n,o] of [['p',0],['col',12]])gl.vertexAttribPointer(gl.getAttribLocation(pr,n),3,gl.FLOAT,false,24,o);ww60DrawArchitecture();if(!room&&!activeSpace())drawPortalSigns(m);if(room&&!boardAutoActive)drawBoard(m);if(moving)clock+=dt;let architecture=verts;verts=[];if(net.active){}else if(!room)activeActors().forEach((a,i)=>{if(moving&&!(a.chatHoldUntil>performance.now()))updateNPC(a,dt,i);else a.walk=false;updateGait(a,dt,a.walk&&moving);human(a)});else {human(ww60Teacher,0);for(let i=0;i<classroomActors.length;i++){if(roomSeat===i)continue;let a=classroomActors[i];let target=a.chatHoldUntil>performance.now()?Math.atan2(pos[0]-a.x,pos[2]-a.z):lesson36Target(a,i,t);a.yaw+=Math.atan2(Math.sin(target-a.yaw),Math.cos(target-a.yaw))*Math.min(1,dt*(2.4+(i%4)*.28));human(a,0)}}if(net.active)drawPeers(dt);updateGait(player,dt);if(playerMode)human(player);if(!room&&dispense&&t<dispense.end){let v=dispense.f,progress=1-(dispense.end-t)/900;cyl(v.x,.42+.65*(1-progress),v.z+.71,.08,.18,"65d6c0",12)}gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);for(let [n,o] of [['p',0],['col',12]])gl.vertexAttribPointer(gl.getAttribLocation(pr,n),3,gl.FLOAT,false,24,o);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);studentTick();guideTick();verts=architecture;ww58StartupComplete=true;ctx.clearRect(0,0,w,h);if(path.length){let dest=path.at(-1),q=project(m,[dest[0],.06,dest[1]]);if(q){ctx.strokeStyle="#67e8f9";ctx.lineWidth=3*d;ctx.beginPath();ctx.ellipse(q[0],q[1],12*d,6*d,0,0,Math.PI*2);ctx.stroke()}}for(let a of (net.active?visiblePeers():room?[]:activeActors()).slice().sort((a,b)=>Math.hypot(pos[0]-a.x,pos[2]-a.z)-Math.hypot(pos[0]-b.x,pos[2]-b.z)).slice(0,3)){let q=project(m,[a.x,a.sit?1.25:(a.teacher?1.45:1.33),a.z]);if(a===studentNear||!q||q[2]>45||Math.hypot(pos[0]-a.x,pos[2]-a.z)>5)continue;ctx.font=`${Math.max(10,Math.min(15,95/q[2]))*d}px system-ui`;ctx.textAlign='center';ctx.fillStyle=a.teacher?'#a9f5ff':'#ffffff';ctx.fillText(a.name,q[0],q[1])}for(let v of room?[]:activeSpace()?activeItems():facilities){if(!activeSpace()&&(!playerMode||Math.hypot(pos[0]-v.x,pos[2]-v.z)>2.8))continue;let q=project(m,[v.x,2.8,v.z]);if(!q||q[0]<0||q[0]>w||q[1]<0||q[1]>h)continue;ctx.font=`bold ${Math.max(11,Math.min(18,130/q[2]))*d}px system-ui`;ctx.textAlign='center';let tw=ctx.measureText(v.name).width;ctx.fillStyle='#081b2ee8';ctx.fillRect(q[0]-tw/2-5*d,q[1]-15*d,tw+10*d,20*d);ctx.fillStyle='#bdf9ff';ctx.fillText(v.name,q[0],q[1]);}if(room){const ib=document.querySelector('#interact'),nearSeat=ww60NearestSeat();ib.style.display=playerMode&&!panel.open&&(seat||nearSeat)&&!ww60Pending?'block':'none';ib.textContent=seat?'일어서기':'좌석에 앉기';ib.onclick=()=>seat?stand():nearSeat&&ww60GoSeat(nearSeat);document.querySelector('#rest').textContent=seat?'일어서기':'교실 좌석';document.querySelector('#notice').style.display='none';requestAnimationFrame(render);return;}let closest=nearbyFacility27();let facility=closest&&(activeSpace()||facilities.includes(closest))?closest:null;let nearbySeat=ww60NearestSeat();const ib=document.querySelector('#interact');ib.style.display=playerMode&&(facility||nearbySeat||seat)&&!panel.open?'block':'none';if(seat){ib.textContent='일어서기';ib.onclick=stand}else if(facility){ib.textContent=facility.name+' 이용';ib.onclick=()=>facility.action?facility.action():openFacility(facility)}else if(nearbySeat){ib.textContent='좌석에 앉기';ib.onclick=()=>ww60GoSeat(nearbySeat)}document.querySelector('#rest').textContent=seat?'일어서기':'휴식 좌석';let near=!room&&portals.includes(closest)?closest:null;let no=document.querySelector('#notice');no.style.display='none';if(near&&!seat&&!panel.open&&playerMode){const action=campusPortalActions[near.name];if(action){ib.style.display='block';ib.textContent=near.name+' 입장';ib.onclick=action;}}requestAnimationFrame(render)}
 let map={ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'};addEventListener('keydown',e=>{let k=map[e.key]||e.key.toLowerCase();if(!panel.open&&!document.querySelector('.ww44-viewer[open]')&&!e.target?.matches?.('input,textarea,select,[contenteditable=true]') && 'wasd'.includes(k)&&k.length===1){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(map[e.key]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.k)});let drag=null;const fingers25=new Map();let pinch25=null,gesture25=false;
 function wrapYaw26(v){return Math.atan2(Math.sin(v),Math.cos(v))}
 function clampZoom25(v){return Math.max(zone==='lobby'&&!room?.36:.72,Math.min(1.8,v))}
