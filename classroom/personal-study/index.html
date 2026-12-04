@@ -119,6 +119,22 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
 .footer{color:var(--muted);font-size:.82rem;padding:.4rem 0 1rem}
 @media(max-width:830px){.head,.shell{width:min(100% - 1rem,760px)}.head{padding-top:.8rem}}
 @media(max-width:460px){.room-controls button{font-size:.82rem}.nav{gap:.3rem;grid-template-columns:repeat(3,minmax(0,1fr))}.head{align-items:start}}
+
+/* Premium A5: preserve the room image and all interaction coordinates. */
+:root{--night:#14232f;--panel:#203341;--line:#637984;--ivory:#f6efe3;--cream:#dfc59c;--muted:#d0dce0;--lake:#9bdfdf}
+body{background:radial-gradient(ellipse at 55% 0,#435965 0,#233847 40%,var(--night) 82%)}
+.head{border-bottom:1px solid #d7bd932e;margin-bottom:.55rem}
+.head p{letter-spacing:.12em;color:#b9e0df}
+.head h1{font-weight:680;letter-spacing:-.04em}
+#returnToLobby{color:var(--ivory);border:1px solid #d4bc91;border-radius:.65rem;text-decoration:none;padding:.55rem .8rem;white-space:nowrap;font-size:.86rem}
+.scene{border-color:#dfc59c88;box-shadow:0 18px 50px #08131b77,0 0 0 3px #bdcdd314}
+.room-controls button{background:#233a48;border-color:#a89576}
+.room-controls button:hover{background:#365264}
+#workbench{background:#20313c;border-color:#c4ad8b}
+.workbench-close{background:#314552;border-color:#bda78b}
+.panel{box-shadow:0 12px 30px #0d192a44}
+@media(max-width:460px){#returnToLobby{font-size:.75rem;padding:.5rem}}
+
 </style>
 </head>
 <body>
