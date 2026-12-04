@@ -28,8 +28,31 @@ h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .scene[data-window=dawn] .atmosphere{background:linear-gradient(160deg,#ea7f56 10%,#c06ca6 63%,#f3bb6f)}
 .scene[data-window=rain] .atmosphere{background:repeating-linear-gradient(110deg,#94b6e7 0 1px,transparent 2px 12px),#5684ad}
 .scene .light{position:absolute;left:var(--light-left,64%);top:var(--light-top,55%);width:25%;height:35%;background:radial-gradient(ellipse,var(--lamp-color,transparent),transparent 72%);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.62;pointer-events:none}
-.desk-button{position:absolute;z-index:2;left:30%;top:74%;transform:translate(-50%,-50%);background:#2b2018ed;border:1px solid #ceaa79;border-radius:.55rem;color:#fff0d4;box-shadow:0 3px 13px #160b07a8;font-weight:700;white-space:nowrap}
-.desk-button:hover{background:#4b3424}
+.room-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.room-controls button{background:#2b2018;border-color:#ae8e69}
+.room-controls button:hover{background:#4b3424}
+.target{position:absolute;z-index:2;background:transparent;border:0;padding:0;min-height:0;color:transparent}
+.target:hover,.target:focus-visible{background:#fff0ce0c;outline:1px solid #ffe2b3aa}
+.desk-target{left:15%;top:59%;width:38%;height:21%}
+.chair-target{left:70%;top:50%;width:21%;height:30%}
+.walker{position:absolute;left:54%;top:96%;height:45%;width:16%;transform:translate(-50%,-100%);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
+.walker::after{content:"";position:absolute;z-index:-1;bottom:-1%;left:12%;width:76%;height:6%;border-radius:50%;background:#1b0e09aa;filter:blur(4px)}
+.walker-figure{position:absolute;inset:0;transform-origin:50% 96%;transform:scaleX(var(--facing,1));transition:filter .18s}
+.walker-figure img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);display:block}
+.walker-leg,.walker-upper{visibility:hidden}
+.walker[data-moving=true] .walker-still{visibility:hidden}
+.walker[data-moving=true] .walker-upper{visibility:visible;clip-path:inset(0 0 42% 0)}
+.walker[data-moving=true] .walker-leg{visibility:visible;animation:stride .84s ease-in-out infinite}
+.walker-leg.front{clip-path:polygon(0 56%,55% 56%,49% 100%,0 100%);transform-origin:44% 56%}
+.walker-leg.back{clip-path:polygon(54% 56%,100% 56%,100% 100%,49% 100%);transform-origin:66% 56%;animation-delay:-.42s!important}
+@keyframes stride{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+
+.walker[data-moving=true] .walker-figure{animation:step .42s ease-in-out infinite}
+.walker[data-pressing=true] .walker-figure{animation:press .3s ease-in-out}
+@keyframes step{0%,100%{transform:translateY(0) rotate(-1.4deg) scaleX(var(--facing,1))}50%{transform:translateY(-1.8%) rotate(1.4deg) scaleX(var(--facing,1))}}
+@keyframes press{50%{transform:rotate(-6deg) scaleX(var(--facing,1));filter:brightness(1.08)}}
+.scene[data-student=seated] .walker,.scene[data-student=sipping] .walker{opacity:0;transform:translate(-50%,-94%) scaleY(.84)}
+@media(prefers-reduced-motion:reduce){.walker,.walker-figure,.walker[data-moving=true] .walker-figure,.walker[data-pressing=true] .walker-figure{animation:none;transition:none}}
 .student-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:polygon(66% 36%,92% 36%,92% 89%,64% 89%,63% 76%,59% 76%,59% 67%,66% 67%);opacity:0;transition:opacity .45s ease}
 .scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip{opacity:1}
 @media(prefers-reduced-motion:reduce){.student-pose{transition:none}}
@@ -49,9 +72,23 @@ h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .workbench-close{background:#201a17;border-color:#88735d}
 .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;padding:.75rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
 .nav button{font-size:.875rem;padding:.42rem .25rem}
-dialog.panel{width:min(650px,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;overscroll-behavior:contain;color:var(--ivory);background:#1d242a;border-color:#8c745a;box-shadow:0 22px 65px #0009}
-dialog::backdrop{background:#0a090858}
-
+.workbench-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;align-items:start}
+.shell:has(#workbench:not([hidden])){width:min(100% - 2rem,1280px)}
+#workbench{background:#1d242a;border-color:#8c745a;padding:.75rem}
+#workbench[data-location=chair] .nav{display:none}
+#workbench canvas{max-height:220px;object-fit:contain}
+@media(min-width:900px){
+  .shell{transition:width .24s ease}
+  .workbench-wrap{grid-template-columns:minmax(0,1fr) minmax(0,0px);column-gap:0;transition:grid-template-columns .24s ease,column-gap .24s ease}
+  .workbench-wrap:has(#workbench:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,355px);column-gap:.85rem}
+  #workbench{min-width:0;overflow-x:hidden}
+  @media(prefers-reduced-motion:reduce){.shell,.workbench-wrap{transition:none}}
+  #workbench{max-height:calc(100dvh - 125px);overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:899px){
+  #workbench:not([hidden]){max-height:42dvh;overflow:auto;overscroll-behavior:contain}
+  .shell:has(#workbench:not([hidden])){width:min(100% - 1rem,760px)}
+}
 .panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);padding:1rem;box-shadow:0 10px 24px #0003}
 .panel h2{font-size:1.25rem;margin-bottom:.55rem}
 .panel h3{font-size:1rem}
@@ -75,24 +112,32 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
 .frame figcaption{margin-top:.35rem;font-size:.86rem}
 .footer{color:var(--muted);font-size:.82rem;padding:.4rem 0 1rem}
 @media(max-width:830px){.head,.shell{width:min(100% - 1rem,760px)}.head{padding-top:.8rem}}
-@media(max-width:460px){.desk-button{font-size:.82rem}.nav{gap:.3rem;grid-template-columns:repeat(3,minmax(0,1fr))}.head{align-items:start}}
+@media(max-width:460px){.room-controls button{font-size:.82rem}.nav{gap:.3rem;grid-template-columns:repeat(3,minmax(0,1fr))}.head{align-items:start}}
 </style>
 </head>
 <body>
 <header class="head"><div><p>나만의 물리 탐구 공간</p><h1>호수공원 비밀 연구실</h1></div><a id="returnToLobby" href="../index.html" hidden>중앙 로비로</a></header>
 <main class="shell">
+  <div class="workbench-wrap">
+  <div class="room-view">
   <section class="scene" id="scene" data-window="night" aria-label="은파호수가 보이는 연구실">
     <div class="atmosphere" aria-hidden="true"></div><div class="light" aria-hidden="true"></div>
+    <div class="walker" id="walker" aria-hidden="true"><div class="walker-figure"><img class="walker-still" src="student-walk.webp" alt=""><img class="walker-leg back" src="student-walk.webp" alt=""><img class="walker-leg front" src="student-walk.webp" alt=""><img class="walker-upper" src="student-walk.webp" alt=""></div></div>
     <img class="student-pose student-seated" src="student-seated.webp" alt="">
     <img class="student-pose student-sip" src="student-sip.webp" alt="">
     <img class="room-frame" id="roomFrame" alt="" hidden>
     <span class="room-token" id="roomToken" aria-hidden="true" hidden>✦</span>
     <div class="coffee-steam" id="coffeeSteam" aria-hidden="true" hidden><span></span><span></span></div>
-    <button class="desk-button" id="openWorkbench" type="button" aria-haspopup="dialog">연구 책상 열기</button>
+    <button class="target desk-target" type="button" tabindex="-1" aria-hidden="true"></button>
+    <button class="target chair-target" type="button" tabindex="-1" aria-hidden="true"></button>
   </section>
-  <p class="footer" id="storageMessage">탐구 기록과 조명 설정은 이 브라우저에 저장됩니다.</p>
+  <div class="room-controls" aria-label="연구실 이동">
+    <button id="openWorkbench" type="button" aria-controls="workbench" aria-expanded="false">연구 책상</button>
+    <button id="openRest" type="button" aria-controls="workbench" aria-expanded="false">창가에서 쉬기</button>
+  </div>
   <p id="roomStatus" class="readout small" role="status" hidden></p>
-  <dialog id="workbench" class="panel" aria-labelledby="workbenchTitle">
+  </div>
+  <section id="workbench" class="panel" aria-labelledby="workbenchTitle" hidden>
     <header class="workbench-head">
       <h2 id="workbenchTitle">연구 책상</h2>
       <button class="workbench-close" id="closeWorkbench" type="button">닫기</button>
@@ -101,11 +146,10 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
       <button data-panel="wave">줄 실험</button><button data-panel="ripple">물결 수조</button>
       <button data-panel="lamp">조명</button><button data-panel="window">호수 창문</button>
       <button data-panel="wall">발견의 벽</button><button data-panel="notes">노트·편지</button>
-      <button data-panel="coffee">드립 커피</button>
     </nav>
       <section id="home" class="stack" aria-labelledby="homeTitle">
         <h2 id="homeTitle" tabindex="-1">오늘의 탐구</h2>
-        <p>책상 위의 줄부터 살펴보세요. 줄의 한가운데가 움직이지 않는 진동을 찾으면 비밀 서랍을 열 수 있어요.</p>
+        <p>줄 실험에서 가운데가 마디가 되는 진동을 찾으면 비밀 서랍이 열립니다.</p>
         <div id="resumeBox" hidden>
           <hr><h3>지난번에 남긴 편지</h3><p id="resumeQuestion"></p><button data-panel="notes">편지 이어 보기</button>
         </div>
@@ -173,7 +217,9 @@ hr{border:none;border-top:1px solid var(--line);margin:.8rem 0}
         </div>
         <p class="readout small" id="coffeeStatus" role="status"></p>
       </section>
-  </dialog>
+  </section>
+  </div>
+  <p class="footer" id="storageMessage">탐구 기록과 조명 설정은 이 브라우저에 저장됩니다.</p>
 </main>
 <script>
 'use strict';
@@ -199,29 +245,108 @@ function persist() {
 }
 
 const workbench = get('workbench');
+const scene = get('scene');
+const walker = get('walker');
 const panels = ['home','wave','ripple','lamp','window','wall','notes','coffee'];
-get('openWorkbench').onclick = () => {
-  workbench.showModal();
-  workbench.scrollTop = 0;
-  get('closeWorkbench').focus();
-  scheduleFrame();
+const places = {entrance:[54,96], desk:[58,88], chair:[70,86]};
+const routes = {
+  'entrance:desk': [[56,93]], 'entrance:chair': [[59,93],[68,92]],
+  'desk:chair': [[59,92],[68,92]], 'chair:desk': [[68,92],[59,92]]
 };
-get('closeWorkbench').onclick = () => workbench.close();
-workbench.addEventListener('close', () => {
-  scheduleFrame();
-  get('openWorkbench').focus();
-});
-let sipTimer=0;
-function setStudent(pose) {
-  get('scene').dataset.student = pose;
-  get('sitWithCoffee').textContent = pose === 'standing' ? '창가에 앉기' : '자리에서 일어나기';
-}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let place = 'entrance';
+let moving = false;
+let sipTimer = 0;
+let panelAt = null;
 function showRoomStatus(message) {
   const status = get('roomStatus');
-  status.hidden = false;
+  status.hidden = !message;
   status.textContent = message;
 }
+function setStudent(pose) {
+  scene.dataset.student = pose;
+  get('sitWithCoffee').textContent = pose === 'standing' ? '앉기' : '일어서기';
+}
+function setPosition([x,y]) {
+  walker.style.left = x + '%';
+  walker.style.top = y + '%';
+  walker.style.height = (40 + (y-83)*.36) + '%';
+}
 setStudent('standing');
+setPosition(places.entrance);
+function walkSegment(from,to) {
+  const dx=to[0]-from[0],dy=to[1]-from[1];
+  if (dx) walker.style.setProperty('--facing',dx<0?1:-1);
+  const duration = Math.hypot(dx,dy)*49;
+  if (reducedMotion.matches || duration<1) { setPosition(to); return Promise.resolve(); }
+  return new Promise(resolve=>{
+    let start;
+    function advance(now) {
+      start ??= now;
+      const progress=Math.min(1,(now-start)/duration);
+      setPosition([from[0]+dx*progress,from[1]+dy*progress]);
+      if (progress<1) requestAnimationFrame(advance);
+      else resolve();
+    }
+    requestAnimationFrame(advance);
+  });
+}
+function openPanel(location) {
+  panelAt = location;
+  workbench.dataset.location = location;
+  get('workbenchTitle').textContent = location === 'chair' ? '창가 탁자' : '연구 책상';
+  workbench.hidden = false;
+  get(location === 'chair' ? 'openRest' : 'openWorkbench').setAttribute('aria-expanded','true');
+  showPanel(location === 'chair' ? 'coffee' : lastDeskPanel);
+}
+function closePanel(restoreFocus=false) {
+  workbench.hidden = true;
+  get('openWorkbench').setAttribute('aria-expanded','false');
+  get('openRest').setAttribute('aria-expanded','false');
+  if (restoreFocus) get(panelAt === 'chair' ? 'openRest' : 'openWorkbench').focus();
+  scheduleFrame();
+}
+async function visit(location) {
+  if (moving) return;
+  if (place !== location) {
+    moving = true;
+    clearTimeout(sipTimer);
+    closePanel();
+    if (scene.dataset.student !== 'standing') {
+      setStudent('standing');
+      if (!reducedMotion.matches) await new Promise(resolve=>setTimeout(resolve,330));
+    }
+    showRoomStatus(location === 'desk' ? '연구 책상으로 이동 중입니다.' : '창가 의자로 이동 중입니다.');
+    walker.dataset.moving='true';
+    let from=places[place];
+    for (const next of [...(routes[place+':'+location] || []),places[location]]) {
+      await walkSegment(from,next);
+      from=next;
+    }
+    walker.dataset.moving='false';
+    place=location;
+  }
+  if (location === 'chair') {
+    if (scene.dataset.student === 'standing') setStudent('seated');
+    showRoomStatus('창가에 앉았습니다.');
+  } else {
+    walker.style.setProperty('--facing',1);
+    walker.dataset.pressing='true';
+    if (!reducedMotion.matches) await new Promise(resolve=>setTimeout(resolve,260));
+    walker.dataset.pressing='false';
+    showRoomStatus('');
+  }
+  moving=false;
+  openPanel(location);
+}
+get('openWorkbench').onclick = () => visit('desk');
+get('openRest').onclick = () => visit('chair');
+document.querySelector('.desk-target').onclick = () => visit('desk');
+document.querySelector('.chair-target').onclick = () => visit('chair');
+get('closeWorkbench').onclick = () => closePanel(true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!workbench.hidden) closePanel(true);
+});
 get('brewCoffee').onclick = () => {
   get('brewCoffee').disabled = true;
   get('sipCoffee').hidden = true;
@@ -236,23 +361,18 @@ get('brewCoffee').onclick = () => {
 };
 get('sitWithCoffee').onclick = () => {
   clearTimeout(sipTimer);
-  const sitting = get('scene').dataset.student === 'standing';
-  setStudent(sitting ? 'seated' : 'standing');
-  showRoomStatus(sitting ? '창가 의자에 앉아 은파호수를 바라봅니다.' : '학생이 자리에서 일어났습니다.');
-  workbench.close();
+  const sitting=scene.dataset.student==='standing';
+  setStudent(sitting?'seated':'standing');
+  showRoomStatus(sitting?'창가에 앉았습니다.':'의자 옆에 섰습니다.');
 };
 get('sipCoffee').onclick = () => {
   get('sipCoffee').hidden = true;
   get('coffeeSteam').hidden = true;
-  get('coffeeStatus').textContent = '커피를 한 모금 마시며 잠깐 쉬어 갑니다.';
+  get('coffeeStatus').textContent = '향이 천천히 퍼집니다.';
   setStudent('sipping');
-  showRoomStatus('따뜻한 커피를 한 모금 마십니다.');
-  workbench.close();
-  sipTimer = setTimeout(() => {
-    setStudent('seated');
-    showRoomStatus('창가에 앉아 잠시 쉬어 갑니다.');
-  }, 1500);
+  sipTimer = setTimeout(() => setStudent('seated'),1500);
 };
+let lastDeskPanel='home';
 let active = 'home';
 let frameId = 0;
 let lastFrame = null;
@@ -261,6 +381,7 @@ document.querySelectorAll('[data-panel]').forEach((button) => {
 });
 function showPanel(name) {
   active = name;
+  if(panelAt==='desk') lastDeskPanel=name;
   panels.forEach((panel) => { get(panel).hidden = panel !== name; });
   workbench.querySelectorAll('.nav button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.panel === name));
@@ -274,7 +395,7 @@ function showPanel(name) {
   scheduleFrame();
 }
 function scheduleFrame() {
-  const playing = workbench.open && ((active === 'wave' && wave.playing) || (active === 'ripple' && ripple.playing));
+  const playing = !workbench.hidden && ((active === 'wave' && wave.playing) || (active === 'ripple' && ripple.playing));
   if (playing && !frameId) {
     lastFrame = null;
     frameId = requestAnimationFrame(animate);
