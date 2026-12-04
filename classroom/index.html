@@ -235,16 +235,31 @@ function gaitPose(phase,side,blend){
  const forward=-contact/2+contact*t-WALK_CYCLE*Math.sin(2*Math.PI*t)/(2*Math.PI);
  return {forward:forward*blend,lift:.085*arc*blend};
 }
+function ww61SeatPose(a,area){
+ let yaw=Number.isFinite(a.yaw)?a.yaw:0,y=.505,front=.295;
+ if(area==='classroom'){yaw=Math.PI;front=.25}
+ else if(area==='lounge'||area==='game'){yaw=0;y=.60;front=.44}
+ else if(area==='lobby'){
+  if(Math.abs(a.x+4.5)<1.5&&Math.abs(a.z+14.1)<.5){yaw=Math.PI;y=.49;front=.425}
+  else if(a.x>9.8&&Math.abs(a.z-12.3)<.4){yaw=0;y=.48;front=.325}
+  else if(Math.abs(Math.abs(a.x)-12)<.8&&Math.abs(Math.abs(a.z)-2)<.7){yaw=a.x<0?Math.PI/2:-Math.PI/2;y=.54;front=.75}
+  else if(Math.hypot(a.x,a.z)>5.3&&Math.hypot(a.x,a.z)<6.6){
+   yaw=Math.atan2(-a.x,-a.z);y=.49;front=Math.hypot(a.x,a.z)-5.35;
+  }else{y=Number.isFinite(a.seatY)?a.seatY:.49;front=.325}
+ }else yaw=Math.PI;
+ return {yaw,y,front,hip:Math.max(.08,front-.29)};
+}
 function humanMesh(a,phase){
- let start=verts.length,sit=a.sit,blend=a.gaitBlend||0,sw=blend*Math.sin(phase)*.14,bob=blend*Math.abs(Math.sin(phase))*.018,h=sit?.52:.85;
+ let start=verts.length,sit=a.sit,blend=a.gaitBlend||0,sw=blend*Math.sin(phase)*.14,bob=blend*Math.abs(Math.sin(phase))*.018,seatPose=sit?ww61SeatPose(a,room?'classroom':zone):null,h=sit?seatPose.y+.42:.85;
  let suit=a.teacher?'a69681':'273851',plate=a.teacher?'c6b5a0':'3c4c65',glow='e5e9e8';
  // Closed protective suit, armor panels and compact helmet; no weapons.
  box(0,h-.36,0,.38,.42,.23,suit);box(0,h-.29,.128,.27,.25,.035,plate);box(0,h-.28,.15,.045,.15,.012,glow);box(0,h-.48,.01,.38,.06,.26,'1d303d');
  oval(0,h+.18+bob,0,.165,.205,.16,'edc4a8');oval(0,h+.32+bob,-.03,.17,.11,.16,a.long?'5b4036':'29282e');for(let side of [-1,1])oval(side*.058,h+.19+bob,.147,.018,.027,.012,'293541');
  for(let side of [-1,1]){oval(side*.205,h-.04,0,.10,.10,.13,plate);limb([side*.21,h-.05,0],[side*.26,h-.32,side*sw],.07,.075,suit);oval(side*.26,h-.34,side*sw,.067,.06,.06,'243847');if(sit){
-  limb([side*.10,h-.33,0],[side*.10,.10,.22],.085,.09,suit);
-  box(side*.10,.13,.285,.14,.10,.10,plate);
-  oval(side*.10,.075,.27,.09,.07,.14,'1d303d');
+  const kneeZ=seatPose.front+.08-seatPose.hip,footZ=kneeZ+.04;
+  limb([side*.10,h-.33,0],[side*.10,seatPose.y+.04,kneeZ],.085,.09,suit);
+  limb([side*.10,seatPose.y+.04,kneeZ],[side*.10,.09,footZ],.073,.08,suit);
+  oval(side*.10,.075,footZ+.035,.09,.07,.14,'1d303d');
  }else{
   const foot=gaitPose(phase,side,blend),hip=[side*.106,h-.33,0];
   const ankle=[hip[0],.10+foot.lift,foot.forward];
@@ -252,7 +267,7 @@ function humanMesh(a,phase){
   skinChain(hip,knee,ankle,[.083,.081,.074,.070,.067,.061,.052],suit);
   shoe(...ankle);
  }}
- let co=Math.cos(a.yaw),si=Math.sin(a.yaw),scale=a.teacher?1.04:1;for(let i=start;i<verts.length;i+=6){let x=verts[i]*scale,z=verts[i+2]*scale;verts[i]=a.x+co*x+si*z;verts[i+1]=verts[i+1]*scale+(sit?.25:0);verts[i+2]=a.z-si*x+co*z}
+ let heading=sit?seatPose.yaw:a.yaw,co=Math.cos(heading),si=Math.sin(heading),scale=sit?1:a.teacher?1.04:1;for(let i=start;i<verts.length;i+=6){let x=verts[i]*scale,z=verts[i+2]*scale+(sit?seatPose.hip:0);verts[i]=a.x+co*x+si*z;verts[i+1]=verts[i+1]*scale;verts[i+2]=a.z-si*x+co*z}
 }
 // Illustrations stay embedded for offline use. Each sprite is depth-tested against the room.
 const characterSources=WWCharacterPart1.concat(WWCharacterPart2);
@@ -281,13 +296,17 @@ const SPRITE_SOLE=[.962,.962,.964,.958,.959,.960,1,1,1,.957,.955,.953];
 function spriteGaitVertices(a,phase,index,flip,image,view){
  const h=a.sit?1.42:1.63,w=h*image.naturalWidth/image.naturalHeight;
  const ground=a.sit?.96:(SPRITE_SOLE[index]||.96),blend=a.sit?0:(a.gaitBlend||0);
- const {r:right}=view,angle=Number.isFinite(a.yaw)?a.yaw:0,dirX=Math.sin(angle),dirZ=Math.cos(angle);
+ const {r:right}=view,seatPose=a.sit?ww61SeatPose(a,room?'classroom':zone):null,angle=seatPose?seatPose.yaw:Number.isFinite(a.yaw)?a.yaw:0,dirX=Math.sin(angle),dirZ=Math.cos(angle);
  const vertices=[];
  function strip(left,rightEdge,rows){
   const point=(u,row)=>{const [v,forward,lift]=row,across=(u-.5)*w;return [a.x+right[0]*across+dirX*forward,(ground-v)*h+lift,a.z+right[2]*across+dirZ*forward,flip?1-u:u,v]};
   for(let i=1;i<rows.length;i++){const top=rows[i-1],bottom=rows[i],ll=point(left,bottom),rl=point(rightEdge,bottom),rh=point(rightEdge,top),lh=point(left,top);vertices.push(...ll,...rl,...rh,...ll,...rh,...lh)}
  }
- if(a.sit){const hip=.59,hipY=(a.seatY||.49)+.13,lift=hipY-(ground-hip)*h;strip(0,1,[[0,.09,lift],[hip,.09,lift],[.73,.31,Math.max(0,lift*.55)],[.96,.34,.035],[1,.34,.035]]);return vertices}
+ if(a.sit){const hip=index>=18?.69:.64,knee=index>=18?.77:.74,hipY=seatPose.y+.10,lift=hipY-(ground-hip)*h;
+  // Keep the thigh over the actual cushion, and the shin outside its front edge even in an oblique view.
+  const oblique=.23*Math.abs(right[0]*dirX+right[2]*dirZ),kneeZ=seatPose.front+.08+oblique,footZ=kneeZ+.04;
+  const row=(v,forward,y)=>[v,forward,y-(ground-v)*h];
+  strip(0,1,[[0,seatPose.hip,lift],[hip,seatPose.hip,lift],row(knee,kneeZ,seatPose.y+.045),row(.95,footZ,.018),row(1,footZ,-.01)]);return vertices}
  if(!blend||(index>=9&&index<=17)){const bob=a.walk&&index>=9&&index<=17?.009*(1-Math.cos(2*phase))*.5:0;strip(0,1,[[0,0,bob],[1,0,bob]]);return vertices}
  const hip=.635,knee=.78,ankle=.895,bob=blend*.012*(1-Math.cos(2*phase))*.5;
  for(const side of [-1,1]){const foot=gaitPose(phase,side,blend),left=side===-1?0:.5,rightEdge=side===-1?.5:1;strip(left,rightEdge,[[hip,0,bob],[knee,foot.forward*.38,bob*.35+foot.lift*.3],[ankle,foot.forward*.7,foot.lift],[1,foot.forward*.7,foot.lift]])}
@@ -317,7 +336,7 @@ const actors=[{name:'과학 교사',teacher:true,x:2.8,z:8.6,yaw:0,hair:'28232a'
 let dynamic=gl.createBuffer();let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);for(let [n,o] of [['p',0],['col',12]]){let l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,o)}gl.enable(gl.DEPTH_TEST);let u=gl.getUniformLocation(pr,'vp'),ul=gl.getUniformLocation(pr,'light');
 const overlay=document.createElement('canvas');overlay.style.cssText='position:absolute;inset:0;pointer-events:none;width:100%;height:100%';document.querySelector('#scene').append(overlay);const ctx=overlay.getContext('2d');let pos=[0,2.1,12],yaw=0,pitch=-.06,night=false,keys=new Set(),last=0;
 const player={name:'나',x:0,z:12,yaw:Math.PI,long:true,walk:false,sit:false,seatHip:.69};let playerMode=true,seat=null,consumeUntil=0,dispense=null;
-const seats=[...studySeats,skySeat,...[-12,12].flatMap(x=>[-2,2].map(z=>({x,z,yaw:x<0?Math.PI/2:-Math.PI/2,hip:.69,side:true}))),...[-.27,0,.27].map(a=>({x:6*Math.sin(a),z:-6*Math.cos(a),yaw:-a,hip:.65,side:false}))];
+const seats=[...studySeats,skySeat,...[-12,12].flatMap(x=>[-2,2].map(z=>({x,z,yaw:x<0?Math.PI/2:-Math.PI/2,hip:.69,seatY:.54,side:true}))),...[-.27,0,.27].map(a=>({x:6*Math.sin(a),z:-6*Math.cos(a),yaw:-a,hip:.65,seatY:.49,side:false}))];
 const statusEl=document.querySelector('#playerStatus');
 function status(t){statusEl.textContent=t}function syncPlayer(){player.x=pos[0];player.z=pos[2]}function stand(){if(!seat)return;stopWalk();pos[0]=seat.approach60?.[0]??seat.x+Math.sin(seat.yaw)*1.35;pos[2]=seat.approach60?.[1]??seat.z+Math.cos(seat.yaw)*1.35;seat=null;roomSeat=-1;player.sit=false;[pos[0],pos[2]]=safe273(pos[0],pos[2]);pos[1]=room?1.75:2.1;syncPlayer();status('나의 캐릭터 · 이동 가능')}
 function sitAt(v){stopWalk();playerMode=true;seat=v;pos=[v.x,1.6,v.z];player.sit=true;player.seatHip=v.hip;player.seatY=v.seatY||.49;player.walk=false;player.yaw=v.yaw;yaw=Math.atan2(Math.sin(v.yaw),-Math.cos(v.yaw));pitch=indoor37()?0:-.10;syncPlayer();status('휴식 중 · 이동하거나 일어서기 버튼을 누르세요');keys.clear();if(panel.open)panel.close()}
