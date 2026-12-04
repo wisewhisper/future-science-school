@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>과학 게임방 · 2D 대체 화면</title><style>*{box-sizing:border-box}body{margin:0;background:#102334;color:#f2f9ff;font:16px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:22px}h1{font-size:clamp(24px,4vw,36px);margin:0;color:#bcf1ff}p{color:#c0d6e1;line-height:1.6}nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}a{color:inherit;text-decoration:none}nav a{padding:10px 14px;border:1px solid #86cbd9;border-radius:10px;background:#233d54}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.game{display:block;background:#1c354c;border:1px solid var(--accent);border-radius:14px;padding:10px}.game canvas{width:100%;height:auto;display:block;border-radius:8px}.game strong{display:block;text-align:center;margin:8px}.game small{display:block;text-align:center;color:#bce4eb}a:focus-visible{outline:3px solid #ffde93;outline-offset:2px}</style></head><body><main><h1>SCIENCE ARCADE · 과학 게임방</h1><p>3D 화면에 문제가 있을 때 이용하는 2D 대체 게임방입니다. 모니터 시연은 원본 게임의 특징을 표현한 애니메이션입니다. 게임을 선택하면 실제 게임이 열립니다.</p><nav><a href="premium-a14.html?v=A14">중앙 로비</a><a href="premium-a14.html?zone=game&amp;v=A14">3D 게임방 다시 시도</a></nav><section class="games" id="games"></section></main><script>const arcadeGames65=[["한판만! ONE MORE!","apps/one-more/index.html?v=0.99.1",0,-0.5,"f3be73"],["BRICK NOVA","apps/brick-nova/index.html",-5.8,-6.4,"c0a0ff"],["궤도 탈출","apps/궤도탈출게임.html",-2.9,-6.4,"72e5e3"],["중력 포격장","apps/gravity-artillery.html",0,-6.4,"edaa72"],["스타폴","apps/스타폴_라스트_이지스_슈팅게임.html",2.9,-6.4,"f68aca"],["프리셀","apps/freecell.html?v=12",5.8,-6.4,"92d6bc"],["돌담 오목","apps/돌담_오목게임 .html?v=20261029-ai4",-6,-2.8,"9dd8b3"],["지뢰찾기","apps/추억의_지뢰찾기.html",-6,0.15,"e8bfa0"],["낱말 탐험대","apps/word-adventure/index.html",6,-2.8,"92baff"],["수학의 정원","apps/수학의_정원(숫자합맞추기).html",6,0.15,"91e2b4"]];function arcadeDemo66(g,i,t){
+ const W=256,H=160,p=(t+i*.73)%8, a='#'+arcadeGames65[i][4];
+ const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
+ const line=(pts,col,w=2)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+ const txt=(s,x,y,n,col='#fff',align='center')=>{g.fillStyle=col;g.font='bold '+n+'px system-ui,sans-serif';g.textAlign=align;g.fillText(s,x,y)};
+ const bg=g.createLinearGradient(0,0,256,160);bg.addColorStop(0,'#132c4e');bg.addColorStop(1,'#090e23');rect(0,0,W,H,bg);
+ g.save();g.beginPath();g.rect(3,24,250,114);g.clip();
+ if(i===0){ // sports challenge montage
+  rect(12,29,232,103,'#225b6e');g.strokeStyle='#9ceeff';g.lineWidth=2;g.strokeRect(16,33,224,95);
+  line([[128,33],[128,128]],'#8cdbe2');g.beginPath();g.arc(128,80,22,0,7);g.stroke();
+  for(const [x,col,dir] of [[43,'#ffad71',1],[213,'#73e8ff',-1]]){let y=80+29*Math.sin(p*2.1+dir);dot(x,y,12,col);dot(x,y-2,5,'#eaf7ff')}
+  let bx=128+78*Math.sin(p*2),by=80+34*Math.sin(p*3.1);dot(bx,by,5,'#fff5ac');
+  txt('SPORTS CHALLENGE',128,49,11,'#e3faff');
+ }else if(i===1){
+  for(let y=0;y<4;y++)for(let x=0;x<9;x++){if((x+y*2+Math.floor(p))%13===0)continue;rect(12+x*26,31+y*12,23,9,['#a07aff','#55d8ff','#ff78bb','#75f6ac'][y])}
+  let x=128+75*Math.sin(p*2.5),y=91+24*Math.cos(p*4);rect(101+63*Math.sin(p*2.5),124,54,6,'#f8ebff');dot(x,y,5,'#fff2bd');
+ }else if(i===2){
+  for(let j=0;j<27;j++)dot(9+(j*73)%238,29+(j*37)%105,1,'#b8d5ef');
+  dot(128,81,17,'#568ddd');g.strokeStyle='#65e5fb';g.lineWidth=2;for(let r of [35,51]){g.beginPath();g.arc(128,81,r,0,7);g.stroke()}
+  let th=p*1.8;dot(128+51*Math.cos(th),81+51*Math.sin(th),5,'#ffe58a');dot(128+35*Math.cos(-th*.7),81+35*Math.sin(-th*.7),4,'#f8b3ff');
+ }else if(i===3){
+  rect(0,116,W,24,'#556e58');rect(21,99,20,17,'#c8e6a6');line([[30,103],[47,86]],'#e8fae3',7);
+  rect(212,88,15,28,'#ff9b79');rect(209,93,21,6,'#ffdfad');
+  let pts=[];for(let j=0;j<=24;j++){let q=j/24;pts.push([40+179*q,99-192*q*(1-q)])}line(pts,'#c1e7ff',1.5);
+  let q=(p%2.5)/2.5;dot(40+179*q,99-192*q*(1-q),5,'#ffdf81');if(q>.91)dot(221,94,7+12*(q-.91)*10,'#ff8d51');
+ }else if(i===4){
+  for(let j=0;j<35;j++)dot((j*61)%256,25+((j*43+p*22)%111),1,'#c4deff');
+  for(let j=0;j<5;j++){let x=20+j*50+9*Math.sin(p+j),y=38+j%2*15;line([[x-9,y],[x,y+9],[x+9,y]],'#fa82d7',4)}
+  let x=128+68*Math.sin(p*1.9);line([[x-12,124],[x,105],[x+12,124],[x-12,124]],'#69e8ff',4);
+  for(let j=0;j<3;j++)rect(x-1,29+((p*65+j*33)%72),3,10,'#ffe78d');
+ }else if(i===5){
+  rect(6,27,244,108,'#215b4b');let suits=['♥','♠','♦','♣'],ranks=['A','2','3','4','5','6','7','8'];
+  for(let j=0;j<8;j++){let x=9+j*30;for(let k=0;k<3;k++){let y=56+k*17;rect(x,y,26,35,'#f8f5e9');txt(ranks[(j+k)%8]+suits[(j+k)%4],x+13,y+12,10,(j+k)%2?'#172934':'#ce405c')}}
+  let x=10+Math.floor(p)%8*30;rect(x,29,26,23,'#efcd81');txt('A',x+13,45,13,'#493725');
+ }else if(i===6){
+  rect(64,27,128,108,'#d7b479');for(let j=0;j<9;j++){line([[72+j*14,31],[72+j*14,127]],'#705638',.8);line([[72,31+j*12],[184,31+j*12]],'#705638',.8)}
+  const stones=[[4,4],[3,4],[5,5],[4,5],[6,6],[3,5],[5,4],[4,3],[6,4],[2,5],[7,4]];
+  for(let j=0;j<Math.min(stones.length,5+Math.floor(p));j++){let [x,y]=stones[j];dot(72+x*14,31+y*12,5,j%2?'#fff5dd':'#24252d')}
+ }else if(i===7){
+  for(let y=0;y<5;y++)for(let x=0;x<10;x++){let k=y*10+x,b=(k*11+7)%19,open=k<Math.floor(p*5)+8&&b!==0;rect(19+x*22,28+y*21,20,19,open?'#d6e0e9':'#55718a');if(open&&b%4)txt(String(1+b%3),29+x*22,42+y*21,12,['#2d679c','#257451','#a9404c'][b%3]);else if(!open&&b===0){txt('⚑',29+x*22,42+y*21,15,'#ffb96b')}}
+ }else if(i===8){
+  rect(8,28,240,106,'#eee8cc');txt('달빛 기차역',128,46,15,'#2b4263');let words=['과학','탐구','빛','파동','힘','운동'];for(let j=0;j<6;j++){let x=36+j%3*66,y=57+Math.floor(j/3)*32;rect(x,y,60,26,j===Math.floor(p)%6?'#80b89b':'#fffdf5');txt(words[j],x+30,y+18,13,'#253a4e')}
+ }else{
+  rect(8,28,240,106,'#244e3e');for(let y=0;y<4;y++)for(let x=0;x<7;x++){let j=y*7+x;rect(28+x*29,30+y*25,25,21,(j+Math.floor(p))%9===0?'#eebf68':'#80b88d');txt(String((j*7+3)%9+1),40+x*29,45+y*25,13,'#14382a')}
+  txt('TARGET 10',128,133,10,'#f7e6ad');
+ }
+ g.restore();
+ rect(0,0,W,23,'#10243c');rect(0,0,4,23,a);txt(arcadeGames65[i][0],128,16,i===0?13:14,'#f8fcff');
+ rect(0,139,W,21,'#101e34');dot(13,149,3,a);txt('DEMO  •  PRESS START',128,153,10,a);
+}
+
+const screens=[];for(const [i,[name,path,x,z,color]] of arcadeGames65.entries()){const a=document.createElement('a');a.className='game';a.style.setProperty('--accent','#'+color);a.href=new URL(path,'https://wisewhisper.github.io/').href;a.target='_blank';a.rel='noopener';const cv=document.createElement('canvas');cv.width=256;cv.height=160;const label=document.createElement('strong');label.textContent=name;const sub=document.createElement('small');sub.textContent='게임 시작';a.append(cv,label,sub);document.getElementById('games').append(a);screens.push(cv.getContext('2d'))}let last=-Infinity;function tick(t){if(!document.hidden&&t-last>=100){screens.forEach((g,i)=>{if(g)arcadeDemo66(g,i,t/1000)});last=t}requestAnimationFrame(tick)}requestAnimationFrame(tick);</script></body></html>
