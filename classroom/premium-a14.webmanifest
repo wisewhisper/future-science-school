@@ -1,0 +1,26 @@
+{
+  "id": "./premium-a14.html",
+  "name": "WiseWhisper 미래형 과학학교 A14",
+  "short_name": "과학학교 A14",
+  "lang": "ko",
+  "start_url": "./premium-a14.html?v=A14",
+  "scope": "./premium-a14.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#182c36",
+  "theme_color": "#182c36",
+  "icons": [
+    {
+      "src": "a14-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "a14-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
