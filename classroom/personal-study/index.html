@@ -35,9 +35,9 @@ h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .target:hover,.target:focus-visible{background:#fff0ce0c;outline:1px solid #ffe2b3aa}
 .desk-target{left:15%;top:59%;width:38%;height:21%}
 .chair-target{left:70%;top:50%;width:21%;height:30%}
-.walker{position:absolute;left:54%;top:96%;height:45%;width:16%;transform:translate(-50%,-100%);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
+.walker{position:absolute;left:54%;top:96%;height:60%;width:16%;transform:translate(-50%,-100%);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
 .walker::after{content:"";position:absolute;z-index:-1;bottom:-1%;left:12%;width:76%;height:6%;border-radius:50%;background:#1b0e09aa;filter:blur(4px)}
-.walker-figure{position:absolute;inset:0;transform-origin:50% 96%;transform:scaleX(var(--facing,1));transition:filter .18s}
+.walker-figure{position:absolute;inset:0;transform-origin:50% 96%;transform:scaleX(var(--facing,1));clip-path:inset(0);transition:filter .18s,clip-path .36s ease}
 .walker-figure img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);display:block}
 .walker-leg,.walker-upper{visibility:hidden}
 .walker[data-moving=true] .walker-still{visibility:hidden}
@@ -51,7 +51,8 @@ h1{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.065em}
 .walker[data-pressing=true] .walker-figure{animation:press .3s ease-in-out}
 @keyframes step{0%,100%{transform:translateY(0) rotate(-1.4deg) scaleX(var(--facing,1))}50%{transform:translateY(-1.8%) rotate(1.4deg) scaleX(var(--facing,1))}}
 @keyframes press{50%{transform:rotate(-6deg) scaleX(var(--facing,1));filter:brightness(1.08)}}
-.scene[data-student=seated] .walker,.scene[data-student=sipping] .walker{opacity:0;transform:translate(-50%,-94%) scaleY(.84)}
+.scene[data-student=seated] .walker,.scene[data-student=sipping] .walker{opacity:0;transform:translate(-4%,-78%)}
+.scene[data-student=seated] .walker-figure,.scene[data-student=sipping] .walker-figure{clip-path:inset(0 0 22% 0)}
 @media(prefers-reduced-motion:reduce){.walker,.walker-figure,.walker[data-moving=true] .walker-figure,.walker[data-pressing=true] .walker-figure{animation:none;transition:none}}
 .student-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:polygon(66% 36%,92% 36%,92% 89%,64% 89%,63% 76%,59% 76%,59% 67%,66% 67%);opacity:0;transition:opacity .45s ease}
 .scene[data-student=seated] .student-seated,.scene[data-student=sipping] .student-sip{opacity:1}
@@ -248,7 +249,7 @@ const workbench = get('workbench');
 const scene = get('scene');
 const walker = get('walker');
 const panels = ['home','wave','ripple','lamp','window','wall','notes','coffee'];
-const places = {entrance:[54,96], desk:[58,88], chair:[70,86]};
+const places = {entrance:[54,96], desk:[58,88], chair:[69.7,86.2]};
 const routes = {
   'entrance:desk': [[56,93]], 'entrance:chair': [[59,93],[68,92]],
   'desk:chair': [[59,92],[68,92]], 'chair:desk': [[68,92],[59,92]]
@@ -270,7 +271,6 @@ function setStudent(pose) {
 function setPosition([x,y]) {
   walker.style.left = x + '%';
   walker.style.top = y + '%';
-  walker.style.height = (40 + (y-83)*.36) + '%';
 }
 setStudent('standing');
 setPosition(places.entrance);
@@ -327,6 +327,7 @@ async function visit(location) {
     place=location;
   }
   if (location === 'chair') {
+    walker.style.setProperty('--facing',1);
     if (scene.dataset.student === 'standing') setStudent('seated');
     showRoomStatus('창가에 앉았습니다.');
   } else {
