@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WiseWhisper 미래형 과학학교 v0.63 · 통합 실험실</title><style>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WiseWhisper 미래형 과학학교 v0.64 · 통합 실험실</title><style>
 *{box-sizing:border-box}body{margin:0;background:#08121e;color:#eaf6ff;font:15px system-ui,sans-serif;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#scene{position:absolute;inset:0}header{position:absolute;top:0;left:0;right:0;padding:18px 24px;background:linear-gradient(#071422e8,transparent);pointer-events:none}h1{font-size:clamp(17px,2.4vw,26px);margin:0 0 5px}small{color:#a9c9df}button{background:#10283ce8;color:#e9f7ff;border:1px solid #507b96;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;touch-action:none}button:active,button[aria-pressed=true]{background:#14657d}#tools{position:absolute;right:18px;top:88px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:95%}#info{position:absolute;left:20px;bottom:24px;max-width:370px;background:#091928df;border:1px solid #365b73;border-radius:14px;padding:14px;pointer-events:none}#info b{color:#8ce5ef}#info p{margin:6px 0 0;font-size:13px;color:#bed2e0}#pad{position:absolute;right:20px;bottom:22px;display:grid;grid-template-columns:repeat(3,48px);gap:5px}#pad button{padding:0;height:48px;font-size:21px}#pad .up{grid-column:2}#pad .left{grid-column:1}#notice{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:#071827ed;padding:10px 18px;border-radius:10px;display:none;text-align:center;max-width:90%}@media(max-width:600px){header{padding:12px}#tools{top:70px;right:8px}#tools button{font-size:12px;padding:8px}#info{left:8px;bottom:8px;width:calc(100% - 174px);padding:9px}#info p{font-size:11px}#pad{right:8px;bottom:8px;grid-template-columns:repeat(3,44px)}#pad button{height:44px}}
 #wallet{position:absolute;top:57px;left:24px;font-size:13px;color:#baf4ff}#interact{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);display:none;background:#14657d}dialog{background:#10243a;color:#ecf8ff;border:1px solid #60a5c2;border-radius:16px;width:min(92vw,520px);max-height:85dvh;overflow:auto;padding:20px}dialog::backdrop{background:#030c18cc}dialog button{margin:4px;touch-action:manipulation}dialog input{width:100%;accent-color:#39d9e9}#gamecanvas{width:100%;height:auto;background:#081526;border-radius:8px;touch-action:auto}#result{min-height:2em;color:#9df2d9}#closepanel{float:right} @media(max-width:600px){#wallet{top:48px;left:12px;font-size:11px}#tools{top:70px}#interact{bottom:25%}}
 #panel input[type=range]{touch-action:pan-y}#playerStatus{position:absolute;left:20px;top:82px;background:#092135df;border-radius:8px;padding:6px 10px;color:#bdf8ff;font-size:12px;pointer-events:none}#interact{bottom:21%}@media(max-width:600px){#playerStatus{left:8px;top:49px}#wallet{top:31px;left:auto;right:8px}#tools{top:88px}#interact{bottom:25%}}button:disabled{opacity:.5}#panel.lab-wide{width:min(94vw,760px)}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}.lab-grid button{margin:0;min-height:48px}.lab-link{display:block;padding:12px;margin:6px 0;border:1px solid #507b96;border-radius:10px;color:#d9f8ff;text-decoration:none}.lab-link:hover,.lab-link:focus-visible{background:#14657d}.lab-note{font-size:13px;color:#b6d2e3;line-height:1.6}#labHub{border-color:#67e8f9;background:#15556b}
@@ -42,7 +42,7 @@ body{font-family:system-ui,'Malgun Gothic',sans-serif;background:#1d2d38}header{
 #ww60ChatChoices button{margin:0!important}
 #ww60ChatEnd{display:block;margin:6px 0 0 auto!important}
 @media(max-width:480px){#wallet{bottom:57px}}
-</style><section id="activityView" hidden aria-label="온라인 체험"><div id="activityBar"><button id="activityLobby">← 중앙 로비</button><button id="activityReturn">이전 장소로</button><span id="activityTitle">온라인 과학실험실</span><a id="activityExternal" target="_blank" rel="noopener noreferrer">별도 탭으로 열기</a></div><iframe id="activityFrame" title="온라인 체험 화면" allow="fullscreen; autoplay"></iframe></section><div id="scene"><div id="boardShade35" hidden></div><iframe id="boardAutoFrame" title="전자칠판 자동 시연" sandbox="allow-scripts allow-same-origin" hidden></iframe><canvas id="c" aria-label="미래형 로비 3차원 탐색 화면"></canvas></div><header><h1>WISEWHISPER <span style="color:#79e5ed">과학학교</span></h1><small>미래형 과학학교 · v0.63</small></header><div id="tools"><button id="classroom">과학 교실 입장</button><button id="labHub">과학실</button><button id="onlineLab59" type="button" title="온라인 과학실험실 메인 화면을 새 탭에서 열기" aria-label="온라인 과학실험실 바로가기 (새 탭)"><span class="ww59full">온라인 과학실험실</span><span class="ww59short">온라인 실험실</span></button><button id="library51">과학 도서관</button><button id="lessonManage38" hidden>수업 관리</button><button id="classView" hidden>학생 쪽 보기</button><button id="labTeacher" hidden>👩‍🏫 과학실 선생님</button><button id="menuToggle" aria-expanded="false" aria-controls="moreTools">☰ 메뉴</button><div id="moreTools" hidden><button id="standingWaveExample" type="button">정상파 예시 수업</button><button id="schoolOverview" type="button">학교 안내 및 실험 목록</button><button id="boardBtn" hidden>수업 관리</button><button id="boardDemoBtn" hidden>전자칠판 자동 시연</button><button id="lessonMenu36" hidden>수업 실험 선택</button><button id="study">개인 학습실</button><button id="campusExplore">전시장 입장</button><button id="day">☀ 낮 / 밤</button><button id="view">전망 시점</button><button id="home">처음 위치</button><button id="motion" aria-pressed="true">캐릭터 움직임</button><button id="avatar">캐릭터 보기</button><button id="playerView" aria-pressed="true">내 캐릭터 시점</button><button id="rest">휴식 좌석</button><button id="cutaway60" aria-pressed="true">건물 가림 방지 켜짐</button><button id="outfit">캐릭터 변경</button><button id="shops">자판기</button><button id="games">게임기</button><button id="networkBtn">함께 접속</button><button id="voiceToggle" aria-pressed="true">음성 안내 끄기</button><button id="helpToggle" aria-pressed="false">조작 안내</button></div></div><div id="boardAutoBar" hidden><span id="boardAutoLabel">자동 시연</span><button id="manageBoard38">수업 관리</button><button id="autoCycle" aria-pressed="true">자동 순환 중</button><button id="autoNext">다음 실험</button><button id="lessonChoose36">실험 선택</button><button id="lessonExplain36">교사 설명</button><button id="autoMinus" aria-label="칠판 축소">−</button><span id="autoLevel">1 / 4</span><button id="autoSize" aria-label="칠판 확대">＋</button><button id="autoHome">원래 크기</button><button id="openExternal38" hidden>새 탭</button><button id="ink38" aria-pressed="false">판서</button><span id="inkTools44" hidden><label title="펜 색상"><input id="inkColor44" type="color" value="#ffdf67" aria-label="칠판 펜 색상"></label><button id="inkPen44" aria-pressed="true">펜</button><button id="inkErase44" aria-pressed="false">지우개</button><button id="inkUndo44">↶ 이전</button><button id="inkClear44">전체 지우기</button></span><button id="onlineNext40" hidden>온라인 다음</button><button id="onlineStop40" hidden>자동 전환 정지</button><span id="ww49bar" hidden><span data-ww49-clock></span><button data-ww49-prev>이전 단계</button><button data-ww49-next>다음 단계</button><button data-ww49-toggle>수업 시간 시작</button></span><button id="autoStop">칠판 닫기</button></div><div id="lessonCaption36" role="status" hidden></div><div id="notice"></div><div id="playerStatus" role="status">나의 캐릭터 · 이동 가능</div><div id="wallet">가상 포인트: <span id="points">100</span> P</div><button id="interact">시설 이용</button><dialog id="panel"><button id="closepanel" aria-label="닫기">닫기</button><h2 id="paneltitle"></h2><div id="panelbody"></div></dialog><div id="info"><b>중앙 로비 · 자유 관람</b><p>바닥을 터치하면 이동 · 시설에 가까워지면 자동 음성 안내<br>화면을 상하좌우로 드래그하여 시점을 회전하세요. 휠·두 손가락으로 확대/축소.<br>학생 10명·교사 2명은 시연용 NPC입니다.<br>일부 학생은 자판기·게임기 방향으로 이동하고 잠시 멈춥니다.<br>캐릭터 보기 버튼으로 가까이 관찰하세요.</p></div><style>#ww58fallback{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:linear-gradient(145deg,#0a192b,#173b4e);color:#eaf6ff;padding:clamp(16px,4vw,48px);font:16px/1.6 system-ui,sans-serif}#ww58fallback[hidden]{display:none!important}#ww58fallback main{max-width:860px;margin:auto}#ww58fallback h1{font-size:clamp(24px,4vw,38px);line-height:1.25}#ww58fallback p{max-width:70ch}#ww58fallback nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0}#ww58fallback a{display:block;padding:16px;border:1px solid #6b9aa9;border-radius:12px;background:#16364b;color:#eaf6ff;text-decoration:none;overflow-wrap:anywhere}#ww58fallback a:focus-visible{outline:3px solid #ffdf67}#ww58fallback a small{display:block;color:#c2dbe7}#ww58fallback button{touch-action:auto;min-height:44px}#ww58fallback [role=status]{color:#ffdf9c}</style><section id="ww58fallback" hidden aria-label="2D 대체 학습 화면"><main><p>WISEWHISPER · v0.63</p><h1 tabindex="-1">과학학교 2D 대체 화면</h1><p id="ww58reason" role="status">3D 그래픽을 시작할 수 없습니다.</p><p>3D 로비 대신 아래 자료를 이용할 수 있습니다. 가상 공간 이동과 3D 교실 수업 관리는 이 화면에서 지원하지 않습니다.</p><nav><a href="personal-study/index.html?entry=school">개인 학습실<small>정상파 미션·파동 실험·탐구 기록</small></a><a href="examples/">정상파 예시 수업<small>PDF·실험·학생 QR·평가</small></a><a href="https://wisewhisper.github.io/">온라인 과학실험실<small>실험과 개념 탐구</small></a><a href="https://wisewhisper.github.io/future-science-school/smartboard/">독립형 전자칠판<small>공개 웹 접속 필요</small></a><a data-local="textbooks/index.html" href="https://wisewhisper.github.io/future-science-school/textbooks/">교과서 보관함<small>등록 및 PDF 열람</small></a><a data-local="notes/index.html" href="https://wisewhisper.github.io/future-science-school/notes/">비주얼수업노트<small>자료 등록 및 열람</small></a><a data-local="student/index.html" href="https://wisewhisper.github.io/future-science-school/student/">학생 탐구<small>배정 링크 또는 JSON 이용</small></a><a href="https://wisewhisper.github.io/future-science-school/overview.html">학교 안내<small>공개 웹 접속 필요</small></a></nav><p>교과서와 수업 자료는 같은 주소(origin) 및 브라우저 프로필에서만 기존 저장 자료를 읽을 수 있습니다. 독립 HTML에서 웹으로 이동하면 별도 저장 영역입니다.</p><button id="ww58retry" type="button">3D 다시 시도</button><p>반복되면 브라우저의 그래픽 가속 설정과 학교 PC 정책을 확인하세요.</p></main></section><div id="pad"><button class="up" data-k="w" aria-label="앞">▲</button><button class="left" data-k="a" aria-label="왼쪽">◀</button><button data-k="s" aria-label="뒤">▼</button><button data-k="d" aria-label="오른쪽">▶</button></div><script>
+</style><section id="activityView" hidden aria-label="온라인 체험"><div id="activityBar"><button id="activityLobby">← 중앙 로비</button><button id="activityReturn">이전 장소로</button><span id="activityTitle">온라인 과학실험실</span><a id="activityExternal" target="_blank" rel="noopener noreferrer">별도 탭으로 열기</a></div><iframe id="activityFrame" title="온라인 체험 화면" allow="fullscreen; autoplay"></iframe></section><div id="scene"><div id="boardShade35" hidden></div><iframe id="boardAutoFrame" title="전자칠판 자동 시연" sandbox="allow-scripts allow-same-origin" hidden></iframe><canvas id="c" aria-label="미래형 로비 3차원 탐색 화면"></canvas></div><header><h1>WISEWHISPER <span style="color:#79e5ed">과학학교</span></h1><small>미래형 과학학교 · v0.64</small></header><div id="tools"><button id="classroom">과학 교실 입장</button><button id="labHub">과학실</button><button id="onlineLab59" type="button" title="온라인 과학실험실 메인 화면을 새 탭에서 열기" aria-label="온라인 과학실험실 바로가기 (새 탭)"><span class="ww59full">온라인 과학실험실</span><span class="ww59short">온라인 실험실</span></button><button id="library51">과학 도서관</button><button id="lessonManage38" hidden>수업 관리</button><button id="classView" hidden>학생 쪽 보기</button><button id="labTeacher" hidden>👩‍🏫 과학실 선생님</button><button id="menuToggle" aria-expanded="false" aria-controls="moreTools">☰ 메뉴</button><div id="moreTools" hidden><button id="standingWaveExample" type="button">정상파 예시 수업</button><button id="schoolOverview" type="button">학교 안내 및 실험 목록</button><button id="boardBtn" hidden>수업 관리</button><button id="boardDemoBtn" hidden>전자칠판 자동 시연</button><button id="lessonMenu36" hidden>수업 실험 선택</button><button id="study">개인 학습실</button><button id="campusExplore">전시장 입장</button><button id="day">☀ 낮 / 밤</button><button id="view">전망 시점</button><button id="home">처음 위치</button><button id="motion" aria-pressed="true">캐릭터 움직임</button><button id="avatar">캐릭터 보기</button><button id="playerView" aria-pressed="true">내 캐릭터 시점</button><button id="rest">휴식 좌석</button><button id="cutaway60" aria-pressed="true">건물 가림 방지 켜짐</button><button id="outfit">캐릭터 변경</button><button id="shops">자판기</button><button id="games">게임기</button><button id="networkBtn">함께 접속</button><button id="voiceToggle" aria-pressed="true">음성 안내 끄기</button><button id="helpToggle" aria-pressed="false">조작 안내</button></div></div><div id="boardAutoBar" hidden><span id="boardAutoLabel">자동 시연</span><button id="manageBoard38">수업 관리</button><button id="autoCycle" aria-pressed="true">자동 순환 중</button><button id="autoNext">다음 실험</button><button id="lessonChoose36">실험 선택</button><button id="lessonExplain36">교사 설명</button><button id="autoMinus" aria-label="칠판 축소">−</button><span id="autoLevel">1 / 4</span><button id="autoSize" aria-label="칠판 확대">＋</button><button id="autoHome">원래 크기</button><button id="openExternal38" hidden>새 탭</button><button id="ink38" aria-pressed="false">판서</button><span id="inkTools44" hidden><label title="펜 색상"><input id="inkColor44" type="color" value="#ffdf67" aria-label="칠판 펜 색상"></label><button id="inkPen44" aria-pressed="true">펜</button><button id="inkErase44" aria-pressed="false">지우개</button><button id="inkUndo44">↶ 이전</button><button id="inkClear44">전체 지우기</button></span><button id="onlineNext40" hidden>온라인 다음</button><button id="onlineStop40" hidden>자동 전환 정지</button><span id="ww49bar" hidden><span data-ww49-clock></span><button data-ww49-prev>이전 단계</button><button data-ww49-next>다음 단계</button><button data-ww49-toggle>수업 시간 시작</button></span><button id="autoStop">칠판 닫기</button></div><div id="lessonCaption36" role="status" hidden></div><div id="notice"></div><div id="playerStatus" role="status">나의 캐릭터 · 이동 가능</div><div id="wallet">가상 포인트: <span id="points">100</span> P</div><button id="interact">시설 이용</button><dialog id="panel"><button id="closepanel" aria-label="닫기">닫기</button><h2 id="paneltitle"></h2><div id="panelbody"></div></dialog><div id="info"><b>중앙 로비 · 자유 관람</b><p>바닥을 터치하면 이동 · 시설에 가까워지면 자동 음성 안내<br>화면을 상하좌우로 드래그하여 시점을 회전하세요. 휠·두 손가락으로 확대/축소.<br>학생 10명·교사 2명은 시연용 NPC입니다.<br>일부 학생은 자판기·게임기 방향으로 이동하고 잠시 멈춥니다.<br>캐릭터 보기 버튼으로 가까이 관찰하세요.</p></div><style>#ww58fallback{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:linear-gradient(145deg,#0a192b,#173b4e);color:#eaf6ff;padding:clamp(16px,4vw,48px);font:16px/1.6 system-ui,sans-serif}#ww58fallback[hidden]{display:none!important}#ww58fallback main{max-width:860px;margin:auto}#ww58fallback h1{font-size:clamp(24px,4vw,38px);line-height:1.25}#ww58fallback p{max-width:70ch}#ww58fallback nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0}#ww58fallback a{display:block;padding:16px;border:1px solid #6b9aa9;border-radius:12px;background:#16364b;color:#eaf6ff;text-decoration:none;overflow-wrap:anywhere}#ww58fallback a:focus-visible{outline:3px solid #ffdf67}#ww58fallback a small{display:block;color:#c2dbe7}#ww58fallback button{touch-action:auto;min-height:44px}#ww58fallback [role=status]{color:#ffdf9c}</style><section id="ww58fallback" hidden aria-label="2D 대체 학습 화면"><main><p>WISEWHISPER · v0.64</p><h1 tabindex="-1">과학학교 2D 대체 화면</h1><p id="ww58reason" role="status">3D 그래픽을 시작할 수 없습니다.</p><p>3D 로비 대신 아래 자료를 이용할 수 있습니다. 가상 공간 이동과 3D 교실 수업 관리는 이 화면에서 지원하지 않습니다.</p><nav><a href="personal-study/index.html?entry=school">개인 학습실<small>정상파 미션·파동 실험·탐구 기록</small></a><a href="examples/">정상파 예시 수업<small>PDF·실험·학생 QR·평가</small></a><a href="https://wisewhisper.github.io/">온라인 과학실험실<small>실험과 개념 탐구</small></a><a href="https://wisewhisper.github.io/future-science-school/smartboard/">독립형 전자칠판<small>공개 웹 접속 필요</small></a><a data-local="textbooks/index.html" href="https://wisewhisper.github.io/future-science-school/textbooks/">교과서 보관함<small>등록 및 PDF 열람</small></a><a data-local="notes/index.html" href="https://wisewhisper.github.io/future-science-school/notes/">비주얼수업노트<small>자료 등록 및 열람</small></a><a data-local="student/index.html" href="https://wisewhisper.github.io/future-science-school/student/">학생 탐구<small>배정 링크 또는 JSON 이용</small></a><a href="https://wisewhisper.github.io/future-science-school/overview.html">학교 안내<small>공개 웹 접속 필요</small></a></nav><p>교과서와 수업 자료는 같은 주소(origin) 및 브라우저 프로필에서만 기존 저장 자료를 읽을 수 있습니다. 독립 HTML에서 웹으로 이동하면 별도 저장 영역입니다.</p><button id="ww58retry" type="button">3D 다시 시도</button><p>반복되면 브라우저의 그래픽 가속 설정과 학교 PC 정책을 확인하세요.</p></main></section><div id="pad"><button class="up" data-k="w" aria-label="앞">▲</button><button class="left" data-k="a" aria-label="왼쪽">◀</button><button data-k="s" aria-label="뒤">▼</button><button data-k="d" aria-label="오른쪽">▶</button></div><script>
 (()=>{
 const menuToggle=document.querySelector('#menuToggle'),moreTools=document.querySelector('#moreTools');
 document.querySelector('#standingWaveExample').addEventListener('click',()=>window.location.assign('examples/'));
@@ -94,8 +94,26 @@ function contact27(x,z,w,d){box(x,.006,z,w,.006,d,'969f9e');box(x,.013,z,w*.87,.
 function plant27(x,z){cyl(x,0,z,.32,.55,'647b80',24,.42);cyl(x,.55,z,.37,.04,'514c3e',24);for(let i=0;i<7;i++){let a=i*2.4,dx=Math.cos(a)*.25,dz=Math.sin(a)*.25;cyl(x+dx*.4,.59,z+dz*.4,.025,.65+(i%3)*.15,'56795f',8);sphere(x+dx,.95+(i%3)*.2,z+dz,.22,'668b70')}}
 function sofa27(x,z){contact27(x,z,3.45,1.5);for(let dx of [-1.23,1.23])for(let dz of [-.4,.4])box(x+dx,0,z+dz,.12,.15,.12,'35484d');box(x,.15,z,3,.28,1.05,'7b8987');for(let dx of [-.93,0,.93]){box(x+dx,.43,z+.04,.89,.17,.88,'d0c9b8');box(x+dx,.56,z-.43,.89,.57,.22,'b1ada0')}for(let dx of [-1.43,1.43])box(x+dx,.36,z,.17,.43,1.13,'a6a99f')}
 function wall27(w,z){for(let x=-w/2+.8;x<w/2;x+=1.6){box(x,.3,z,1.54,2.18,.055,'b9c8c9');box(x,2.5,z,1.52,.055,.08,'e4ebe8')}box(0,.14,z,w,.12,.12,'49636a')}
+// WW64 premium architectural kit: rounded extrusion, tubular sculpture, layered surfaces.
+function ww64Round(x,y,z,w,h,d,r,col){
+ r=Math.min(r,w/2,d/2);const pts=[];
+ for(let k=0;k<4;k++){const t=k*Math.PI/2,cx=x+(k===0||k===3?1:-1)*(w/2-r),cz=z+(k<2?1:-1)*(d/2-r);for(let j=0;j<=5;j++){const a=t+j*Math.PI/10;pts.push([cx+r*Math.cos(a),cz+r*Math.sin(a)])}}
+ // Build the corners in counterclockwise order around the rounded rectangle.
+ for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];quad([p[0],y,p[1]],[q[0],y,q[1]],[q[0],y+h,q[1]],[p[0],y+h,p[1]],col,.72+.24*Math.max(0,Math.cos(i/pts.length*6.28-.7)));tri([x,y+h,z],[p[0],y+h,p[1]],[q[0],y+h,q[1]],col)}
+}
+function ww64Torus(x,y,z,R,r,tilt,heading,col){
+ const A=[Math.cos(heading),0,Math.sin(heading)],B=[-Math.sin(heading)*Math.cos(tilt),Math.sin(tilt),Math.cos(heading)*Math.cos(tilt)];
+ const N=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]];
+ const pt=(a,b)=>[x,y,z].map((v,i)=>v+(R+r*Math.cos(b))*(A[i]*Math.cos(a)+B[i]*Math.sin(a))+r*Math.sin(b)*N[i]);
+ for(let i=0;i<64;i++)for(let j=0;j<8;j++){const a=i*Math.PI/32,b=(i+1)*Math.PI/32,u=j*Math.PI/4,v=(j+1)*Math.PI/4;quad(pt(a,u),pt(b,u),pt(b,v),pt(a,v),col,.65+.35*Math.max(0,Math.cos(u-.5)))}
+}
 // architectural floor and luminous inlays
-box(0,-.22,0,32,.22,36,'b6b9b6');for(let x=-16;x<=16;x+=2)box(x,.003,0,.022,.008,36,'929d9e');for(let z=-18;z<=18;z+=2)box(0,.004,z,32,.008,.022,'929d9e');ring(0,.016,0,7.5,.07,.012,'76bcb6');ring(0,.016,0,12,.06,.012,'a2c9c4');
+box(0,-.22,0,32,.22,36,'e2dacf');
+for(let i=0;i<8;i++)for(let j=0;j<9;j++){const x=-14+i*4,z=-16+j*4,tones=['e1d9ca','e9e1d3','d5cfc4','e5d9c9'];box(x,.003,z,3.978,.012,3.978,tones[(i*7+j*3)%4]);}
+for(let x of [-6.5,6.5]){box(x,.016,0,1.15,.012,33,'6e5142');for(let dx of [-.46,.46])box(x+dx,.030,0,.045,.006,33,'dfc398');}
+for(let z of [-13.8,13.8]){box(0,.018,z,25,.014,.45,'6b5343');box(0,.033,z,25,.006,.055,'f5d7a0')}
+cyl(0,.020,0,7.35,.014,'b8a48d',96);cyl(0,.035,0,7.03,.012,'c6bcae',96);
+ring(0,.049,0,7.24,.075,.009,'e4cb96');ring(0,.05,0,4.0,.06,.008,'e4cb96');
 // v24 architectural envelope: high rear wall, low side wings, open camera side.
 const ww60Walls=[];function ww60Wall(x,z,fn){const upperStart=verts.length/6;fn();ww60Walls.push({x,z,upperStart,upperEnd:verts.length/6})}
 box(0,-.65,0,34,.43,38,'243c50');
@@ -121,18 +139,49 @@ for(let z of [-12,-4,4,12]){box(0,.05,z,6.2,.05,.18,'74e9ff');box(0,3.25,z,6.6,.
 ww60Wall(0,-17.5,()=>{for(let x of [-15,-12,-6,-3,3,6,12,15]){box(x,.24,-17.54,.12,4.25,.08,'9aaeb1');box(x,5.95,-17.48,1.15,.08,.12,'f2f1dc')}});
 for(let x of [-15.56,15.56])for(let z of [-12,0,12]){box(x,.2,z,.08,.78,2.9,'8f9f9c');box(x,.95,z,.09,.08,2.9,'e4e9e1')}
 // Planet exhibit replaces the oversized floating background planet.
-// central luminous fountain sculpture
-cyl(0,0,0,3.3,.22,'334e65');cyl(0,.22,0,3.05,.08,'247fa0');ring(0,.29,0,3.17,.11,.13,'8eeeff');cyl(0,.30,0,.45,1.3,'8bc5de');sphere(0,2.2,0,.9,'64cce9');ring(0,1.4,0,1.9,.045,.06,'94f5ff');for(let i=0;i<24;i++){let a=i*Math.PI/12; cyl(2.5*Math.cos(a),.30,2.5*Math.sin(a),.035,.35+.24*(1+Math.sin(i*2)),'a8edff',8,.025)}
+// Central gallery: black stone plinth, turquoise reflecting pool and brass orbit sculpture.
+cyl(0,.048,0,3.30,.14,'514b46',80);
+cyl(0,.188,0,3.13,.105,'d0b38b',80);
+cyl(0,.293,0,2.98,.075,'287879',80);
+ring(0,.37,0,3.12,.15,.11,'e6d0a5');
+for(let r of [2.1,2.45,2.75])ring(0,.372,0,r,.022,.005,'86bcb8');
+cyl(0,.37,0,.93,.23,'354449',48,.72);
+cyl(0,.60,0,.64,.72,'c5a471',48,.36);
+sphere(0,2.42,0,.69,'e5c38f');
+ww64Torus(0,2.42,0,1.37,.055,1.17,.15,'d5b47a');
+ww64Torus(0,2.42,0,1.37,.055,1.17,2.24,'e6d09d');
+ww64Torus(0,2.42,0,1.37,.05,.36,1.05,'f0ddb4');
+for(let k=0;k<12;k++){const a=k*Math.PI/6;const x=Math.cos(a)*2.62,z=Math.sin(a)*2.62;cyl(x,.37,z,.055,.045,'e7c894',12);cyl(x,.415,z,.023,.28+.10*(k%3),'b9efeb',8,.014);}
+
 // curved lounge seating, small tables
 const curvedBench={front:5.35,back:6.19,seatY:.49};
 function curvedSeat(angle){
  const radius=(curvedBench.front+curvedBench.back)/2;
  return {x:radius*Math.sin(angle),z:radius*Math.cos(angle),yaw:angle+Math.PI,seatY:curvedBench.seatY,hip:.69};
 }
-for(let a of [0,Math.PI/2,Math.PI,3*Math.PI/2]){ring(0,.12,0,6.4,6.4-curvedBench.front,curvedBench.seatY-.12,'dfd5c8',a-.43,a+.43);ring(0,.45,0,6.44,6.44-curvedBench.back,.65,'a9c7dc',a-.43,a+.43);let x=4.5*Math.cos(a),z=4.5*Math.sin(a);cyl(x,0,z,.13,.53,'6a869a');cyl(x,.53,z,.62,.09,'e2ebed')}
+for(let a of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
+ ring(0,.06,0,6.49,1.20,.09,'81705e',a-.43,a+.43);
+ ring(0,.15,0,6.38,6.38-curvedBench.front,.24,'594739',a-.43,a+.43);
+ ring(0,.39,0,6.37,6.37-curvedBench.front,.10,'ead9bb',a-.43,a+.43);
+ ring(0,.45,0,6.43,6.43-curvedBench.back,.52,'466c66',a-.43,a+.43);
+ ring(0,.96,0,6.44,.23,.08,'628b7f',a-.43,a+.43);
+ for(let k=-2;k<=2;k++){const b=a+k*.16;ring(0,.491,0,6.14,.77,.008,'c7af8c',b-.005,b+.005);}
+ let x=4.5*Math.cos(a),z=4.5*Math.sin(a);cyl(x,.05,z,.30,.05,'b79a6f',24);cyl(x,.10,z,.10,.43,'5a5149',24);cyl(x,.53,z,.64,.075,'e9e1d0',48);ring(x,.605,z,.64,.025,.005,'b49c78');
+}
 // side gardens and individual rest seats
-for(let x of [-11,11])for(let z of [-8,8]){box(x,0,z,3.2,.42,4.3,'d4e1e6');box(x,.42,z,2.95,.04,4.05,'365f50');for(let j=0;j<3;j++){let zz=z+(j-1)*1.15;cyl(x,.46,zz,.12,2.0,'806d51',12,.08);sphere(x,2.25,zz,.85,'438b68');sphere(x-.35,2.0,zz+.25,.55,'65a77c')}}
-for(let x of [-12,12])for(let z of [-2,2]){box(x,.12,z,1.5,.42,1.2,'d2dbe1');box(x+(x>0?.62:-.62),.54,z,.24,.62,1.2,'6396b3')}
+for(let x of [-11,11])for(let z of [-8,8]){
+ ww64Round(x,.018,z,3.22,.13,4.28,.35,'8a7863');
+ ww64Round(x,.148,z,3.17,.27,4.23,.32,'c7b093');
+ ww64Round(x,.418,z,2.91,.045,3.97,.30,'4d6650');
+ for(let j=0;j<3;j++){let zz=z+(j-1)*1.13;cyl(x,.46,zz,.10,1.75,'786043',12,.045);
+ for(let k=0;k<5;k++){let a=k*2.4+j; sphere(x+.40*Math.cos(a),2.04+.22*(k%3),zz+.37*Math.sin(a),.47+ .04*(k%2),['38664f','528566','6c9670'][k%3]);}}
+ for(let side of [-1,1])for(let k=0;k<4;k++){const zz=z-1.4+k*.86; sphere(x+side*.99,.59,zz,.21,['69855e','82936a'][k%2]);}
+}
+for(let x of [-12,12])for(let z of [-2,2]){
+ ww64Round(x,.09,z,1.48,.18,1.18,.19,'715943');ww64Round(x,.27,z,1.48,.27,1.18,.19,'d9c2a4');
+ ww64Round(x+(x>0?.62:-.62),.54,z,.25,.59,1.15,.12,'536e65');
+}
+
 // portal frames and signs
 const portals=[
  {x:-9,z:-16,name:'과학 교실',color:'70b8ff'},
@@ -144,14 +193,26 @@ const portals=[
 ];
 const portalHeader={bottom:3.86,top:4.78,halfWidth:2.28,halfDepth:.36};
 for(const p of portals){
+ const sideZ=Math.sign(p.z);
  p.upperStart=verts.length/6;
- box(p.x,0,p.z+Math.sign(p.z)*.65,5.4,4.95,.36,'29485e');
- box(p.x,0,p.z+Math.sign(p.z)*.45,3.85,4.3,.12,'17354d');
+ // The camera-side cutaway still removes the opaque wall, not the sign or frame.
+ ww64Round(p.x,0,p.z+sideZ*.65,5.75,4.95,.42,.16,'776658');
+ box(p.x,0,p.z+sideZ*.41,3.82,3.86,.12,'24474a');
+ for(let side of [-1,1]){
+  box(p.x+side*1.22,.22,p.z+sideZ*.32,1.06,3.39,.06,'537e80');
+  box(p.x+side*1.22,.31,p.z+sideZ*.25,.91,3.18,.045,'85aaa6');
+  box(p.x+side*.33,1.35,p.z+sideZ*.18,.055,.55,.06,'eed0a1');
+ }
  p.upperEnd=verts.length/6;
- box(p.x,4.8,p.z,5.5,.24,portalHeader.halfDepth*2,'a4bdce');
- for(const side of [-1,1])box(p.x+2.1*side,0,p.z,.35,4.8,.65,p.color);
- box(p.x,portalHeader.bottom,p.z,portalHeader.halfWidth*2,portalHeader.top-portalHeader.bottom,portalHeader.halfDepth*2,p.color);
- box(p.x,0,p.z,4,.08,1.5,p.color);
+ ww64Round(p.x,4.78,p.z,5.65,.28,1.18,.20,'c3a87c');
+ ww64Round(p.x,5.06,p.z,5.48,.13,1.02,.17,'e8d8bc');
+ for(const side of [-1,1]){
+  ww64Round(p.x+2.26*side,0,p.z,.54,4.78,.97,.15,'cbb18c');
+  box(p.x+2.26*side,.24,p.z,.13,4.20,1.01,p.color);
+  box(p.x+2.53*side,0,p.z,.09,.32,1.02,'6b5849');
+ }
+ box(p.x,portalHeader.bottom,p.z,portalHeader.halfWidth*2,portalHeader.top-portalHeader.bottom,portalHeader.halfDepth*2,'405b58');
+ ww64Round(p.x,.016,p.z,4.05,.045,1.50,.18,'bba58a');
 }
 const facilities=[{x:-13,z:4.5,name:'음료 자판기 A',kind:'drink'},{x:-10,z:4.5,name:'음료 자판기 B',kind:'drink'},{x:-7,z:4.5,name:'간식 자판기',kind:'snack'},{x:7,z:-12,name:'궤도 탈출',kind:'orbit'},{x:9.4,z:-12,name:'레이저 반사',kind:'laser'},{x:11.8,z:-12,name:'농구 슈팅',kind:'basket'},{x:14.2,z:-12,name:'과학 퀴즈',kind:'quiz'}];
 function buildMachines(list){for(let f of list){let {x,z}=f,v=f.kind==='drink'||f.kind==='snack';box(x,0,z,1.65,2.55,1.05,'d7e0df');box(x,.08,z+.51,1.55,2.35,.06,'17354d');box(x,2.24,z+.57,1.43,.17,.08,v?'78c9c4':'b7a4ff');box(x,.13,z+.57,1.43,.08,.07,'53e0f1');if(v){box(x,1.05,z+.57,1.05,1.05,.08,'385b72');for(let row=0;row<3;row++)for(let j=0;j<4;j++){box(x-.39+j*.25,1.14+row*.29,z+.65,.16,.22,.12,['65d6c0','f1bd64','8faeff','f49cba'][j]);}box(x,.38,z+.58,.96,.28,.1,'08131f');box(x+.64,1.1,z+.59,.22,.65,.1,'75d9f1')}else{box(x,1.15,z+.58,1.35,.9,.1,'081c34');box(x,1.28,z+.65,1.1,.56,.03,['79d9ff','b8f28d','f5ae69','c9b3ff'][['orbit','laser','basket','quiz'].indexOf(f.kind)]);box(x,.91,z+.7,1.48,.16,.46,'456981');cyl(x-.36,1.07,z+.79,.045,.15,'f3d06b',10);sphere(x-.36,1.24,z+.79,.08,'f5a7a7');for(let j=0;j<3;j++)cyl(x+.12+j*.18,1.07,z+.79,.065,.045,'64d9ee',12)}}}
@@ -164,6 +225,11 @@ const skySeat={x:-4.5,z:-14.1,yaw:Math.PI,hip:.69,seatY:.49};box(-4.5,.12,-14.1,
 for(let x of [-14,14]){box(x,.022,0,.26,.016,31,'e7d7b7');box(x+(x<0?.2:-.2),.025,0,.045,.013,31,'85e7ee');}
 ring(0,.031,0,7.55,.12,.012,'e2cda2');ring(0,.033,0,11.98,.085,.012,'e2cda2');
 for(let x of [-15.42,15.42])for(let z of [-13,-7,-1,5,11]){box(x,.18,z,.06,.72,2.2,'c6bda9');box(x,.93,z,.09,.04,2.24,'e9d7b1');}
+// Upper-level walnut and brass gallery accents, on the rear boundary only.
+ww60Wall(0,-17.1,()=>{
+ for(const x of [-13.8,-4.5,4.5,13.8])for(let j=0;j<7;j++)box(x-.45+j*.15,.26,-17.02,.075,5.65,.12,'987557');
+ for(const x of [-9,0,9]){box(x,5.40,-16.97,5.2,.15,.18,'dac29a');box(x,5.57,-16.95,5.2,.045,.14,'fff0c7')}
+});
 const staticCount=verts.length/6;
 const desks=Array.from({length:30},(_,i)=>({x:(i%6-2.5)*2.05,z:-4+Math.floor(i/6)*2.1}));
 const ww60Teacher={name:'과학 선생님',x:-2.8,z:-6.7,yaw:0,teacher:true,long:false};
