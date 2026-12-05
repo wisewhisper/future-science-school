@@ -867,10 +867,10 @@ function wwA24DrawHead(st,a,teacher,H,hipZ,v,phase,blend,amount,pelvicSway,m){
  const start=verts.length,adult=teacher?.027:0,head=H+.635+adult,neck=H+.475+adult;
  // Reuse the cached head shell. Eyes and mouth are inexpensive separate patches.
  wwA3Head(st,!!a.long,teacher,0,0,m);
- const co=Math.cos(v.yaw),si=Math.sin(v.yaw);
+ const co=Math.cos(v.yaw),si=Math.sin(v.yaw),ex=wwA24HeadPoint(1,0,0,m.pitch,m.yaw,m.roll),ey=wwA24HeadPoint(0,1,0,m.pitch,m.yaw,m.roll),ez=wwA24HeadPoint(0,0,1,m.pitch,m.yaw,m.roll);
  for(let i=start;i<verts.length;i+=6){
-  const p=wwA24HeadPoint(verts[i],verts[i+1]+head-neck,verts[i+2],m.pitch,m.yaw,m.roll);
-  let x=p[0],y=p[1]+neck+m.breath,z=p[2]+hipZ;
+  const px=verts[i],py=verts[i+1]+head-neck,pz=verts[i+2];
+  let x=ex[0]*px+ey[0]*py+ez[0]*pz,y=ex[1]*px+ey[1]*py+ez[1]*pz+neck+m.breath,z=ex[2]*px+ey[2]*py+ez[2]*pz+hipZ;
   const w=wwA23Smooth((y-H)/.38)*blend*(1-amount),twist=.065*Math.cos(phase-.25)*w;
   const tx=x*Math.cos(twist)+z*Math.sin(twist),tz=z*Math.cos(twist)-x*Math.sin(twist);
   x=tx+pelvicSway*w;z=tz+.025*w;
@@ -1067,14 +1067,14 @@ function wwA151Garments(st,H,z,w,S,joints,teacher){
 function wwA6HumanMesh(a,phase=a.gaitPhase||0){
  const first=verts.length,st=ww62Style(a),v=wwA4RenderPose(a),amount=v.amount,seatPose=v.pose,sit=amount>.999,transition=a===player&&!!wwA4Motion,blend=sit?0:transition?v.gaitBlend:(a.gaitBlend||0);if(transition)phase=v.gaitPhase;
  const reading=sit&&!transition&&!a.teacher&&!room&&(zone==='scienceLibrary'||zone==='study'||(a!==player&&zone==='lobby'&&(/^학생 0[135]$/.test(a.name))));
- const readTick=reading&&typeof clock==='number'?Math.floor(clock*8):0,readTime=readTick/8;
+ const readTick=reading&&!wwA24Reduced.matches&&typeof clock==='number'?Math.floor(clock*8):0,readTime=readTick/8;
  const pagePhase=reading?((readTime+(wwA151Hash(a.name)%900)/100)%9):0;
- const pageTurn=reading&&pagePhase>7.5?Math.sin(Math.PI*(pagePhase-7.5)/1.5):0;
+ const pageTurn=reading&&!wwA24Reduced.matches&&pagePhase>7.5?Math.sin(Math.PI*(pagePhase-7.5)/1.5):0;
  const hipY=wwA4Mix(wwA4WalkHip(phase,blend,a,transition),seatPose?seatPose.y+.115:.875,amount),hipZ=seatPose?seatPose.hip*amount:0;
  const pelvicTurn=.019*Math.cos(phase-.25)*blend*(1-amount),pelvicSway=.021*Math.sin(phase)*blend*(1-amount);
  const H=hipY,adult=a.teacher?.027:0,shoulder=H+.398+adult,neck=H+.475+adult,head=H+.635+adult;
  const teacher=!!a.teacher,wide=(teacher?(a.long?.163:.177):(a.long?.148:.160))+st.shape;
- const em=wwA24State(a,v,reading,blend,transition),gesture=Math.round(em.gesture*5)/5;
+ const em=wwA24State(a,v,reading,blend,transition),gestureLevels=wwA6MeshLevel===0?5:9,gesture=Math.round(em.gesture*gestureLevels)/gestureLevels;
  const key=blend===0&&!transition?JSON.stringify([v.x,v.z,seatPose||v.yaw,a.name,a.long,a.teacher,a.wwOutfit,reading,reading&&pageTurn>0?Math.round(pageTurn*8):0,gesture,wwA6MeshLevel]):null;
  if(key&&a.ww62Key===key&&a.ww62Mesh){for(const value of a.ww62Mesh)verts.push(value);wwA24Breath(first,verts.length,H,em.breath);wwA24DrawHead(st,a,teacher,H,hipZ,v,phase,blend,amount,pelvicSway,em);return;}
  // Tapered shoulders, waist and hips; clothing is built into the actual mesh.
